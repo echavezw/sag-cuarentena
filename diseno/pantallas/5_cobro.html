@@ -1,40 +1,159 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../estilos.css"><style>.stage{display:block!important}</style></head><body><div class="content">
-<div class="stage" id="stage-5">
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>ECA · 5_cobro</title>
+<!-- KIT DE DISEÑO: copia estática de public/index_v2.html SIN JavaScript. Los datos son de ejemplo/vacíos. -->
+<link rel="stylesheet" href="../css/base.css"/>
+<link rel="stylesheet" href="../css/ajustes-sidebar.css"/>
+<link rel="stylesheet" href="../css/inicio.css"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../css/tema-institucional.css"/>
+<link rel="stylesheet" href="../css/resumen-estado.css"/>
+<link rel="stylesheet" href="../css/requisitos-presencia.css"/>
+<link rel="stylesheet" href="../css/historial-completo.css"/>
+</head><body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L2 12V2h10l8.6 8.6a2 2 0 010 2.8zM7 7h.01"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol><symbol id="i-file-in" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8zM14 2v6h6M12 11v6M9 14l3 3 3-3"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 7v6h6M21 17a9 9 0 00-15-6.7L3 13"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></symbol><symbol id="i-clip" viewBox="0 0 24 24"><path d="M21.4 11.1l-9.2 9.2a6 6 0 01-8.5-8.5l9.2-9.2a4 4 0 015.7 5.7l-9.2 9.2a2 2 0 01-2.8-2.8l8.5-8.5"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M17.9 17.9A10 10 0 0112 19c-6.5 0-10-7-10-7a18 18 0 015-5.9M9.9 4.2A9 9 0 0112 4c6.5 0 10 7 10 7a18 18 0 01-2.2 3.2M14.1 14.1a3 3 0 01-4.2-4.2M1 1l22 22"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M17 3a2.8 2.8 0 014 4L7.5 20.5 2 22l1.5-5.5z"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8zM14 2v6h6M16 13H8M16 17H8"/></symbol><symbol id="i-thermo" viewBox="0 0 24 24"><path d="M14 14.8V4a2 2 0 00-4 0v10.8a4 4 0 104 0z"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-2.6-6.4M21 3v6h-6"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0zM12 9v4M12 17h.01"/></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2zM17 21v-8H7v8M7 3v5h8"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v2a7 7 0 01-14 0v-2M12 19v3"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 003.4 0"/></symbol><symbol id="i-unlock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 019.9-1"/></symbol><symbol id="i-chev-d" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol><symbol id="i-grip" viewBox="0 0 24 24"><path d="M9 5h.01M15 5h.01M9 12h.01M15 12h.01M9 19h.01M15 19h.01" stroke-width="3"/></symbol><symbol id="i-chev-u" viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></symbol><symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M9 10h12"/></symbol></svg>
+<!-- TOP BAR -->
+<div class="top">
+  <div class="top-logo"><img id="top-logo-img" alt="SAG"></div>
+  <div>
+    <div class="top-title">ECA · Base de Datos</div>
+  </div>
+  <div class="top-mid">
+    <div id="active-badge">
+      <span style="opacity:.5;font-size:12px">ACTIVO</span>
+      <span id="active-text" style="font-weight:700"></span>
+      <span id="mode-badge" class="ro">Solo lectura</span>
+    </div>
+    <div class="top-nav-btns" id="nav-btns">
+      <button onclick="navegarReg(-1)" id="btn-prev" title="Anterior">&#9664;</button>
+      <button onclick="navegarReg(1)"  id="btn-next" title="Siguiente">&#9654;</button>
+      <button onclick="toggleEdit()" id="btn-edit" style="font-size:12px;padding:3px 10px">Editar</button>
+    </div>
+  </div>
+  <div id="top-alert-bell" onclick="goStage('alerts')" title="Alertas activas"
+       style="position:relative;display:flex;align-items:center;justify-content:center;width:34px;height:34px;
+              border-radius:50%;background:rgba(255,255,255,.08);cursor:pointer;margin-right:6px;flex-shrink:0">
+    <svg class="ic" aria-hidden="true" style="width:18px;height:18px;color:#fff"><use href="#i-bell"/></svg>
+    <span id="top-alert-badge" class="hidden"
+          style="position:absolute;top:-3px;right:-3px;background:var(--err);color:#fff;font-size:12px;
+                 font-weight:700;min-width:16px;height:16px;border-radius:8px;display:flex;align-items:center;
+                 justify-content:center;padding:0 3px;line-height:1">0</span>
+  </div>
+  <div id="gs-badge"><span class="dot" id="gs-dot"></span><span id="gs-txt">Sin conexión</span></div>
+</div>
+
+<!-- BUSCADOR DE REGISTRO (se ubica en el encabezado de la etapa activa) -->
+<div class="ab-find" id="ab-find">
+  <span class="abf-lbl">Ingrese el N° de</span>
+  <label class="abf-f"><span>Resolución</span><input type="number" id="abf-res" onkeydown="if(event.key==='Enter')cargarDesdeBarra()"></label>
+  <span class="abf-o">o</span>
+  <label class="abf-f"><span>Solicitud</span><input type="number" id="abf-sol" onkeydown="if(event.key==='Enter')cargarDesdeBarra()"></label>
+  <label class="abf-f"><span>Año</span><input type="number" id="abf-anio" class="abf-y" min="2000" max="2099" step="1" onkeydown="if(event.key==='Enter')cargarDesdeBarra()"></label>
+  <button class="abf-go" onclick="cargarDesdeBarra()">Cargar</button>
+</div>
+
+<!-- BARRA DE ACCIONES (reemplaza panel lateral) -->
+<div id="action-bar">
+  <button class="ab-home" onclick="mostrarInicio()" title="Volver al inicio"><svg class="ic" aria-hidden="true"><use href="#i-chev-l"/></svg>Inicio</button>
+  <span class="ab-sec" id="ab-sec"></span>
+  <div class="ab-acts">
+    <div id="unsaved-banner"><span class="dot-w"></span><span id="unsaved-txt">Cambios sin guardar</span></div>
+    <div class="dd">
+      <button type="button" class="btn btn-gh btn-sm" aria-haspopup="menu" aria-expanded="false" onclick="ddToggle(this,event)">Más acciones<svg class="ic" aria-hidden="true"><use href="#i-chev-d"/></svg></button>
+      <div class="dd-menu" role="menu">
+        <button type="button" role="menuitem" onclick="ddClose();nuevaSolicitud()">Nueva solicitud</button>
+        <button type="button" role="menuitem" id="compact-btn" onclick="ddClose();toggleCompact()">Vista compacta</button>
+        <button type="button" role="menuitem" id="dd-limpiar" onclick="ddClose();_limpiarEtapaActual()">Limpiar esta etapa…</button>
+        <hr>
+        <button type="button" role="menuitem" class="danger" onclick="ddClose();abrirModalDestruccion()">Registrar destrucción o eliminación…</button>
+      </div>
+    </div>
+    <button class="sb-save" onclick="guardarTodo()" style="padding:8px 22px;background:linear-gradient(135deg,var(--nv),var(--nv2));color:#fff;border:1.5px solid #fff;border-radius:var(--rs);font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;font-family:var(--font)" ><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg> Guardar</button>
+  </div>
+  <nav id="etapas-bar" aria-label="Avance por etapa"></nav>
+</div>
+<div class="body-wrap">
+<!-- LEFT SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="sb-toggle-btn">
+    <button onclick="toggleSidebar()" id="sb-toggle-icon" title="Colapsar menú">⇤</button>
+  </div>
+  <div class="sb-item" id="nav-inicio" onclick="mostrarInicio()"><span class="sb-num">⌂</span>Inicio</div>
+  <div class="sb-sec">Consultar</div>
+  <div class="sb-item" id="nav-hist" onclick="goStage('hist')"><span class="sb-num">H</span><span class="sb-lbl">Búsqueda</span></div>
+  <div class="sb-item" id="nav-alerts" onclick="goStage('alerts');buildAlerts();renderAlertsStage()"><span class="sb-num">A</span>Alertas<span class="sb-dot empty" id="dot-alerts"></span></div>
+  <div class="sb-item" id="nav-capacidad" onclick="goStage('capacidad')"><span class="sb-num">K</span>Capacidad</div>
+  <div class="sb-item" id="nav-consultas" onclick="abrirConsultas()"><span class="sb-num">Q</span>Consultas rápidas</div>
+  <div class="sb-item" id="nav-tramites" onclick="goStage('tramites')"><span class="sb-num">T</span>Trámites</div>
+  <div class="sb-item" id="nav-requisitos" onclick="goStage('requisitos')"><span class="sb-num">R</span><span class="sb-lbl">Requisitos fitosanitarios</span></div>
+  <div class="sb-item" id="nav-pesticidas" onclick="goStage('pesticidas')"><span class="sb-num">P</span><span class="sb-lbl">Pesticidas</span></div>
+  <div class="sb-item" id="nav-seguimiento" onclick="goStage('seguimiento')"><span class="sb-num">S</span>Seguimiento de muestreo</div>
+  <div class="sb-item" id="nav-seggeneral" onclick="goStage('seggeneral')"><span class="sb-num">G</span><span class="sb-lbl">Seguimiento General</span></div>
+  <div class="sb-item" id="nav-bitacora" onclick="goStage('bitacora')"><span class="sb-num">B</span>Bitácora<span class="sb-dot empty" id="dot-bitacora"></span></div>
+  <div class="sb-item" id="nav-voz" onclick="goStage('voz')"><span class="sb-num">V</span>Propuestas de Voz<span class="sb-dot empty" id="dot-voz"></span></div>
+  <hr class="sb-divider">
+  <div class="sb-sec">Registro</div>
+  <div class="sb-item" id="nav-1" onclick="goStage(1)"><span class="sb-num">I</span>Solicitud<span class="sb-dot empty" id="dot-1"></span></div>
+  <div class="sb-item" id="nav-2" onclick="goStage(2)"><span class="sb-num">II</span>Resolución<span class="sb-dot empty" id="dot-2"></span></div>
+  <div class="sb-item" id="nav-3" onclick="goStage(3)"><span class="sb-num">III</span>Ingreso ECA<span class="sb-dot empty" id="dot-3"></span></div>
+  <div class="sb-item" id="nav-4" onclick="goStage(4)"><span class="sb-num">IV</span>Análisis<span class="sb-dot empty" id="dot-4"></span></div>
+  <div class="sb-item" id="nav-5" onclick="goStage(5)"><span class="sb-num">V</span>Cobro<span class="sb-dot empty" id="dot-5"></span></div>
+  <div class="sb-item" id="nav-6" onclick="goStage(6)"><span class="sb-num">VI</span>Recuento<span class="sb-dot empty" id="dot-6"></span></div>
+  <div class="sb-item" id="nav-7" onclick="goStage(7)"><span class="sb-num">VII</span>Término<span class="sb-dot empty" id="dot-7"></span></div>
+  <hr class="sb-divider">
+  <div class="sb-sec">Sistema</div>
+  <div class="sb-item" id="nav-config" onclick="goStage('config')"><span class="sb-num">C</span>Configuracion</div>
+  <div class="sb-item" id="nav-usuarios" onclick="goStage('usuarios')"><span class="sb-num">U</span><span class="sb-lbl">Gestionar Usuarios</span></div>
+  <div class="sb-item" id="nav-importadores" onclick="goStage('importadores')"><span class="sb-num">I</span><span class="sb-lbl">Importadores</span></div>
+
+
+  <!-- PANEL ALERTAS: chips y tarjetas trasladados al main stage-alerts -->
+  <div id="sb-alerts-section" style="padding:8px 12px 4px;border-top:1px solid var(--g200)">
+    <span id="sb-alerts-badge" class="hidden" style="display:none"></span>
+    <a href="#" onclick="goStage('alerts');return false;"
+       style="font-size:12px;color:var(--g400);text-decoration:none;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:5px">
+      ⚠ <span id="sb-alerts-count-label">Vigilancia</span>
+    </a>
+  </div>
+</div>
+
+<div class="content">
+<div class="stage active" id="stage-5">
   <div class="sec-h">
     <div class="sec-n">V</div>
     <div>
       <div class="sec-t">Cobro SPS / CORE</div>
-      <div class="sec-s">Cobro por analisis y por estadia en ECA</div>
+      <div class="sec-s">Cobro por análisis y por estadía en ECA</div>
     </div>
     <div class="sec-actions">
-      <button class="btn btn-gh btn-sm" onclick="limpiarEtapa(5)">Limpiar</button>
     </div>
   </div>
   <div class="tabs">
-    <button class="tab active" onclick="showTab(5,0)">Cobro Analisis</button>
+    <button class="tab active" onclick="showTab(5,0)">Cobro Análisis</button>
     <button class="tab" onclick="showTab(5,1);renderEstimacionCobro()">Estimación Análisis</button>
   </div>
 
   <!-- Tab 5.1: Cobro analisis -->
   <div class="tab-panel active" id="t5-0">
   <div class="tab-body">
-    <div class="info-box">Datos trasladados desde la Etapa IV. Complete SPS y CORE por cada analisis.</div>
+    <div class="info-box">Datos trasladados desde la Etapa IV. Complete SPS y CORE por cada análisis.</div>
     <div class="tbl-wrap">
     <table class="tbl" id="cobro-tbl" style="table-layout:fixed;width:100%">
       <thead><tr id="cobro-thead-row">
         <th data-cobro-col="chk"     style="width:32px;position:relative"></th>
-        <th data-cobro-col="plaga"   style="width:34%;text-align:center;position:relative">Patogeno / Plaga<span class="cobro-col-resize" data-col="plaga"></span></th>
-        <th data-cobro-col="nan"     style="width:10%;text-align:center;position:relative">N° Análisis<span class="cobro-col-resize" data-col="nan"></span></th>
+        <th data-cobro-col="mu"      style="width:11%;text-align:center;position:relative">Muestreo<span class="cobro-col-resize" data-col="mu"></span></th>
+        <th data-cobro-col="plaga"   style="width:33%;text-align:left;padding-left:8px;position:relative">Patógeno / plaga<span class="cobro-col-resize" data-col="plaga"></span></th>
+        <th data-cobro-col="nan"     style="width:7%;text-align:center;position:relative">N° An.<span class="cobro-col-resize" data-col="nan"></span></th>
         <th data-cobro-col="sps"     style="width:14%;text-align:center;position:relative">N° SPS<span class="cobro-col-resize" data-col="sps"></span></th>
-        <th data-cobro-col="aviso"   style="width:8%;text-align:center;position:relative">Aviso<span class="cobro-col-resize" data-col="aviso"></span></th>
+        <th data-cobro-col="aviso"   style="width:7%;text-align:center;position:relative">Aviso<span class="cobro-col-resize" data-col="aviso"></span></th>
         <th data-cobro-col="core"    style="width:14%;text-align:center;position:relative">N° CORE<span class="cobro-col-resize" data-col="core"></span></th>
-        <th data-cobro-col="estado"  style="width:12%;text-align:center;position:relative">Estado<span class="cobro-col-resize" data-col="estado"></span></th>
+        <th data-cobro-col="estado"  style="width:11%;text-align:center;position:relative">Estado<span class="cobro-col-resize" data-col="estado"></span></th>
       </tr></thead>
       <tbody id="cobro-body"></tbody>
     </table>
     </div>
     <div id="cobro-total" style="margin-top:12px;padding:10px 14px;background:var(--gold-bg);border-radius:var(--rs);font-size:12px;color:var(--g700)">
-      Complete los analisis en la Etapa IV para ver el calculo.
+      Complete los análisis en la Etapa IV para ver el cálculo.
     </div>
   </div>
   </div>
@@ -53,9 +172,5 @@
     <button class="btn btn-nv btn-sm" onclick="goStage(6)">VI. Recuento &#8594;</button>
   </div>
 </div>
-
-
-<!-- ════════════════════════════════════
-     ETAPA VI — CIERRE
-════════════════════════════════════ -->
-</div></body></html>
+</div></div>
+</body></html>

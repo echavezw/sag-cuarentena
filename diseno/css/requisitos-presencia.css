@@ -1,0 +1,190 @@
+/* Requisitos fitosanitarios (js/75) y Presencia/recomendación en Bitácora (js/76).
+   Solo variables de :root (tema-institucional.css / base.css). */
+.rq-filtros{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}
+.rq-filtros select{min-width:190px}
+.rq-filtros .rq-q{flex:1;min-width:200px}.rq-filtros .rq-q input{width:100%}
+.rq-conteo{font-size:12px;color:var(--g400);margin-left:auto;font-family:var(--mono)}
+.rq-aviso{background:var(--gold-bg);border:1px solid var(--gold-bd);color:var(--ink);border-radius:var(--rs);padding:8px 12px;font-size:12.5px;margin-bottom:8px}
+.rq-vacio{padding:20px;text-align:center;color:var(--g400)}
+.rq-wrap{overflow:auto;max-height:calc(100vh - 290px);border:1px solid var(--bd);border-radius:var(--rs)}
+.rq-t{border-collapse:collapse;width:100%;font-size:12px}
+.rq-t th{position:sticky;top:0;background:var(--nv);color:var(--wh);text-align:left;padding:6px 8px;font-weight:600;z-index:1}
+.rq-t td{border-bottom:1px solid var(--g100);padding:5px 8px;vertical-align:top;background:var(--wh)}
+.rq-t tr.rq-g td{border-top:2px solid var(--g300)}
+.rq-t .rq-h{font-style:italic;font-weight:600;color:var(--nv)}
+.rq-t .rq-pl{font-style:italic}
+.rq-t .rq-via{color:var(--g600)}
+.rq-t .rq-c{text-align:center;font-family:var(--mono)}
+.rq-t .rq-res{font-family:var(--mono);font-size:11.5px;color:var(--g700)}
+.rq-gen{font-style:normal;font-weight:400;font-size:11px;color:var(--g400)}
+.rq-obl{font-size:10px;font-weight:700;color:var(--rd);border:1px solid var(--rd);border-radius:3px;padding:0 3px}
+
+.bit-pres-box{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 22px;margin-bottom:12px}
+.bit-pres-box[hidden],.bit-pres-box [hidden]{display:none!important}
+.bit-pres-box input,.bit-pres-box select{width:100%}
+.bit-pres-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bit-pres-acc{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.bit-pres-full{grid-column:1/-1}
+.bit-chk{font-size:12px;color:var(--g600);display:flex;align-items:center;gap:6px}.bit-chk input{width:auto}
+.bit-pres-det{font-size:12px;color:var(--ink);margin-top:4px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+
+.rec{font-size:12.5px;color:var(--ink)}
+.rec-cab{font-weight:600;color:var(--nv);margin-bottom:8px}
+.rec-bloq{background:var(--err-bg);border:1px solid var(--err-bd);border-radius:var(--rs);padding:9px 12px;margin-bottom:8px}
+.rec-aviso{background:var(--warn-bg);border:1px solid var(--warn-bd);color:var(--warn);border-radius:var(--rs);padding:7px 12px;margin-bottom:8px}
+.rec-vacio{background:var(--g50);border:1px solid var(--bd);border-radius:var(--rs);padding:9px 12px;margin-bottom:8px;color:var(--g600)}
+.rec-lista{display:grid;gap:8px;margin-bottom:8px}
+.rec-p{border:1px solid var(--bd);border-left:3px solid var(--gd);border-radius:var(--rs);padding:8px 10px;background:var(--wh)}
+.rec-p.rec-rep{border-left-color:var(--g300);opacity:.8}
+.rec-ia{color:var(--g600);margin-top:2px}
+.rec-d,.rec-reg{margin-top:3px}
+.rec-reg{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--g600);font-size:12px}
+.rec-btn{margin-left:auto}
+.rec-nota{font-size:11.5px;color:var(--g600);margin-top:3px}
+.rec-mono{font-family:var(--mono)}
+.rec-pill{font-size:10.5px;border-radius:10px;padding:1px 7px;font-weight:600;border:1px solid var(--gold-bd);background:var(--gold-bg);color:var(--nv)}
+.rec-pill.rec-pill-w{border-color:var(--warn-bd);background:var(--warn-bg);color:var(--warn)}
+.rec-exc{font-size:11.5px;color:var(--g600);margin-bottom:8px}
+.rec-ley{font-size:11px;color:var(--g400);font-style:italic;margin-top:6px}
+
+/* ═══ Pesticidas (js/78): selector de plaga por niveles, lista de productos y módulo ═══ */
+.pt-gb{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:600;color:var(--wh);border-radius:4px;padding:1px 6px;white-space:nowrap;line-height:1.5;vertical-align:middle}
+.pt-pill{display:inline-block;font-size:11px;border-radius:4px;padding:1px 6px;margin-left:4px;white-space:nowrap;border:1px solid var(--bd);vertical-align:middle}
+.pt-eca{background:var(--gold-bg);color:var(--nv);border-color:var(--gold-bd)}
+.pt-ok{background:var(--ok-bg,#E8F5EE);color:var(--ok,#166534);border-color:transparent}
+.pt-warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-bd)}
+.pt-err{background:var(--err-bg);color:var(--err,#8A1015);border-color:var(--err-bd)}
+.pt-txt-warn{color:var(--warn)}.pt-txt-err{color:var(--err,#8A1015)}
+.pt-nota{font-size:12px;color:var(--g600)}
+.pt-chips{display:flex;gap:6px;flex-wrap:wrap}
+.pt-chip{font:inherit;font-size:13px;border:1px solid var(--g300);background:var(--wh);color:var(--ink);border-radius:var(--rs);padding:6px 11px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.pt-chip:hover{border-color:var(--nv)}
+.pt-chip.sel{background:var(--nv);border-color:var(--nv);color:var(--wh)}
+.pt-chip[disabled]{opacity:.45;cursor:default}
+.pt-chip small{font-family:var(--mono);font-size:11px;color:var(--g500)}
+.pt-chip.sel small{color:var(--wh);opacity:.8}
+.pt-step{display:flex;gap:8px;align-items:center;font-size:12.5px;font-weight:700;color:var(--ink);margin:10px 0 6px}
+.pt-step i{font-style:normal;width:18px;height:18px;border-radius:50%;background:var(--nv);color:var(--wh);font-size:10.5px;display:inline-flex;align-items:center;justify-content:center}
+.pt-niv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px}
+.pt-lista{border:1px solid var(--bd);border-radius:var(--rs);max-height:250px;overflow:auto;background:var(--wh)}
+.pt-op{display:flex;align-items:center;gap:8px;width:100%;text-align:left;font:inherit;font-size:12.5px;padding:7px 10px;border:0;border-bottom:1px solid var(--g100);background:transparent;color:var(--ink);cursor:pointer}
+.pt-op:last-child{border-bottom:0}
+.pt-op:hover{background:var(--g50)}
+.pt-op.sel{background:var(--gold-bg)}
+.pt-op b{font-weight:600}
+.pt-op>span:not(.pt-pill):not(.pt-host):not(.pt-rad){flex:1;color:var(--g600);font-size:12px}
+.pt-op small{font-family:var(--mono);font-size:11px;color:var(--g500)}
+.pt-op .pt-sp{color:var(--ink)!important;font-size:12.5px!important;line-height:1.35}
+.pt-op .pt-sp small{font-family:var(--font);color:var(--g600)}
+.pt-rad{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--g400);flex:none}
+.pt-op.sel .pt-rad{border:4px solid var(--nv)}
+.pt-host{font-size:10.5px;border-radius:4px;padding:1px 5px;background:var(--g50);border:1px solid var(--bd);color:var(--g700);white-space:nowrap}
+.pt-ruta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:12.5px;background:var(--g50);border:1px solid var(--bd);border-radius:var(--rs);padding:6px 10px}
+.pt-ruta>span{color:var(--g500)}
+.pt-lnk{font:inherit;font-size:12px;font-weight:600;border:0;background:transparent;color:var(--nv);cursor:pointer;padding:0;margin-left:auto}
+.pt-lnk:hover{text-decoration:underline}
+.pt-prod-info{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:12px;color:var(--g700)}
+.pt-prod-info:empty{display:none}
+
+/* Lista desplegable */
+.pt-cbx{position:relative;display:flex;align-items:center;border:1px solid var(--g300);border-radius:var(--rs);background:var(--wh)}
+.pt-cbx:focus-within{border-color:var(--nv);box-shadow:0 0 0 2px rgba(0,86,145,.15)}
+.pt-cbx>input{flex:1;min-width:0;border:0!important;box-shadow:none!important;outline:none;background:transparent}
+.pt-cbx-b{flex:none;width:30px;height:30px;border:0;background:transparent;color:var(--g500);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.pt-cbx-b:hover{color:var(--ink)}
+.pt-cbx-b .ic{width:13px;height:13px;margin:0}
+.pt-cbx-a{border-left:1px solid var(--bd)}
+.pt-cbx-dd{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:2000;background:var(--wh);border:1px solid var(--g300);border-radius:var(--rs);box-shadow:0 8px 20px rgba(15,23,42,.14);max-height:320px;overflow:auto}
+.pt-cbx-dd[hidden]{display:none}
+.pt-cbx-h{display:flex;align-items:center;gap:6px;padding:7px 10px;border-bottom:1px solid var(--bd);font-size:12px;color:var(--g600);position:sticky;top:0;background:var(--wh);z-index:1}
+.pt-cbx-g{font-size:10.5px;font-weight:700;letter-spacing:.04em;color:var(--g600);padding:7px 10px 3px;background:var(--g50);border-bottom:1px solid var(--bd)}
+.pt-cbx-it{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 10px;border-bottom:1px solid var(--g100);font-size:12.5px;cursor:pointer}
+.pt-cbx-it:hover,.pt-cbx-it.act{background:var(--g50)}
+.pt-cbx-it.sel{background:var(--gold-bg)}
+.pt-cbx-ck{color:var(--nv);display:inline-flex}
+.pt-cbx-tx{display:flex;flex-direction:column;min-width:0}
+.pt-cbx-tx small{font-size:11.5px;color:var(--g600)}
+.pt-cbx-r{display:flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.pt-cbx-r .pt-pill{margin-left:0}
+.pt-cbx-vacio{padding:10px;color:var(--g500);font-size:12.5px}
+
+/* Módulo */
+#stage-pesticidas .mono,.pt-mono{font-family:var(--mono)}
+.pt-tabs{display:flex;gap:22px;border-bottom:1px solid var(--bd);margin-bottom:14px}
+.pt-tab{font:inherit;font-size:13.5px;font-weight:600;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--g600);padding:8px 2px;cursor:pointer}
+.pt-tab.sel{color:var(--nv);border-bottom-color:var(--nv)}
+.pt-cols{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-top:14px}
+.pt-cols:first-child{margin-top:0}
+.pt-panel{background:var(--wh);border:1px solid var(--bd);border-radius:var(--r)}
+.pt-fil{flex:1 1 280px;max-width:340px;padding:12px;display:flex;flex-direction:column;gap:12px}
+.pt-res{flex:999 1 600px;min-width:0;overflow:hidden}
+.pt-side{flex:1 1 260px;min-width:0;padding:12px 14px;font-size:12.5px;line-height:1.5;color:var(--g700)}
+.pt-side ul{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.pt-f select,.pt-f input[type=text],.pt-f input[type=date]{width:100%}
+.pt-chks{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--g700)}
+.pt-chks label,.pt-chk1{display:flex;gap:7px;align-items:center;font-size:12.5px;color:var(--g700)}
+.pt-chks input,.pt-chk1 input{width:auto}
+.pt-info{font-size:12px;line-height:1.5;color:var(--g700);background:var(--g50);border:1px solid var(--bd);border-radius:var(--rs);padding:8px 10px}
+.pt-res-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;border-bottom:1px solid var(--bd);font-size:13px}
+.pt-res-h>span:not(.pt-gb):not(.pt-pill){color:var(--g600)}
+.pt-tw{overflow-x:auto}
+.pt-t{border-collapse:collapse;width:100%;font-size:12.5px}
+.pt-t th{background:var(--g100);color:var(--g700);font-size:12px;font-weight:600;text-align:left;padding:7px 10px;border-bottom:1px solid var(--bd);white-space:nowrap}
+.pt-t td{padding:8px 10px;border-bottom:1px solid var(--g100);vertical-align:top}
+.pt-tr-dim td{color:var(--g500)}
+.pt-sub{font-size:11.5px;color:var(--g600);margin-top:2px}
+.pt-num{display:inline-flex;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--nv);color:var(--nv);font-weight:700;align-items:center;justify-content:center}
+.pt-vacio{padding:22px;text-align:center;color:var(--g500);font-size:13px}
+.pt-aviso{margin:8px 12px;font-size:12.5px;background:var(--warn-bg);border:1px solid var(--warn-bd);color:var(--warn);border-radius:var(--rs);padding:7px 10px}
+.pt-ley{font-size:11.5px;color:var(--g500);padding:8px 12px}
+.pt-ficha{display:grid;gap:5px;padding:10px 12px;font-size:12.5px;border-bottom:1px solid var(--bd)}
+.pt-ficha>div>span:first-child{display:inline-block;min-width:130px;color:var(--g600)}
+.pt-params{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end;padding:12px}
+.pt-pie{display:flex;justify-content:flex-end;gap:8px;padding:10px 12px;border-top:1px solid var(--bd);background:var(--g50)}
+.pt-cal-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;font-size:13px}
+.pt-k{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--g700)}
+.pt-k i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.pt-cal{table-layout:fixed;min-width:860px}
+.pt-cal td{height:56px;border-right:1px solid var(--g100);padding:5px}
+.pt-cal tbody th{background:var(--wh);border-right:1px solid var(--bd);border-bottom:1px solid var(--g100)}
+.pt-ap{display:block;width:100%;text-align:left;font:inherit;font-size:12px;line-height:1.35;border-radius:var(--rs);padding:4px 7px;margin-bottom:4px;cursor:pointer;border:1px solid var(--g300);background:var(--wh);color:var(--ink)}
+.pt-ap.act{outline:2px solid var(--nv);outline-offset:1px}
+.pt-ap.plan,.pt-k i.plan{background:var(--gold-bg);border:1px solid var(--gold-bd)}
+.pt-ap.hecha,.pt-k i.hecha{background:var(--nv);border:1px solid var(--nv);color:var(--wh)}
+.pt-ap.atr,.pt-k i.atr{background:var(--err-bg);border:1px solid var(--err-bd)}
+.pt-ap.conf,.pt-k i.conf{background:var(--warn-bg);border:1px solid var(--warn-bd)}
+.pt-acc{display:grid;gap:10px;padding:10px 12px 0}
+.pt-row{display:flex;gap:8px;align-items:center}
+.pt-row input{max-width:180px}
+.pt-cub{display:inline-flex;gap:5px;align-items:center;font-size:12.5px;border:1px solid var(--bd);border-radius:var(--rs);padding:4px 8px}
+.pt-cub input{width:auto}
+.pt-btn-err{color:var(--rd)!important;border-color:var(--rd)!important;margin-right:auto}
+.pt-acc .pt-pie{margin:0 -12px}
+.pt-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px}
+.pt-f2{grid-column:span 2}
+@media (max-width:700px){.pt-niv,.pt-form{grid-template-columns:1fr}.pt-f2{grid-column:auto}.pt-fil{max-width:none}}
+/* Recomendación compacta (una fila por producto) */
+.rec-f{display:grid;grid-template-columns:minmax(0,1fr) auto 110px auto;gap:10px;align-items:center;border:1px solid var(--bd);border-radius:var(--rs);padding:7px 10px;background:var(--wh)}
+.rec-f.rec-rep{opacity:.75;background:var(--g50)}
+.rec-fs{font-size:11.5px;color:var(--g600);margin-top:2px}
+.rec-fd{font-size:12px;white-space:nowrap}
+.rec-lista{gap:6px}
+/* Nombre científico, plaga elegida e historial */
+.pt-cient{color:var(--g600);font-weight:400}
+.pt-ruta-sel{background:var(--wh);font-size:13px}
+.pt-ruta-sel i{color:var(--g600)}
+.pt-hist{border:1px solid var(--bd);border-radius:var(--rs);background:var(--wh)}
+.pt-hist>summary{cursor:pointer;padding:8px 10px;font-size:12.5px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pt-hist[open]>summary{border-bottom:1px solid var(--bd)}
+.pt-hist .pt-t{font-size:12px}
+.pt-tr-warn td{background:var(--warn-bg)}
+@media (max-width:700px){.rec-f{grid-template-columns:1fr auto}}
+/* Calendario: celda con confirmar · selector de cubículos */
+.pt-ap{display:flex;flex-direction:column;gap:3px;cursor:default;box-sizing:border-box}
+.pt-ap-b{font:inherit;text-align:left;background:transparent;border:0;padding:0;color:inherit;cursor:pointer;width:100%}
+.pt-ap-ok{align-self:flex-end;font:inherit;font-size:11px;font-weight:600;border:1px solid var(--nv);background:var(--wh);color:var(--nv);border-radius:4px;padding:1px 8px;cursor:pointer}
+.pt-ap-ok:hover{background:var(--nv);color:var(--wh)}
+.pt-cub small{font-size:10.5px;color:var(--g600);margin-left:2px}
+.pt-cub-oc{border-color:var(--gold-bd);background:var(--gold-bg)}
+.pt-cub-acc{margin-top:4px;gap:10px}
+.pt-cub-acc .pt-lnk{margin:0}
