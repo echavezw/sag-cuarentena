@@ -1096,16 +1096,19 @@ async function eliminarRegistrosCompletos(items) {
   try {
     await ensureToken();
     // Get tab IDs for Detalle and Material
-    const sheetMeta = await fetch(`${BASE_URL}/${GS.sheetId}?fields=sheets.properties&key=${GS.apiKey}`);
+    const sheetMeta = await sheetsFetch(`${BASE_URL}/${GS.sheetId}?fields=sheets.properties&key=${GS.apiKey}`);
+    if(!sheetMeta.ok) throw new Error(`No se pudo leer la estructura del libro (${sheetMeta.status}). No se eliminó nada.`);
     const sheetMetaJson = await sheetMeta.json();
     const detailSheet = (sheetMetaJson.sheets||[]).find(s=>s.properties?.title===SHEET_DETALLE);
     const matSheet     = (sheetMetaJson.sheets||[]).find(s=>s.properties?.title===SHEET_MATERIAL);
-    const detailTabId  = detailSheet?.properties?.sheetId ?? 0;
+    // La pestaña Detalle es obligatoria: antes, si no se encontraba, se usaba la pestaña 0 (la primera) y se borraban filas de otra hoja.
+    if(!detailSheet) throw new Error(`No se encontró la pestaña "${SHEET_DETALLE}". No se eliminó nada.`);
+    const detailTabId  = detailSheet.properties.sheetId;
     const matTabId     = matSheet?.properties?.sheetId;
 
-    // Fetch fresh rows from both sheets
-    const detailRows = await fetchAllRows();
-    const matRows = matTabId!==undefined ? await fetchSheetRows(SHEET_MATERIAL) : [];
+    // Fetch fresh rows from both sheets (lecturas estrictas: un error de red/cuota aborta sin borrar)
+    const detailRows = await fetchAllRowsStrict();
+    const matRows = matTabId!==undefined ? await fetchSheetRowsStrict(SHEET_MATERIAL) : [];
 
     const detHdr = detailRows[0]||[];
     const iRes = detHdr.indexOf('Res.'), iSol = detHdr.indexOf('Solicitud');
@@ -1144,10 +1147,14 @@ async function eliminarRegistrosCompletos(items) {
 
     if(!requests.length) { setS('No se encontraron filas para eliminar.','warn'); return; }
 
-    await fetch(`${BASE_URL}/${GS.sheetId}:batchUpdate`,
+    const delResp = await sheetsFetch(`${BASE_URL}/${GS.sheetId}:batchUpdate`,
       {method:'POST',
        headers:{Authorization:`Bearer ${accessToken}`,'Content-Type':'application/json'},
        body:JSON.stringify({requests})});
+    if(!delResp.ok) {
+      const dt = await delResp.text().catch(()=> '');
+      throw new Error(`Google respondió ${delResp.status}: no se eliminó nada. ${dt.substring(0,120)}`);
+    }
 
     setS(`${items.length} registro(s) eliminado(s) correctamente.`,'ok');
     // Clear cache for deleted records if currently loaded

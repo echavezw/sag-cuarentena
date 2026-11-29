@@ -368,7 +368,7 @@ function _renderCondTabla() {
     return `<tr style="${it.yaCumplida?'opacity:.5':''}">
       <td${tdChkClick}><input type="checkbox" class="cond-chk" data-i="${i}" ${it.yaCumplida?'disabled':''} onclick="event.stopPropagation()"></td>
       <td style="padding:5px 8px;font-family:var(--mono)">${disp}</td>
-      <td style="padding:5px 8px;text-align:center">${it.cubiculo||'—'}</td>
+      <td style="padding:5px 8px;text-align:center">${escA(it.cubiculo)||'—'}</td>
       <td style="padding:5px 8px"><i>${it.especies.join(', ')||'—'}</i>${it.compl ? `<div style="font-size:11.5px;color:#7a5200;margin-top:2px">Complementario${it.varAn.length ? ': ' + it.varAn.join(', ') : ''}</div>` : ''}</td>
       <td style="padding:5px 8px">${it.condicionActual}${it.yaCumplida?' <span class="badge badge-gd" style="font-size:11px">Ya en esta condición</span>':''}</td>
       <td style="padding:5px 8px">${selectorCond}</td>
@@ -395,7 +395,7 @@ function _construirHTMLCambioCondiciones(items) {
       : ('Sol. ' + it.solicitud + ' (sin resolución)');
     return `<tr>
       <td style="padding:5px 8px;border:1px solid #ccc;font-family:monospace;white-space:nowrap">${disp}</td>
-      <td style="padding:5px 8px;border:1px solid #ccc;text-align:center;white-space:nowrap">${it.cubiculo||'—'}</td>
+      <td style="padding:5px 8px;border:1px solid #ccc;text-align:center;white-space:nowrap">${escA(it.cubiculo)||'—'}</td>
       <td style="padding:5px 8px;border:1px solid #ccc;font-style:italic">${it.especies||'—'}</td>
       <td style="padding:5px 8px;border:1px solid #ccc;text-align:center;white-space:nowrap">${it.condicionActual||'—'}</td>
       <td style="padding:5px 8px;border:1px solid #ccc;text-align:center;white-space:nowrap;font-weight:bold;color:#0F172A">${it.condicionRequerida}</td>

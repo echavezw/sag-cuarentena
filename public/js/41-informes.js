@@ -994,7 +994,7 @@ function _levTheadHTML(sortState, toggleFnName, tipo) {
   return `<tr><th style="text-align:center">#</th>${celdas}</tr>`;
 }
 function _levFilasHTML(items) {
-  return items.map((it,i)=>`<tr><td style="text-align:center;color:var(--g400);font-family:var(--mono)">${i+1}</td><td style="text-align:center;font-family:var(--mono)">${it.resAnio}</td><td style="text-align:center;font-family:var(--mono)">${fmtDisplay(_levFechaCompat(it))}</td><td style="text-align:center">${it.importador||''}</td></tr>`).join('');
+  return items.map((it,i)=>`<tr><td style="text-align:center;color:var(--g400);font-family:var(--mono)">${i+1}</td><td style="text-align:center;font-family:var(--mono)">${it.resAnio}</td><td style="text-align:center;font-family:var(--mono)">${fmtDisplay(_levFechaCompat(it))}</td><td style="text-align:center">${escA(it.importador)}</td></tr>`).join('');
 }
 
 let _levSort = { key: null, dir: 1 }; // orden activo de la tabla de resultado

@@ -1719,7 +1719,7 @@ function renderAlertsSidebar() {
         <div class="al-action">${a.action}</div>
         <div class="al-meta">
           <span class="al-tag ${tcls}">${a.tag}</span>
-          ${a.cub ? `<span class="al-cub">${a.cub}</span>` : ''}
+          ${a.cub ? `<span class="al-cub">${escA(a.cub)}</span>` : ''}
           ${a.imp ? `<span class="al-sub">${escA(a.imp)}</span>` : ''}
         </div>
         <div class="al-meta" style="margin-top:2px">

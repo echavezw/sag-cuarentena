@@ -422,9 +422,9 @@ function renderSeguimientoTabla() {
     return `<tr>
       <td data-segcol="chk">${chk}</td>
       <td data-segcol="res" style="font-family:var(--mono)"><a href="#" class="lnk-reg" title="Abrir ficha" onclick="event.preventDefault();_rzAbrirRS(${jsq(f.res||'')},${jsq(f.anioRes||'')},${jsq(f.nsol||'')})">${f.disp}</a></td>
-      <td data-segcol="imp">${f.importador||'—'}</td>
-      <td data-segcol="cub" style="text-align:center">${f.cubiculo||'—'}</td>
-      <td data-segcol="esp" style="font-style:italic" title="${(f.especieTxt||'').replace(/"/g,'&quot;')}">${f.especie||'—'}${f.complHtml||''}</td>
+      <td data-segcol="imp">${escA(f.importador)||'—'}</td>
+      <td data-segcol="cub" style="text-align:center">${escA(f.cubiculo)||'—'}</td>
+      <td data-segcol="esp" style="font-style:italic" title="${escA(f.especieTxt)}">${f.especie||'—'}${f.complHtml||''}</td>
       <td data-segcol="an" style="text-align:center">${_segBadgeAnalisis(f.analisisCanonico, f.requerida, f.estCCAAKind, f.estMuestreoKind, f.otraCondicionActiva)}</td>
       <td data-segcol="ccaaest" style="text-align:center">${f.ccaaEst}</td>
       <td data-segcol="estccaa" style="text-align:center">${f.estCCAAHtml}</td>
@@ -1097,7 +1097,7 @@ function renderCondPendientesLista(all) {
       <td style="text-align:center">${chk}</td>
       <td style="white-space:nowrap;font-family:var(--mono);font-size:12px;color:var(--g600)">${a.tag}</td>
       <td>${a.spsItem ? _spsAccionHtml(a) : _condPendActionText(a)}</td>
-      <td><a href="#" class="lnk-reg" onclick="event.preventDefault();_alAbrir(${i})">${a.reg || ''}</a><div class="al-sub">${a.imp||''}</div></td>
+      <td><a href="#" class="lnk-reg" onclick="event.preventDefault();_alAbrir(${i})">${escA(a.reg)}</a><div class="al-sub">${escA(a.imp)}</div></td>
       <td style="white-space:nowrap"><span class="sev-txt ${a.severity}">${sevLabel[a.severity]||a.severity}</span><div class="al-sub">${daysTxt}</div></td>
       <td style="white-space:nowrap;text-align:right">
         ${a.spsItem ? `<button class="btn btn-nv btn-sm" title="Redactar recordatorio de pago (Outlook)" onclick="_spsAlRecordar(${i})">${IC('mail')}Notificar</button> ` : ''}
@@ -1249,13 +1249,13 @@ function renderIncoming() {
   const cards = incoming.map(r => `
     <div class="al-inc-card" onclick="goStageFromAlert(${jsq(r.key)})">
       <div class="al-inc-top">
-        <span class="al-inc-reg">${r.reg}</span>
+        <span class="al-inc-reg">${escA(r.reg)}</span>
         <span class="al-inc-date">Ing. ${r.date}</span>
       </div>
-      <div class="al-inc-imp">${r.imp || '—'}</div>
-      <div class="al-inc-esp">${r.esp || '—'}</div>
+      <div class="al-inc-imp">${escA(r.imp) || '—'}</div>
+      <div class="al-inc-esp">${escA(r.esp) || '—'}</div>
       <div class="al-inc-footer">
-        ${r.cub ? `<span class="al-inc-pill">Cub. ${r.cub}</span>` : '<span class="al-inc-pill-g">Sin cubículo</span>'}
+        ${r.cub ? `<span class="al-inc-pill">Cub. ${escA(r.cub)}</span>` : '<span class="al-inc-pill-g">Sin cubículo</span>'}
         ${r.anTypes.map(t => `<span class="al-inc-pill-g">${t}</span>`).join('')}
       </div>
     </div>`).join('');
