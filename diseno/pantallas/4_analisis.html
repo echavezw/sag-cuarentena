@@ -1,0 +1,67 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../estilos.css"><style>.stage{display:block!important}</style></head><body><div class="content">
+<div class="stage" id="stage-4">
+  <div class="sec-h">
+    <div class="sec-n">IV</div>
+    <div>
+      <div class="sec-t">Analisis Fitosanitarios</div>
+      <div class="sec-s">Virus · Hongos · Bacterias · Fitoplasmas · Entomologico · Nematologico</div>
+    </div>
+    <div class="sec-actions">
+      <button class="btn btn-gh btn-sm" onclick="limpiarEtapa(4)">Limpiar</button>
+      <button class="btn btn-gh btn-sm" onclick="sugerirFechasMuestreo()" title="Calcula y completa fechas estimadas de muestreo vacías según lógica estacional">📅 Sugerir fechas</button>
+      <button class="btn btn-nv btn-sm" onclick="autoCargarAnalisis()">Auto-cargar plagas</button>
+      <button class="btn btn-gh btn-sm" onclick="abrirModalCondiciones(document.getElementById('f1-nsol')?.value||'')" title="Solicitar cambio de condiciones ambientales para esta solicitud">📧 Cambio Condiciones</button>
+      <span id="cond-badge-ficha" class="badge badge-gd" style="display:none;font-size:10px"></span>
+    </div>
+  </div>
+  <div id="cond-bitacora-wrap" style="margin-bottom:14px">
+    <div style="display:flex;align-items:center;gap:8px;cursor:pointer" onclick="_toggleBitacoraCondiciones()">
+      <span id="cond-bit-toggle-icon" style="font-size:11px;transition:transform .15s">▶</span>
+      <span style="font-size:12px;font-weight:600;color:var(--g600)">🧪 Bitácora Condiciones Ambientales</span>
+      <span id="cond-bit-count" style="font-size:11px;color:var(--g400)"></span>
+    </div>
+    <div id="cond-bitacora-body" style="display:none;margin-top:8px;border:1px solid var(--g200);border-radius:var(--rs);overflow:auto;max-height:260px">
+      <table class="tbl" style="width:100%">
+        <thead><tr>
+          <th>Fecha Envío</th><th>Cambio</th><th>Enviado a</th><th>Fecha Real del Cambio</th><th>Confirmado por</th><th></th>
+        </tr></thead>
+        <tbody id="cond-bitacora-tbody"><tr><td colspan="6" style="text-align:center;padding:10px;color:var(--g400)">Sin registros.</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="tabs" id="tabs-4">
+    <button class="tab active" onclick="showTab(4,0)">Virologico</button>
+    <button class="tab" onclick="showTab(4,1)">Micologico</button>
+    <button class="tab" onclick="showTab(4,2)">Bacteriologico</button>
+    <button class="tab" onclick="showTab(4,3)">Fitoplasma</button>
+    <button class="tab" onclick="showTab(4,4)">Entomologico</button>
+    <button class="tab" onclick="showTab(4,5)">Nematologico</button>
+  </div>
+
+  <div id="res-bar-4" class="res-bar" style="display:none;border-radius:0">
+    <div><div class="rb-lbl">Resolucion</div><div class="rb-val" id="rb4-res">—</div></div>
+    <div class="rb-sep"></div>
+    <div><div class="rb-lbl">Importador</div><div class="rb-txt" id="rb4-imp">—</div></div>
+  </div>
+
+  <!-- Analysis tabs - one per type -->
+  <div id="an-tabs-wrap">
+    <div class="tab-panel active" id="t4-0"><div class="tab-body" id="an-body-0"></div></div>
+    <div class="tab-panel" id="t4-1"><div class="tab-body" id="an-body-1"></div></div>
+    <div class="tab-panel" id="t4-2"><div class="tab-body" id="an-body-2"></div></div>
+    <div class="tab-panel" id="t4-3"><div class="tab-body" id="an-body-3"></div></div>
+    <div class="tab-panel" id="t4-4"><div class="tab-body" id="an-body-4"></div></div>
+    <div class="tab-panel" id="t4-5"><div class="tab-body" id="an-body-5"></div></div>
+  </div>
+
+  <div class="stage-nav">
+    <button class="btn btn-gh btn-sm" onclick="goStage(3)">&#8592; III. ECA</button>
+    <span class="stage-pg">4 / 7</span>
+    <button class="btn btn-nv btn-sm" onclick="goStage(5)">V. Cobro &#8594;</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     ETAPA V — COBRO
+════════════════════════════════════ -->
+</div></body></html>

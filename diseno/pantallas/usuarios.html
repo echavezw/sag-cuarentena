@@ -1,0 +1,31 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../estilos.css"><style>.stage{display:block!important}</style></head><body><div class="content">
+<div class="stage" id="stage-usuarios">
+  <div class="sec-h">
+    <div class="sec-n">U</div>
+    <div><div class="sec-t">Gestionar Usuarios</div><div class="sec-s">Crear, editar y desactivar cuentas de acceso</div></div>
+    <div class="sec-actions">
+      <button class="btn btn-gh btn-sm" onclick="recargarUsuarios()">Actualizar</button>
+    </div>
+  </div>
+  <div class="tab-body" style="padding:18px">
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:14px;align-items:end">
+      <div class="ff c2"><label class="lbl">Usuario</label><input id="nu-user" placeholder="ej. jperez"></div>
+      <div class="ff c2"><label class="lbl">Clave</label><input id="nu-pass" type="password" placeholder="Mínimo 6 caracteres"></div>
+      <div class="ff c1"><label class="lbl">Rol</label>
+        <select id="nu-rol"><option value="usuario_basico">usuario_basico</option><option value="admin">admin</option></select></div>
+      <div class="ff c1"><button class="btn btn-nv btn-sm" onclick="crearUsuario()" style="width:100%;justify-content:center">+ Crear</button></div>
+    </div>
+    <div id="usuarios-result" style="font-size:11.5px;margin-bottom:10px"></div>
+    <div style="overflow:auto;border:1px solid var(--g200);border-radius:var(--rs)">
+      <table class="tbl" id="usuarios-table">
+        <thead><tr><th>Usuario</th><th>Rol</th><th>Activo</th><th>Acciones</th></tr></thead>
+        <tbody id="usuarios-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     ACCESO IMPORTADORES
+════════════════════════════════════ -->
+</div></body></html>

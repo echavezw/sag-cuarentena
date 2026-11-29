@@ -1,0 +1,2475 @@
+<!DOCTYPE html><!-- SAG-ECA v2.0 -->
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
+<meta http-equiv="Pragma" content="no-cache"/>
+<meta http-equiv="Expires" content="0"/>
+<title>SAG · Cuarentena Vegetal ECA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --nv:#006cb8;--nv2:#005691;--nv3:#0080d6;--inkv:#0A1628;--bg:#F6F4EF;--bd:#D9D4C8;
+  --gd:#006cb8;--gdl:#3b9bd9;--gds:rgba(0,108,184,.15);--rd:#ef3f44;--rds:rgba(239,63,68,.15);
+  --wh:#fff;--g50:#F5F6F7;--g100:#ECEEF1;--g200:#D4D8DE;
+  --g400:#8C94A0;--g600:#4A5568;--g700:#2D3748;--ink:#0D1117;
+  --ok:#16a34a;--ok-bg:#f0fff4;--ok-bd:#86efac;
+  --warn:#b45309;--warn-bg:#fffbeb;--warn-bd:#fcd34d;
+  --err:#dc2626;--err-bg:#fff0f0;--err-bd:#fca5a5;
+  --gold-bg:#F3EFE8;--gold-bd:rgba(184,151,90,.3);
+  --font:'Inter',sans-serif;--serif:'Cormorant Garamond',Georgia,serif;
+  --mono:'JetBrains Mono',monospace;
+  --sh:0 2px 12px rgba(0,0,0,.07);--sh2:0 4px 20px rgba(0,0,0,.10);
+  --r:10px;--rs:6px;
+}
+.bit-chip{display:inline-flex;align-items:center;padding:6px 13px;border-radius:20px;
+  border:1px solid var(--g200);background:var(--wh);color:var(--g600);font-size:12px;
+  cursor:pointer;user-select:none}
+.bit-chip.sel{border-color:var(--gd);color:var(--gd);background:var(--gds)}
+.bit-tipo-btn{display:flex;align-items:center;gap:8px;padding:11px 12px;border-radius:var(--rs);
+  border:1px solid var(--g200);background:var(--g50);cursor:pointer;font-size:12.5px;color:var(--g600)}
+.bit-tipo-btn.sel{border-color:var(--gd);color:var(--gd);background:var(--gds)}
+.bit-card{background:var(--g50);border:1px solid var(--g200);border-radius:var(--r);padding:14px 16px}
+.bit-card .lbl2{font-size:10px;color:var(--g400);letter-spacing:.06em;text-transform:uppercase}
+.bit-card .val{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--gd);margin-top:4px}
+.bit-card .sub{font-size:10px;color:var(--g400);margin-top:2px}
+.bit-entry{display:flex;gap:12px;background:var(--wh);border:1px solid var(--g200);
+  border-radius:var(--rs);padding:12px 14px;margin-bottom:7px}
+.bit-dot{width:9px;height:9px;border-radius:50%;margin-top:5px;flex-shrink:0}
+#bit-drawer-overlay{position:fixed;inset:0;z-index:200;display:none;pointer-events:none}
+#bit-drawer{position:fixed;top:12%;left:50%;transform:translateX(-50%);background:var(--wh);
+  border-radius:var(--r);width:780px;height:600px;min-width:460px;min-height:340px;
+  max-width:96vw;max-height:92vh;padding:0 0 20px;overflow:auto;resize:both;
+  box-shadow:var(--sh2);border:1px solid var(--g200);pointer-events:auto;display:flex;flex-direction:column}
+#bit-drawer-handle{cursor:move;user-select:none;padding:12px 22px;border-bottom:1px solid var(--g200);
+  display:flex;align-items:center;justify-content:space-between;flex-shrink:0;background:var(--g50);
+  border-radius:var(--r) var(--r) 0 0}
+#bit-drawer-close{cursor:pointer;font-size:18px;color:var(--g400);line-height:1;padding:2px 6px}
+#bit-drawer-close:hover{color:var(--rd)}
+#bit-drawer-body{overflow-y:auto;flex:1;padding-top:16px}
+html{font-size:14px;-webkit-font-smoothing:antialiased}
+body{font-family:var(--font);font-weight:300;background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.6}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-thumb{background:var(--g200);border-radius:99px}
+
+/* ── LAYOUT ── */
+.app{display:flex;flex-direction:column;min-height:100vh}
+.body-wrap{display:flex;flex:1;min-height:0}
+
+/* ── TOPBAR ── */
+.top{position:sticky;top:0;z-index:100;background:var(--nv);height:48px;
+  display:flex;align-items:center;padding:0 16px;gap:10px;
+  box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.top-logo{width:38px;height:34px;border-radius:5px;flex-shrink:0;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;background:#fff}
+.top-logo img{width:100%;height:100%;object-fit:contain}
+.top-title{font-size:11px;font-weight:500;color:rgba(255,255,255,.55);letter-spacing:.02em}
+.top-sub{font-size:9px;font-style:italic;color:rgba(255,255,255,.22)}
+.top-mid{margin-left:12px;display:flex;align-items:center;gap:6px}
+#active-badge{display:none;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  border-radius:5px;padding:2px 10px;font-size:10px;font-family:var(--mono);color:rgba(255,255,255,.7);
+  align-items:center;gap:7px}
+#mode-badge{font-size:8px;padding:1px 6px;border-radius:99px;background:rgba(255,255,255,.14);color:rgba(255,255,255,.6)}
+.top-nav-btns{display:none;gap:4px}
+.top-nav-btns button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
+  color:rgba(255,255,255,.7);border-radius:4px;padding:2px 8px;font-size:12px;cursor:pointer;transition:all .12s}
+.top-nav-btns button:hover{background:rgba(255,255,255,.14)}
+#gs-badge{margin-left:auto;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  border-radius:99px;padding:2px 10px;font-size:9px;display:flex;align-items:center;gap:5px;
+  font-family:var(--mono);color:rgba(255,255,255,.4)}
+.dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.15)}
+.dot.ok{background:#4ade80;box-shadow:0 0 4px #4ade8060}
+.dot.warn{background:#fbbf24}.dot.err{background:#f87171}
+
+/* ── LEFT SIDEBAR ── */
+.sidebar{width:196px;flex-shrink:0;background:var(--wh);border-right:0.5px solid var(--g200);
+  position:sticky;top:48px;height:calc(100vh - 48px);overflow-y:auto;
+  display:flex;flex-direction:column;transition:width .2s ease;overflow-x:hidden}
+.sidebar.sb-collapsed{width:46px}
+/* toggle button */
+.sb-toggle-btn{height:36px;display:flex;align-items:center;justify-content:flex-end;
+  padding:0 10px;border-bottom:0.5px solid var(--g100);flex-shrink:0}
+.sidebar.sb-collapsed .sb-toggle-btn{justify-content:center}
+.sb-toggle-btn button{background:transparent;border:none;cursor:pointer;
+  color:var(--g400);font-size:13px;padding:3px 4px;border-radius:4px;
+  transition:color .12s;line-height:1}
+.sb-toggle-btn button:hover{color:var(--ink)}
+.sb-sec{padding:8px 12px 3px;font-size:8px;font-weight:700;text-transform:uppercase;
+  letter-spacing:1.3px;color:var(--g400);white-space:nowrap;transition:opacity .15s}
+.sidebar.sb-collapsed .sb-sec{opacity:0;height:0;padding:0;overflow:hidden}
+.sb-item{display:flex;align-items:center;gap:8px;padding:0 11px;height:31px;cursor:pointer;
+  font-size:11.5px;font-weight:400;color:var(--g600);
+  border-left:2px solid transparent;transition:all .1s;white-space:nowrap;overflow:hidden}
+.sb-item:hover{background:var(--g50);color:var(--ink)}
+.sb-item.active{background:var(--gold-bg);color:var(--ink);font-weight:500;border-left-color:var(--gd)}
+.sidebar.sb-collapsed .sb-item{padding:0;justify-content:center;border-left:none}
+.sidebar.sb-collapsed .sb-item.active{background:var(--gold-bg);border-radius:0}
+.sb-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-left:auto;
+  background:var(--g200);transition:background .3s,box-shadow .3s;min-width:6px;cursor:help}
+.sidebar.sb-collapsed .sb-dot{display:none}
+.sb-dot.ok{background:var(--ok)}
+.sb-dot.warn{background:#f59e0b}
+.sb-dot.empty{background:var(--g200)}
+.sb-dot.dirty{background:#f59e0b;box-shadow:0 0 0 2px rgba(245,158,11,.3);
+  animation:pulse-dot 1.5s ease-in-out infinite}
+@keyframes pulse-dot{0%,100%{box-shadow:0 0 0 2px rgba(245,158,11,.3)}
+  50%{box-shadow:0 0 0 4px rgba(245,158,11,.15)}}
+#unsaved-banner{display:none;font-size:9px;font-weight:600;color:#b45309;
+  background:#fffbeb;border:1px solid #fcd34d;border-radius:4px;
+  padding:3px 7px;text-align:center;margin-bottom:5px;letter-spacing:.3px;white-space:nowrap}
+#unsaved-banner.show{display:block}
+.sidebar.sb-collapsed #unsaved-banner{font-size:0;padding:4px;border-radius:50%;
+  width:26px;height:26px;margin:0 auto 5px;display:flex;align-items:center;justify-content:center}
+.sidebar.sb-collapsed #unsaved-banner.show::before{content:'●';font-size:9px;color:#b45309}
+.sb-num{font-size:9px;font-family:var(--mono);color:var(--g400);
+  min-width:20px;text-align:center;flex-shrink:0;transition:color .1s}
+.sb-item.active .sb-num{color:var(--gd)}
+.sidebar.sb-collapsed .sb-item .sb-num{min-width:auto}
+.sb-lbl{flex:1;overflow:hidden;transition:opacity .15s,width .15s}
+.sidebar.sb-collapsed .sb-lbl{opacity:0;width:0;overflow:hidden}
+.sb-divider{border:none;border-top:0.5px solid var(--g100);margin:5px 0}
+.sb-actions{padding:10px 8px;margin-top:auto;flex-shrink:0}
+.sidebar.sb-collapsed .sb-actions{padding:8px 5px}
+.sb-actions .btn{width:100%;justify-content:center;font-size:11.5px;margin-bottom:6px}
+
+/* ── MAIN CONTENT ── */
+.content{flex:1;padding:20px 20px 60px;min-width:0;transition:max-width .2s}
+
+/* ── RIGHT TIMELINE ── */
+.timeline{width:220px;flex-shrink:0;background:var(--wh);border-left:1px solid var(--g200);
+  transition:width .2s,padding .2s;
+  position:sticky;top:48px;height:calc(100vh - 48px);overflow-y:auto;padding:14px 12px}
+.timeline.collapsed{width:32px;padding:8px 4px;overflow:hidden;}
+.timeline.collapsed #tl-body{display:none}
+.timeline.collapsed .tl-title{display:none}
+.timeline.collapsed #tl-collapse-btn{font-size:11px;writing-mode:initial}
+/* keep button visible when collapsed */
+.timeline.collapsed > div { justify-content:center; }
+.tl-title{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--ink);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--g100)}
+.tl-item{display:flex;gap:8px;padding:7px 0;position:relative;align-items:flex-start}
+.tl-item::before{content:'';position:absolute;left:9px;top:27px;bottom:-7px;width:1px;background:var(--g200)}
+.tl-item:last-child::before{display:none}
+.tl-dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--g200);background:var(--wh);
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;
+  color:var(--g400);z-index:1;margin-top:1px;transition:all .2s}
+.tl-dot::after{content:''}
+.tl-item.done .tl-dot::after{content:'✓';color:#fff;font-size:9px;font-weight:700}
+.tl-item.active .tl-dot::after{content:'●';color:#fff;font-size:7px}
+.tl-sub .tl-dot{width:12px;height:12px;font-size:8px;border-width:1.5px;margin-top:2px}
+.tl-item.done .tl-dot{background:var(--ok);border-color:var(--ok);color:#fff}
+.tl-item.active .tl-dot{background:var(--nv);border-color:var(--inkv);color:#fff}
+.tl-info{flex:1;min-width:0}
+.tl-label{font-size:11px;font-weight:600;color:var(--g700);line-height:1.35;word-break:break-word}
+.tl-item.done .tl-label{color:var(--g500);font-weight:400}
+.tl-item.active .tl-label{color:var(--inkv);font-weight:700}
+.tl-date{font-family:var(--mono);font-size:9px;color:var(--g400);margin-top:2px}
+.tl-check{display:flex;align-items:center;gap:4px;margin-top:3px}
+.tl-check input[type=checkbox]{display:none}
+.tl-check label{font-size:9.5px;color:var(--g400);cursor:pointer;display:flex;align-items:center;gap:4px}
+.tl-check label::before{content:'';display:inline-block;width:13px;height:13px;border:1.5px solid var(--g200);border-radius:3px;background:#fff;flex-shrink:0;transition:all .15s}
+.tl-item.done .tl-check label::before{content:'✓';background:var(--ok);border-color:var(--ok);color:#fff;font-size:9px;font-weight:700;line-height:13px;text-align:center}
+.tl-item.done .tl-check label{color:var(--ok)}
+.tl-item.active .tl-check label::before{border-color:var(--inkv)}
+
+/* ── STAGES ── */
+.stage{display:none}.stage.active{display:block}
+
+/* Stage header: dark card */
+.sec-h{background:transparent;border-radius:0;padding:2px 2px 14px;display:flex;align-items:flex-start;gap:12px}
+.sec-n{width:40px;height:40px;border-radius:50%;border:2px solid var(--nv);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:19px;font-weight:700;color:var(--nv);flex-shrink:0}
+.sec-t{font-family:var(--serif);font-size:24px;font-weight:700;color:var(--inkv)}
+.sec-s{font-size:12px;color:var(--g600);margin-top:2px}
+.sec-actions{margin-left:auto;display:flex;gap:7px;align-items:center}
+
+/* Stage tabs (fichas) */
+.tabs{background:transparent;display:flex;flex-wrap:wrap;gap:0;overflow-x:auto;border-bottom:1px solid var(--bd)}
+.tab{padding:9px 4px;margin-right:22px;font-size:13.5px;font-weight:400;color:var(--g600);cursor:pointer;border:none;background:none;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .12s;font-family:var(--font)}
+.tab.active{color:var(--nv);background:none;border-bottom-color:var(--nv);font-weight:600}
+.tab:hover:not(.active){color:var(--inkv);background:none}
+.tab-panel{display:none}.tab-panel.active{display:block}
+.tab-body{background:var(--wh);border:1px solid var(--bd);border-radius:8px;padding:24px;box-shadow:0 6px 16px rgba(10,22,40,.06)}
+
+/* Stage nav */
+.stage-nav{display:flex;align-items:center;justify-content:space-between;
+  margin-top:14px;padding-top:12px;border-top:1px solid var(--g100)}
+.stage-pg{font-size:11px;color:var(--g400);font-family:var(--mono)}
+
+/* ── FORM ELEMENTS ── */
+.fg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 14px;margin-bottom:14px}
+.fg2{grid-template-columns:repeat(2,1fr)}.fg3{grid-template-columns:repeat(3,1fr)}
+.c1{grid-column:span 1}.c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 4}
+.ff{display:flex;flex-direction:column;gap:4px}
+.lbl{font-size:12px;font-weight:500;color:#333;text-transform:none;letter-spacing:0;display:flex;align-items:center;gap:5px}
+
+/* ── Field hierarchy ── */
+/* Primary: larger input, darker label, subtle gold-left border */
+.ff-primary .lbl{font-size:12px;font-weight:700;color:var(--inkv);letter-spacing:0}
+.ff-primary input,.ff-primary select{border-color:var(--inkv);background:#fff;
+  font-size:14px;font-weight:500;padding:9px 11px}
+.ff-primary input:focus,.ff-primary select:focus{border-color:var(--inkv);
+  box-shadow:0 0 0 3px rgba(10,22,40,.12)}
+/* Secondary: smaller, muted */
+.ff-secondary .lbl{font-size:11.5px;font-weight:500;color:var(--g600);letter-spacing:0}
+.ff-secondary input,.ff-secondary select,.ff-secondary textarea{
+  font-size:11.5px;background:var(--g50);border-color:var(--g200);color:var(--g600)}
+.ff-secondary input:focus,.ff-secondary select:focus{border-color:var(--g400);
+  box-shadow:none;background:#fff}
+.lbl .req{color:var(--gd)}.lbl .auto{background:var(--gold-bg);color:var(--gd);font-size:8px;padding:1px 5px;border-radius:99px;font-weight:700;text-transform:none;letter-spacing:0;border:1px solid var(--gold-bd)}
+.lbl .ro{background:var(--g100);color:var(--g400);font-size:8px;padding:1px 5px;border-radius:99px;font-weight:700;text-transform:none}
+
+/* ── MODO COMPACTO ── */
+body.compact .tbl{font-size:11px}
+body.compact .tbl thead th{padding:4px 6px;font-size:8.5px}
+body.compact .tbl tbody td{padding:2px 4px}
+body.compact .tbl select,body.compact .tbl input{font-size:11px;padding:3px 4px}
+body.compact .tab-body{padding:12px}
+body.compact .fg{gap:8px 10px}
+body.compact .ff{gap:2px}
+body.compact input,body.compact select{padding:5px 7px;font-size:12px}
+#compact-btn{transition:all .15s}
+body.compact #compact-btn{background:var(--nv);color:rgba(255,255,255,.8)}
+@keyframes auto-flash{0%{background:rgba(184,151,90,.25)}100%{background:var(--g50)}}
+input.auto-filled{animation:auto-flash .6s ease-out}
+input,select,textarea{padding:9px 11px;border:1px solid var(--bd);border-radius:var(--rs);
+  font-size:14px;font-family:var(--font);width:100%;color:var(--ink);background:var(--wh);
+  outline:none;-webkit-appearance:none;transition:border .12s,box-shadow .12s}
+/* La regla genérica de arriba (padding grande + appearance:none) deja los
+   checkboxes sin indicador visual de marcado fuera de .tbl (que tiene su
+   propio estilo con checkmark). Se restaura apariencia nativa + accent-color
+   para que se vea claramente el tick al marcar. */
+input[type="checkbox"]{
+  width:15px;height:15px;padding:0;border-radius:3px;
+  -webkit-appearance:checkbox;appearance:auto;
+  accent-color:var(--gd,#B8975A);cursor:pointer;flex-shrink:0;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--nv);box-shadow:0 0 0 3px rgba(0,108,184,.14);background:#fff}
+input[readonly]{background:var(--g50);border-color:var(--g100);color:var(--g600);cursor:default;font-family:var(--mono);font-size:12px}
+input[readonly]:focus{box-shadow:none;border-color:var(--g100)}
+textarea{resize:vertical;min-height:60px;line-height:1.5}
+select{cursor:pointer}
+input[type=date]{font-family:var(--mono);font-size:12px}
+input[type=number]{font-family:var(--mono)}
+.divider{border:none;border-top:1px solid #ECE9E1;margin:16px 0}
+
+/* ── BUTTONS ── */
+.btn{padding:7px 15px;border-radius:var(--rs);border:none;font-family:var(--font);
+  font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;
+  gap:6px;transition:all .12s;white-space:nowrap}
+.btn-nv{background:var(--nv);color:#fff;border:1.5px solid var(--nv)}
+.btn-nv:hover{background:var(--nv2)}
+.btn-gd{background:var(--gd);color:#fff;box-shadow:0 3px 12px rgba(184,151,90,.3)}
+.btn-gd:hover{background:#a6844a}
+.btn-gh{background:var(--wh);border:1.5px solid var(--g300);color:var(--ink)}
+.btn-gh:hover{border-color:var(--inkv);color:var(--inkv);background:var(--g50)}
+.btn-sm{padding:5px 11px;font-size:11px}
+.btn-danger{background:var(--err);color:#fff}
+
+/* ── TABLES ── */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--g200);border-radius:var(--rs);margin-top:10px}
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl tbody tr:nth-child(even){background:var(--g50)}
+.tbl tbody tr:nth-child(odd){background:var(--wh)}
+.tbl tbody tr:hover{background:var(--g50)}
+.tbl thead th input[type="checkbox"],
+.tbl tbody td input[type="checkbox"]{
+  appearance:none;-webkit-appearance:none;-moz-appearance:none;
+  width:15px;height:15px;cursor:pointer;flex-shrink:0;
+  border:1.5px solid var(--g400);border-radius:3px;background:var(--wh);
+  position:relative;vertical-align:middle;margin:0;
+}
+.tbl thead th input[type="checkbox"]{border-color:rgba(255,255,255,.7);background:transparent}
+.tbl tbody td input[type="checkbox"]:checked{
+  background:var(--gd);border-color:var(--gd);
+}
+.tbl tbody td input[type="checkbox"].panel-chk-ticked:checked,
+.tbl tbody td input[type="checkbox"]:checked.panel-chk-ticked{
+  background:var(--ok)!important;border-color:var(--ok)!important;
+}
+.tbl input[type="checkbox"]:checked::after{
+  content:'';position:absolute;left:4px;top:1px;
+  width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;
+  transform:rotate(45deg);
+}
+.tbl thead th input[type="checkbox"]{border-color:rgba(255,255,255,.6)}
+.tbl thead th{background:var(--nv);color:rgba(255,255,255,.75);padding:7px 9px;
+  font-size:9.5px;font-weight:600;letter-spacing:.4px;text-align:left;
+  border-bottom:2px solid rgba(255,255,255,.15);white-space:nowrap;position:sticky;top:0}
+/* Búsqueda Rápida: border-collapse:collapse (heredado de .tbl) rompe position:sticky
+   en el thead en varios navegadores — se fuerza separate solo para esta tabla. */
+#panel-table{border-collapse:separate;border-spacing:0}
+#panel-table td{text-align:center}
+#panel-table td.pcol-left{text-align:left}
+#panel-table thead th{position:sticky;top:0;z-index:6;text-align:center}
+/* Seguimiento de Actividades: mismo problema de sticky que Búsqueda Rápida */
+#seg-tabla{border-collapse:separate;border-spacing:0}
+#seg-tabla thead th{position:sticky;top:0;z-index:6}
+.panel-col-resize{
+  position:absolute;right:0;top:0;bottom:0;width:6px;cursor:col-resize;
+  background:transparent;z-index:5;
+}
+.panel-col-resize:hover{background:rgba(255,255,255,.25)}
+.cobro-col-resize{
+  position:absolute;right:0;top:0;bottom:0;width:6px;cursor:col-resize;
+  z-index:5;background:rgba(184,151,90,.15);
+}
+.cobro-col-resize:hover{background:rgba(184,151,90,.5)}
+.panel-col-grip{
+  cursor:grab;opacity:.45;font-size:11px;margin-right:2px;display:inline-block;
+}
+.panel-col-grip:hover{opacity:.9}
+.panel-col-filter-btn{
+  cursor:pointer;opacity:.5;font-size:9px;margin-left:4px;display:inline-block;
+}
+.panel-col-filter-btn:hover{opacity:1}
+.panel-col-filter-btn.active{opacity:1;color:var(--gd)}
+.panel-col-filter-menu{
+  position:absolute;top:100%;left:0;z-index:50;background:var(--wh);color:var(--ink);
+  border:1px solid var(--g200);border-radius:6px;box-shadow:0 6px 20px rgba(0,0,0,.15);
+  padding:8px;min-width:160px;max-height:260px;overflow-y:auto;font-weight:400;
+  text-transform:none;letter-spacing:normal;font-size:11.5px;
+}
+.panel-col-filter-menu label{display:flex;align-items:center;gap:6px;padding:3px 2px;cursor:pointer;white-space:nowrap}
+.panel-col-filter-menu .pcf-actions{display:flex;gap:6px;margin-top:6px;padding-top:6px;border-top:1px solid var(--g100)}
+#panel-table{table-layout:fixed}
+#panel-table th,#panel-table td{overflow:hidden;text-overflow:ellipsis}
+.tbl tbody td{border-bottom:1px solid var(--g100);padding:3px 6px;vertical-align:middle}
+.tbl tbody tr:last-child td{border-bottom:none}
+.tbl tbody tr:hover td{background:var(--g50)}
+.tbl select,.tbl input{border:none;background:transparent;padding:5px 6px;font-size:12px;
+  width:100%;border-radius:3px;outline:none;font-family:var(--font)}
+.tbl select:focus,.tbl input:focus{background:var(--g100)}
+.tbl input[type=number]{font-family:var(--mono)}
+#cobro-tbl input[type=number]{text-align:center;display:block;margin:0 auto}
+.tbl input[type=checkbox]{width:14px;height:14px;accent-color:var(--gd);cursor:pointer}
+.add-row{margin-top:8px;background:none;border:1.5px dashed rgba(184,151,90,.4);
+  color:var(--gd);padding:6px 14px;border-radius:var(--rs);font-size:12px;cursor:pointer;
+  font-family:var(--font);font-weight:500;transition:all .12s}
+.add-row:hover{background:var(--gold-bg);border-color:var(--gd)}
+.del-btn{background:none;border:none;color:var(--g400);cursor:pointer;font-size:14px;
+  padding:0 3px;border-radius:3px;transition:all .12s}
+.del-btn:hover{color:var(--err);background:var(--err-bg)}
+
+/* ── STATUS / INFO ── */
+.status-bar{background:var(--gold-bg);border:1px solid var(--gold-bd);border-left:3px solid var(--gd);
+  border-radius:var(--rs);padding:8px 13px;font-size:11.5px;color:#5a3e1c;margin-bottom:14px;
+  display:flex;align-items:center;gap:7px;font-family:var(--mono);font-weight:500}
+.status-bar.ok{background:var(--ok-bg);border-color:var(--ok-bd);border-left-color:var(--ok);color:#14532d}
+.status-bar.warn{background:var(--warn-bg);border-color:var(--warn-bd);border-left-color:var(--warn);color:var(--warn)}
+.status-bar.err{background:var(--err-bg);border-color:var(--err-bd);border-left-color:var(--err);color:#7a1c1c}
+.info-box{background:var(--gold-bg);border:1px solid var(--gold-bd);border-left:3px solid var(--gd);
+  border-radius:var(--rs);padding:9px 13px;font-size:12px;color:#5a3e1c;margin-bottom:12px;line-height:1.55}
+
+/* ── BADGES ── */
+.badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:10px;font-weight:600}
+.badge-ok{background:var(--ok-bg);color:#14532d;border:1px solid var(--ok-bd)}
+.badge-warn{background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn-bd)}
+.badge-err{background:var(--err-bg);color:#7a1c1c;border:1px solid var(--err-bd)}
+.badge-gd{background:var(--gold-bg);color:var(--gd);border:1px solid var(--gold-bd)}
+.badge-nv{background:var(--nv);color:#fff}
+
+/* ── RES BAR ── */
+.res-bar{background:var(--nv);border-radius:var(--r);padding:10px 16px;margin-bottom:14px;
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;box-shadow:var(--sh)}
+.rb-lbl{font-size:8px;opacity:.4;text-transform:uppercase;letter-spacing:1px;font-family:var(--mono);margin-bottom:1px}
+.rb-val{font-family:var(--serif);font-size:18px;font-weight:700;color:#fff}
+.rb-txt{font-size:12px;color:rgba(255,255,255,.7);font-weight:400}
+.rb-sep{width:1px;height:28px;background:rgba(255,255,255,.12);flex-shrink:0}
+
+/* ── CONFIG ── */
+.cfg-step{background:var(--wh);border:1px solid var(--g100);border-radius:var(--r);padding:18px;margin-bottom:12px;box-shadow:var(--sh)}
+.cfg-step-title{font-family:var(--serif);font-size:16px;font-weight:700;display:flex;align-items:center;margin-bottom:14px}
+.cfg-num{width:24px;height:24px;border-radius:50%;background:var(--nv);color:#fff;
+  font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-right:10px;flex-shrink:0}
+.code{background:#0d1117;color:#c9d1d9;font-family:var(--mono);font-size:11px;
+  padding:12px 16px;border-radius:var(--rs);overflow-x:auto;white-space:pre;line-height:1.65;margin:8px 0}
+
+/* ── MODAL ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(10,22,40,.55);
+  z-index:300;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.modal-overlay.open{display:flex}
+.modal{background:var(--wh);border-radius:12px;padding:24px;max-width:440px;width:92%;box-shadow:var(--sh2)}
+.modal-title{font-family:var(--serif);font-size:20px;font-weight:700;margin-bottom:8px}
+.modal-body{font-size:13px;color:var(--g600);line-height:1.6;margin-bottom:18px}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end}
+
+/* ── JSON MODAL ── */
+#json-modal textarea{font-family:var(--mono);font-size:11px;min-height:160px;background:var(--g50)}
+
+/* ── SPINNER ── */
+.spinner{display:inline-block;width:13px;height:13px;border:2px solid rgba(255,255,255,.2);
+  border-top-color:#fff;border-radius:50%;animation:spin .65s linear infinite;vertical-align:middle;margin-right:5px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── CONSULTA banner ── */
+#consulta-banner{display:none;position:sticky;top:48px;z-index:50;padding:5px 16px;
+  font-size:12px;font-weight:500;background:var(--warn-bg);border-bottom:1px solid var(--warn-bd);
+  color:var(--warn);align-items:center;gap:8px}
+
+/* patógeno select in analysis table */
+#an-tabs-wrap .tbl select[id^="ae-pat-"] {
+  font-size:12px;font-family:var(--font);padding:4px 6px;
+  border:none;background:transparent;border-radius:3px;outline:none;
+  cursor:pointer;max-width:220px;
+}
+#an-tabs-wrap .tbl select[id^="ae-pat-"]:focus {
+  background:var(--gold-bg);
+}
+#an-tabs-wrap .tbl td:nth-child(2) { position:relative; }
+
+@media(max-width:900px){.timeline{display:none}.content{max-width:calc(100vw - 200px)}}
+@media(max-width:600px){.sidebar{display:none}.content{max-width:100%}}
+@media(max-width:600px){.sidebar{display:none}.content{max-width:100%}}
+
+/* ── ALERTAS PANEL (sidebar) ── */
+#sb-alerts-section { border-top: 1px solid var(--g200); margin-top: 4px; }
+#sb-alerts-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 12px 6px; cursor: pointer; user-select: none;
+}
+.sb-alerts-title {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 9px; font-weight: 700; letter-spacing: 1.2px;
+  text-transform: uppercase; color: var(--g400);
+}
+#sb-alerts-badge {
+  background: var(--err); color: #fff; font-size: 9px; font-weight: 700;
+  padding: 1px 5px; border-radius: 99px;
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+#sb-alerts-badge.hidden { display: none; }
+#sb-alerts-toggle { font-size: 9px; color: var(--g400); transition: transform .2s; }
+#sb-alerts-toggle.open { transform: rotate(180deg); }
+#sb-alerts-body { overflow-y: auto; max-height: 340px; padding: 0 6px 8px; }
+#sb-alerts-body::-webkit-scrollbar { width: 3px; }
+#sb-alerts-body::-webkit-scrollbar-thumb { background: var(--g200); border-radius: 2px; }
+.sb-alert-chips {
+  display: flex; gap: 4px; padding: 4px 12px 6px;
+  border-bottom: 1px solid var(--g100);
+}
+.sb-chip {
+  flex: 1; text-align: center; padding: 5px 2px; border-radius: 5px; cursor: pointer;
+  transition: opacity .15s;
+}
+.sb-chip:hover { opacity: .8; }
+.sb-chip-r { background: rgba(220,38,38,.1);  border: 1px solid rgba(220,38,38,.25); }
+.sb-chip-o { background: rgba(234,88,12,.1);  border: 1px solid rgba(234,88,12,.25); }
+.sb-chip-b { background: rgba(37,99,235,.1);  border: 1px solid rgba(37,99,235,.25); }
+.sb-chip-count {
+  display: block; font-size: 15px; font-family: var(--serif); font-weight: 700; line-height: 1.2;
+}
+.sc-r { color: #dc2626; } .sc-o { color: #ea580c; } .sc-b { color: #2563eb; }
+.sb-chip-label { font-size: 8px; opacity: .75; }
+.al-group { margin-bottom: 8px; }
+.al-group-label {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 8.5px; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; padding: 4px 4px 2px; margin-bottom: 2px;
+}
+.alg-r { color: #dc2626; } .alg-o { color: #ea580c; } .alg-b { color: #2563eb; }
+.alg-line { flex: 1; height: 1px; opacity: .2; }
+.algl-r { background: #dc2626; } .algl-o { background: #ea580c; } .algl-b { background: #2563eb; }
+.al-card {
+  background: var(--g50); border-radius: 5px; padding: 9px 11px;
+  border-left: 3px solid transparent; cursor: pointer;
+  transition: background .15s, transform .1s;
+  border: 1px solid var(--g100);
+  border-left-width: 3px;
+}
+.al-card:hover { background: var(--g50); transform: translateX(2px); }
+.al-card.al-r { border-left-color: #dc2626; }
+.al-card.al-o { border-left-color: #ea580c; }
+.al-card.al-b { border-left-color: #2563eb; }
+.al-row1 { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-bottom: 2px; }
+.al-reg {
+  font-family: var(--serif); font-size: 11px; font-weight: 600; color: var(--ink);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 130px;
+}
+.al-days { font-size: 9px; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
+.ald-r { color: #dc2626; } .ald-o { color: #ea580c; } .ald-b { color: #2563eb; }
+.al-analysis { font-size: 8.5px; color: var(--gd); font-style: italic; margin-bottom: 2px; }
+.al-action { font-size: 10px; color: var(--g600); line-height: 1.3; margin-bottom: 4px; }
+.al-meta { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; }
+.al-tag {
+  font-size: 8px; padding: 1px 5px; border-radius: 3px;
+  font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+}
+.alt-r { background: rgba(220,38,38,.1); color: #dc2626; }
+.alt-o { background: rgba(234,88,12,.1); color: #ea580c; }
+.alt-b { background: rgba(37,99,235,.1); color: #2563eb; }
+.al-cub {
+  font-size: 8px; color: var(--gd); background: var(--gds);
+  padding: 1px 6px; border-radius: 3px; font-weight: 600;
+}
+.al-imp {
+  font-size: 8px; color: var(--g400); background: var(--g100);
+  padding: 1px 6px; border-radius: 3px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 110px;
+}
+.al-esp { font-size: 8px; color: var(--g400); font-style: italic; }
+
+/* ── STAGE ALERTAS (main area) ── */
+#stage-alerts .al-main-header {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
+}
+#stage-alerts .al-filters { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.al-filter-btn {
+  font-size: 10px; padding: 4px 11px; border-radius: 4px;
+  border: 1px solid var(--g200); background: transparent;
+  color: var(--g600); cursor: pointer; font-family: var(--font);
+  transition: all .15s;
+}
+.al-filter-btn:hover, .al-filter-btn.active {
+  background: var(--g100); color: var(--ink); border-color: var(--g400);
+}
+.al-table-wrap {
+  border-radius: 0 0 var(--r) var(--r);
+  border: 1px solid var(--g200); border-top: none; overflow: hidden;
+  box-shadow: var(--sh);
+}
+.al-table-header {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--nv); color: var(--gd);
+  font-family: var(--serif); font-size: 14px;
+  padding: 10px 16px; border-radius: var(--r) var(--r) 0 0;
+  border: 1px solid var(--g200); letter-spacing: .04em;
+}
+.al-table-header small { font-size: 10px; color: rgba(255,255,255,.4); font-family: var(--font); font-weight: 300; }
+.al-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+.al-table th {
+  background: var(--g50); color: var(--ink);
+  font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  padding: 8px 12px; text-align: left;
+  border-bottom: 1px solid var(--g200); white-space: nowrap;
+}
+.al-table td {
+  padding: 8px 12px; border-bottom: 1px solid var(--g100); vertical-align: middle;
+}
+.al-table tr:last-child td { border-bottom: none; }
+.al-table tr:nth-child(even) td { background: var(--g50); }
+.al-table tr:hover td { background: var(--gold-bg); cursor: pointer; }
+.al-td-reg { font-family: var(--serif); font-size: 12.5px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.al-td-imp { font-size: 10.5px; color: var(--g600); max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.al-td-esp { font-style: italic; font-size: 10.5px; color: var(--g600); }
+.al-td-cub { font-size: 11px; font-weight: 700; color: var(--gd); text-align: center; background: var(--gds) !important; white-space: nowrap; }
+.al-badge { display: inline-block; font-size: 9px; padding: 2px 6px; border-radius: 3px; font-weight: 700; white-space: nowrap; }
+.alb-r { background: rgba(220,38,38,.1); color: #dc2626; border: 1px solid rgba(220,38,38,.2); }
+.alb-o { background: rgba(234,88,12,.1);  color: #ea580c; border: 1px solid rgba(234,88,12,.2); }
+.alb-b { background: rgba(37,99,235,.1);  color: #2563eb; border: 1px solid rgba(37,99,235,.2); }
+.al-days-cell { font-weight: 700; font-size: 12px; text-align: center; white-space: nowrap; }
+
+/* incoming grid */
+.al-incoming { border: 1px solid var(--g200); border-radius: var(--r); overflow: hidden; margin-top: 18px; }
+.al-incoming-header {
+  background: var(--nv); padding: 10px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid var(--g200);
+}
+.al-incoming-title { font-family: var(--serif); font-size: 14px; color: var(--gd); letter-spacing: .04em; }
+.al-inc-badge { font-size: 9px; padding: 2px 8px; border-radius: 99px; background: var(--gds); color: var(--gd); font-weight: 600; border: 1px solid var(--gold-bd); }
+.al-incoming-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1px; background: var(--g200); }
+.al-inc-card { background: var(--g50); padding: 11px 13px; cursor: pointer; transition: background .15s; }
+.al-inc-card:hover { background: var(--gold-bg); }
+.al-inc-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.al-inc-reg { font-family: var(--serif); font-size: 12px; font-weight: 600; color: var(--ink); }
+.al-inc-date { font-size: 9px; color: var(--g400); background: var(--g100); padding: 1px 6px; border-radius: 3px; }
+.al-inc-imp { font-size: 10px; color: var(--g600); margin-bottom: 3px; }
+.al-inc-esp { font-size: 10px; color: var(--g400); font-style: italic; margin-bottom: 5px; }
+.al-inc-footer { display: flex; gap: 4px; flex-wrap: wrap; }
+.al-inc-pill     { font-size: 8.5px; padding: 1px 6px; border-radius: 3px; background: var(--gds); color: var(--gd); border: 1px solid var(--gold-bd); white-space: nowrap; }
+.al-inc-pill-g   { font-size: 8.5px; padding: 1px 6px; border-radius: 3px; background: var(--g100); color: var(--g400); white-space: nowrap; }
+.al-empty { padding: 28px; text-align: center; color: var(--g400); font-size: 12px; font-style: italic; }
+
+/* ── TITILANTE — alertas críticas >30 días ── */
+@keyframes cub-blink {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(220,38,38,0); }
+  50%       { opacity: .85; box-shadow: 0 0 0 4px rgba(220,38,38,.25); }
+}
+.cub-card.critical-blink {
+  animation: cub-blink 1.4s ease-in-out infinite;
+}
+@keyframes pill-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: .45; }
+}
+.cub-alert-pill.pill-blink {
+  animation: pill-blink 1.2s ease-in-out infinite;
+}
+
+/* ── CORE BLOQUEANTE ── */
+.an-blocked-overlay {
+  position:relative;
+}
+.an-blocked-overlay::after {
+  content:'🔒';
+  position:absolute; inset:0;
+  background:rgba(220,38,38,.07);
+  border:1.5px solid rgba(220,38,38,.3);
+  border-radius:3px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:11px; pointer-events:none;
+}
+input.field-blocked, select.field-blocked {
+  background: rgba(220,38,38,.07) !important;
+  border-color: rgba(220,38,38,.4) !important;
+  color: var(--g400) !important;
+  cursor: not-allowed !important;
+  pointer-events: none;
+}
+.core-block-banner {
+  background: var(--err-bg);
+  border: 1px solid var(--err-bd);
+  border-radius: var(--rs);
+  padding: 8px 12px;
+  font-size: 11.5px;
+  color: var(--err);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.core-block-banner strong { font-weight: 700; }
+.btn-aviso-mail {
+  background: var(--nv); color: var(--gd);
+  border: 1px solid var(--gd); border-radius: var(--rs);
+  padding: 4px 10px; font-size: 10.5px; font-weight: 600;
+  cursor: pointer; white-space: nowrap; flex-shrink: 0;
+  font-family: var(--font); letter-spacing: .3px;
+  transition: all .15s;
+}
+.btn-aviso-mail:hover { background: var(--gd); color:var(--inkv); }
+.al-send-btn {
+  display: inline-block;
+  font-size: 9px; padding: 2px 7px; border-radius: 3px;
+  background: var(--nv); color: var(--gd);
+  border: 1px solid rgba(184,151,90,.4);
+  cursor: pointer; font-family: var(--font);
+  font-weight: 600; white-space: nowrap;
+  transition: all .12s; margin-top: 3px;
+}
+.al-send-btn:hover { background: var(--gd); color:var(--inkv); }
+
+/* ── INVERNADERO GRID ── */
+.inv-section { margin-bottom: 24px; }
+.inv-title {
+  font-family: var(--serif); font-size: 15px; font-weight: 600;
+  color:var(--inkv); padding: 8px 0 6px;
+  border-bottom: 2px solid var(--gd); margin-bottom: 10px;
+  display: flex; align-items: center; gap: 8px;
+  cursor: pointer; user-select: none;
+}
+.inv-title:hover { color: var(--gd); }
+.inv-title span {
+  font-family: var(--font); font-size: 9px; font-weight: 400;
+  color: var(--g400); letter-spacing: .08em; text-transform: uppercase;
+}
+.inv-toggle {
+  margin-left: auto; font-size: 11px; color: var(--g400);
+  transition: transform .2s;
+  font-family: var(--font);
+}
+.inv-toggle.collapsed { transform: rotate(-90deg); }
+.inv-rows {
+  overflow: hidden;
+  transition: max-height .3s ease, opacity .3s ease;
+  max-height: 2000px; opacity: 1;
+}
+.inv-rows.collapsed { max-height: 0; opacity: 0; }
+.inv-row { display: grid; grid-template-columns: repeat(5,1fr); gap: 8px; margin-bottom: 8px; }
+.cub-card {
+  border-radius: 7px; padding: 6px 11px 10px;
+  border: 1px solid var(--g200);
+  height: 195px;
+  display: flex; flex-direction: column; gap: 3px;
+  cursor: default; transition: box-shadow .15s;
+  position: relative;
+  overflow: hidden;
+}
+.cub-card:hover { box-shadow: var(--sh2); }
+.cub-card.available {
+  background: var(--g50); border-color: var(--g200);
+}
+.cub-card.occupied {
+  background: #fff;
+  cursor: pointer;
+}
+.cub-card.occupied.delivered {
+  background: #f0fdf4;
+  border-color: #22c55e;
+  border-top: 3px solid #22c55e;
+}
+.cub-card.has-alert-r, .cub-card.occupied.has-alert-r { border: 1px solid #fca5a5 !important; border-top: 3px solid #dc2626 !important; }
+.cub-card.has-alert-o, .cub-card.occupied.has-alert-o { border: 1px solid #fdba74 !important; border-top: 3px solid #ea580c !important; }
+.cub-card.has-alert-b, .cub-card.occupied.has-alert-b { border: 1px solid #93c5fd !important; border-top: 3px solid #2563eb !important; }
+.cub-top-right {
+  position: absolute; top: 6px; right: 8px;
+  display: flex; flex-direction: row; align-items: center; gap: 5px;
+}
+.cub-num {
+  font-family: var(--mono); font-size: 11px; font-weight: 700;
+  color:var(--inkv); letter-spacing: .04em;
+  background: var(--gds); padding: 1px 6px; border-radius: 3px;
+}
+.cub-available-label {
+  font-size: 10px; color: var(--g300); font-style: italic;
+  text-align: center; margin: auto 0;
+}
+.cub-reg {
+  font-family: var(--serif); font-size: 17px; font-weight: 700;
+  color: var(--ink); overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap; padding-right: 48px;
+}
+.cub-imp {
+  font-size: 12px; font-weight: 500; color: var(--ink);
+  overflow: hidden; display: -webkit-box;
+  -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  line-height: 1.35; max-height: 2.7em;
+}
+.cub-meta {
+  font-size: 9.5px; color: var(--g500);
+  display: flex; align-items: center; gap: 6px;
+  flex-wrap: wrap; margin-bottom: 1px;
+}
+.cub-meta-sep { color: var(--g300); }
+.cub-esp {
+  font-size: 11px; color: var(--g700); font-style: italic;
+  overflow: hidden; display: -webkit-box;
+  -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+  line-height: 1.35;
+}
+.cub-esp-var {
+  font-size: 9.5px; color: var(--g400);
+}
+.cub-card.delivered .cub-num { background: #dcfce7; color: #166534; }
+.cub-card.occupied.terminada {
+  background: #eff6ff;
+  border: 1px solid #3b82f6;
+  border-top: 3px solid #3b82f6;
+}
+.cub-card.terminada .cub-num { background: #dbeafe; color: #1d4ed8; }
+.cub-card.occupied.liberada {
+  background: #f0f9ff;
+  border: 1px solid #0ea5e9;
+  border-top: 3px solid #0ea5e9;
+}
+.cub-card.liberada .cub-num { background: #e0f2fe; color: #0369a1; }
+.cub-liberada-badge {
+  display: inline-flex; align-items: center; gap: 3px;
+  font-size: 8.5px; font-weight: 700; letter-spacing: .04em;
+  padding: 2px 6px; border-radius: 3px;
+  background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc;
+  white-space: nowrap;
+}
+.cub-terminada-badge {
+  display: inline-flex; align-items: center; gap: 3px;
+  font-size: 8.5px; font-weight: 700; letter-spacing: .04em;
+  padding: 2px 6px; border-radius: 3px;
+  background: #dbeafe; color: #1d4ed8; border: 1px solid #93c5fd;
+  white-space: nowrap;
+}
+.cub-delivered-badge {
+  display: inline-flex; align-items: center; gap: 3px;
+  font-size: 8.5px; font-weight: 700; letter-spacing: .04em;
+  padding: 2px 6px; border-radius: 3px;
+  background: #dcfce7; color: #166534; border: 1px solid #86efac;
+  white-space: nowrap;
+}
+.cub-delivered-info {
+  line-height: 1.65; margin-top: 5px;
+}
+.cub-delivered-res {
+  font-family: var(--serif); font-size: 15px; font-weight: 600;
+  color: var(--ink); margin-bottom: 1px;
+}
+.cub-delivered-date {
+  font-family: var(--serif); font-size: 13px; font-weight: 500;
+  color: var(--ink);
+}
+/* especie same serif style as res */
+.cub-card.delivered .cub-esp {
+  font-family: var(--serif); font-size: 13px; font-weight: 500;
+  color: var(--ink); font-style: normal;
+}
+.cub-card.delivered .cub-esp-var {
+  font-family: var(--serif); font-size: 11px; color: var(--g500);
+}
+.cub-alerts { display: flex; flex-direction: column; gap: 2px; margin-top: 3px; overflow: hidden; max-height: 72px; }
+.cub-alert-pill {
+  font-size: 8.5px; padding: 1px 6px; border-radius: 3px;
+  font-weight: 600; white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; display: flex; align-items: center; gap: 4px;
+}
+.cap-r { background: rgba(220,38,38,.1);  color: #dc2626; }
+.cap-o { background: rgba(234,88,12,.1);  color: #ea580c; }
+.cap-b { background: rgba(37,99,235,.1);  color: #2563eb; }
+.cub-sep {
+  border: none; border-top: 1px dashed var(--g200); margin: 4px 0;
+}
+.cub-days {
+  font-size: 8.5px; font-weight: 700; margin-left: auto; flex-shrink: 0;
+}
+
+/* ── AUTH / LOGIN ── */
+.app{display:none!important}
+.app.app-visible{display:flex!important}
+#login-screen.hidden{display:none!important}
+.perm-hidden{display:none!important}
+
+
+/* ═══ Timbre de aprobación Etapa I (estilo sello institucional) ═══ */
+.timbre-aprob{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:4px;white-space:nowrap;
+  font-weight:700;font-size:1.05rem;letter-spacing:1.5px;text-transform:uppercase;
+  border:3px solid;margin:4px 0 2px;font-family:'Inter',sans-serif;line-height:1;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.timbre-aprob::before{font-size:1.15rem;line-height:1}
+.timbre-verde{color:#14532d;border-color:#14532d;background:rgba(20,83,45,.06)}
+.timbre-verde::before{content:'\2713'}
+.timbre-rojo{color:#7a1c1c;border-color:#7a1c1c;background:rgba(122,28,28,.06)}
+.timbre-rojo::before{content:'\2715'}
+.timbre-gris{color:#5a6472;border-color:#8a94a2;background:rgba(90,100,114,.06)}
+.timbre-gris::before{content:'\29D6'}
+.timbre-anulada{color:#5a3a7a;border-color:#5a3a7a;background:rgba(90,58,122,.06)}
+.timbre-anulada::before{content:'\2298'}
+.timbre-alto{padding-top:15px;padding-bottom:15px;font-size:1.1rem}
+.timbre-wrap{margin:6px 0 10px}
+.hl { background:#fff9c4; padding:0 2px; border-radius:2px; } /* highlight borrador resolución */
+/* Botones Aprobar/Rechazar Etapa I */
+.aprob-actions{display:flex;gap:12px;margin:18px 0 4px;padding-top:16px;border-top:1px solid var(--gold-bd,#d8cbb0)}
+.btn-aprobar{background:#14532d;color:#fff;border:none;padding:11px 26px;border-radius:5px;
+  font-weight:600;font-size:.95rem;cursor:pointer;letter-spacing:.3px;transition:opacity .15s}
+.btn-aprobar:hover{opacity:.88}
+.btn-rechazar{background:#fff;color:#7a1c1c;border:2px solid #7a1c1c;padding:9px 24px;border-radius:5px;
+  font-weight:600;font-size:.95rem;cursor:pointer;letter-spacing:.3px;transition:background .15s}
+.btn-rechazar:hover{background:rgba(122,28,28,.06)}
+.al-discard-btn{position:absolute;top:6px;right:6px;background:none;border:none;color:#999;font-size:13px;cursor:pointer;padding:2px 5px;border-radius:3px;line-height:1;z-index:2}
+.al-discard-btn:hover{background:rgba(0,0,0,.08);color:#333}
+.al-card{position:relative}
+.btn-anular{background:#fff;color:#5a3a7a;border:2px solid #5a3a7a;padding:9px 24px;border-radius:5px;
+  font-weight:600;font-size:.95rem;cursor:pointer;letter-spacing:.3px;transition:background .15s}
+.btn-anular:hover{background:rgba(90,58,122,.06)}
+.anular-actions{display:flex;gap:12px;margin:12px 0 4px}
+.card{background:var(--wh);border:1px solid #C9C1AE;border-radius:8px;padding:24px;margin-bottom:24px;box-shadow:0 4px 14px rgba(10,22,40,.10)}
+.card [style*="border-bottom:2px solid var(--gd)"]{font-size:19px!important;margin-bottom:16px!important;padding-bottom:10px!important;letter-spacing:.01em}
+.card:last-child{margin-bottom:0}
+.tab-body.cards{background:transparent;border:none;box-shadow:none;padding:0}
+.tab-body.cards .lbl .auto{font-size:9px}
+</style>
+</head>
+<body>
+<!-- ════════════════════════════════════
+     MODAL GENÉRICO (ficha resumen, etc.)
+════════════════════════════════════ -->
+<div id="generic-modal-overlay" style="display:none;
+  position:fixed;inset:0;z-index:9998;background:rgba(10,22,40,.35);
+  font-family:var(--font);pointer-events:none">
+  <div id="generic-modal-window" style="position:absolute;background:#fff;border-radius:10px;
+    box-shadow:0 20px 60px rgba(0,0,0,.4);display:flex;flex-direction:column;
+    pointer-events:auto;min-width:340px;min-height:200px">
+    <div id="generic-modal-titlebar" style="cursor:move;padding:8px 14px;background:var(--nv);
+      border-radius:10px 10px 0 0;display:flex;align-items:center;justify-content:space-between;
+      flex-shrink:0;user-select:none">
+      <span style="color:#fff;font-size:11px;font-weight:600;letter-spacing:.3px">Ficha Resumen</span>
+      <button onclick="cerrarModal()" style="background:none;border:none;color:rgba(255,255,255,.7);
+        cursor:pointer;font-size:16px;line-height:1;padding:0 4px" title="Cerrar">×</button>
+    </div>
+    <div id="generic-modal-content" style="padding:24px 28px;overflow-y:auto;flex:1"></div>
+    <div id="generic-modal-resize-handle" title="Arrastrar para redimensionar"
+      style="position:absolute;right:0;bottom:0;width:18px;height:18px;cursor:nwse-resize;
+        background:linear-gradient(135deg, transparent 50%, var(--g300) 50%);
+        border-radius:0 0 10px 0"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     LOGIN SCREEN
+════════════════════════════════════ -->
+<div id="login-screen" style="position:fixed;inset:0;z-index:9999;background:#0A1628;
+  display:flex;align-items:center;justify-content:center;font-family:var(--font)">
+  <div style="background:#fff;border-radius:12px;padding:36px 40px;width:340px;
+    box-shadow:0 20px 60px rgba(0,0,0,.4)">
+    <div style="text-align:center;margin-bottom:24px">
+      <div style="width:64px;height:58px;border-radius:8px;overflow:hidden;
+        display:flex;align-items:center;justify-content:center;margin:0 auto 12px;background:#fff">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABtCAYAAABqf6X6AAAa1UlEQVR42u2deXQdxZ3vP1W93E3bvbIsyfIi27Il22AbbwwBDDZL2EMwhH1eEsg2geCEByFh8sKETDJ5IeElGQi8IQszQyALS8hmwKw2mxd5wQbvtixZtmStV3ftpWr+aNmWHUOAJAdj+nuOzj3dt6q7VJ+uX/1+v6p7WnDdIs37WoIXN/+cmbl2stJG8j7/d/7GkmEXhID/irEV/IU6igBLAaYUSCHQGrQGKULM75XMv+mIFaA8hSr6YEoiMROtwSl6YBnvweMrg0ZB8KQpdaChcvDZVir4bug/IYc890PrfVABG1IgBHiOYmQqxoJp1XRnXT510kjqyqP8yx+38MAruzAiBq6vkUKg9N/ZGRICPTAArhfME6aJiMcDeJ6HzuaCYtEIRCIBRMMAx0Hn8qBVMMFEbEQ0+sEG7Bc88BR2zOKFhXMYOyzO9u48YytjANx0+lgeWrkbd8DBSFj4bjDC/27SGjwP+4zTMKdPRzsO/trXcJuboVBEDBtG5JKLQAi8VWvwN2yEWAydzSFrq4mcMhdZNwLV3YO3YiX+lq0fHMBDR5/QILTmgpm11JVYlJXYjB0Wx/M1YytjwRyMpjRq8vOrj2VTR5bt3Xl29hZ4YXMPWor9XpgQAqX038Qs60yW2A3XEb3yMlTnXoRtwTlnkf7HT6K6urEvupDYF64DwH3mWTI334qQEnNyEyV3fhdRXo7atQtZXY0arHfUAxZicDpyfYQlkULgZ12+fN4EPjN3FA83dzAmFcX1NZYh8LVGIlAaymImV8weAcCDK3aTd33a+gps25tDASiN9jXYRnCfv8YJ8H1EIk7k4o/irVhJ+rKrEVVVyNpqdDYLUmKfOhfnj4vQhQL2GachShPoXIH4zTeCZZO+8n/hb96CHD4cUVYKvg+mefBcfbR50drTSAHTRpWhiz5CgDAEl82qwZCCumQEX2k8pXB8hSGCedmUgp6sS3/ew/U1Z00exuWzRjB+eBzVnefE8UkeumY6ZxxTRdQQaKV59063DkZwoYD/xgbMWTOJf+VmZG0NakcLKIVIJjGOmYLXvBpvzWuI0lJkbS0yWYHR1IjzxJP4a9chYjH8lp14r60fdNTenwmUvwhYEJjhkojBJVOrefyzM/in+fV4/UW04/Pkhm5GVUQZURbhnGOH4/qanT0FNnVmWd2WZumWXspjJlnHxzIEybjFG7szrNjSy4JTx/CTK49hztgKvndxE3HboNQ20Eq/u9EyWEVISe5f/w33+SVEr/k45Y/8ktjnP4fu78ec1ISwbdwlS/GWLQelMKdN3T9CdXcPoDGmTKbkzu+SuP3ryJEj0UUX3ofhnvmXrZ5A+4q68gh3LGjCMgRnNFZSGTf5TfMevvboRtp6C0yrK+XHz7Vw3vRqLppezQ+ebWHTnizTRpZyUkOSC+9tpj4ZZXhphO88tQ3TkHzpzHEkIgbbu3Js2Zsnbkluv6iRl7f389MXW/HfjbnWGiIR/G07yHzpZoz60cQWfoHoNR/H+dMijKZGAGILrwdDgpSYs2fiPPEUCIGsHo52PSgUECUl2KfPx33+BfzNWyAaed+ZafmXB4UGISh6mjue2s6WvTkmVCc4uSGFqzSuhh8+volrfrSch57ZwcJfv0HOUVw1ZwSpEovTm4axdGsv27vyNNWUMLEmQXnCpqe/wBk/WMZAwePkhhQ7unO4ChqrSzizqZLpo8vRro/xTkeNEOC6WCccj6wbgbtyFe6SF4Ovysowj5uO2tuFqChHlJWhOvdiTj0WCkW8deux5s/DPPYY3BeWkr/jzmD+Vep9m5Iz386AQAp29OX5wWMbqUhY3HZuA89t7GZsKs6Wln4uPmUMdRURNu/NsX5nmq//bjM/umwyVx9fR1/B5f6X2nhm4WwqEzY9WZeO3jz1w0u454op9OY82voKgECgSUQMZowu49jaElbs7Ee9kzEsBCgfbIv4128NAO5owWiciPvqMlR3D9aJJ1C49z/I3fH/QED85huJXvtJjCmTyH3z25Tedy9lv3ogcLLqRoA00IUiCHl0Aj4QfQjMqjj/d9FWThqf5OSGFKm4xYThcS6ZWcsjK9q5/uTRDCuL8MTre/nvV9uRwN6sw4IZtYBgza4BoqakpiTCSQ1J5jdWYsog7JoyooRLjqvBFILKEhtDQGWJTXfGQUjx9jDrwNrg+WSu/yLWKXMxRtRSfPz3OL/7AyKZJH/XPbjPL0GOqAUNztPPBgB9H3/TFgY+cS3W/HkYdSNwnn0e75Vl+Nu2IWLR92VGS7zd5UIhBBLw+wr86xVT+OpZ4wEYKHjcu6QVX2uEEJRFDHwNOdfHcxVFX5GwDZIJm71Zh2l1pZTHTMZVxqmIW0RNiUazoSPLhKoEliHoHHD46Yut/NeK3bzeNoC0jbfIfL3JcqHrovN5UBpMA1FSEjhRAwOIRCJwqmAwq5VFRGMQi0KhMFhPBaM2GkFEIgfHin8plny/jWApBcpV+Epx58ensnB+Pa4fhDM7ewv8af1ePjt3NLvTRXwNCiiJmsRLDQqeT94JQDuuouD4nDC2gmTcGoJIMLmmJOhvpRlealNXEcX4a5ZDTBORTB7INysFnhec2zcSPS+4fyoVzLW+D9HowanJobnoogO29abxN1ofcfGyfFtwiz7JqMHvr5vFwvn1gytEQYzbMDzBP/5DHZ4K5k9pCGxT0ryzH601/uB5T2milmTuhBTJuEXHgHNgjh+McJQGQwgKrqK5NU11WSQ4+S4SHiIaPeAgWRbYFnLUyAPnfB9RXoasrg7ADQLWmcz+h2HfA7C/L8aMCvLVQ021EEF8HY0iyssPPExHSEgl/5JZVgWPUckoz934D5x7TBDn+lqjNCx6vYsb/vs1mlvTnHtMFVpDe1+B6lKbVNxiZEWUaXWlZAoee/qLlEVMmlvTfP+JbTTv7A8G1yBhpYJEihBgm4Kvnj2eyoT1ztOUjoOsraHsof/CmNyEfd45lN1/HzKZxJwxAwoFiEbRxSKypgZjUhM6l0WUlSKqhmGffRa6UAhGomkGCw9KIRIJzNmzAyuwb3FCqSDO6E9jnXUm0UsvRvf0IEpKgmscAZDNt0pw4CtqyiM8uXAOTdUJfBWkIQHyruKmRzawbmM3JGyumFVLVYlNtujzqxXtHDeqnHTB46FlnVSV2YyqjCO1ZtH6vdz5+GZuvbiJMyYNQw72wcbOLGNSMVxfUxEzsQyJEOKdd5KvELEY2BGs6dMRNdWgwWhqRKaSRC77GMYxU9CdnfitbWAYxL9yM6q3DzIZIlddjs5ksE4+ERGN4ix+msgF5+GtXIVIJTGnTSWy4KOojk7yP74XDEn8n2/BGDsWb/UaIldfifWhE3D+9ATOU4uDuf89dM7km/kKKM0Vs2r51kcbaapO4Poax1fsSRd5ZXsfH/7Rcta1pjGTUcZUxXl+Sw9FTzGsxOb6efVkiz63PLqRmz88jhMbUlTGLboyDmc0DeOWi5q49sRR5B0fMRhgViZsvvrYJvaki8H06CvMd5ohFIDyEckKvFWrMWfPRNg2fstOcF2MMaMxp0wOvOiaGkRZGUb9GFRrG7K8DL+1Dfe5FxBSYoytR+1qxzp+Dqqvn+Ijj2GMG0fk8kspPv47ZGUKY9xYjIYGREmCwi8eQo4ehT3/VPzt2wNzrvSRaaIFAu0pmmpLmDm6PBjqhqA357E7XeSKn69hybq92HELL+8xb0KKEeVROjMOWcdnS2eW1t48p0xI8cuVuxkoePTkXKQhSBd95jemKI2alEbNwD9RmupSm9f3ZHhweTsAjq95V8+91gg7grd+PSKRQO3Zg+rsBClR3T2ovj7I5VDpNORy6EwGf9euIF3peUEqszKFzhfQxSL+hk3odBqUQqfTeC+/gn3eOWghULt3o9rbEdEY9tln4m/fjr9lG6KkBH/NawjLfM8Bv3mYpCFiSQzH5yefmMZls2pZ2ZrGEoLTfrScdM5FmpJCf5Hrzx7PZbNqWbq1l+rSCAXXxzLk/pBnRHmErOOzq7fAh8YnufW3m/jegkbqK+PkHJ+GqjhCwGNrOrnt95t56aYTyBR9PvOLdTy+eg/SNt9+mKRVsIBfKAQeXDSKsKwgASKN/V6x9n1wXUQshhxZh06n8VvbMCdOQHX3gOMgx45Fbd8OhoEuFBDxODqdxmiciOruHsxbg6waBokEqrUNpMRoGI9q343u7w+csvfQq5ZvZe4cT5FzfKQAX2s+c/9aNnVmWTC9GqcrT6HgQcTgD2s7qUrYTBgeJ+f6QV1fkSkEoDOOj+MrTm+qxBCwfHM3X3l8M3UVESYMjwPBHq5zj6miImayJ11EShgoegxmSt+ZozUwgDFhAvYZp0OxiO7tQ3XuRe3di+rvx9/Vjqyuxpw2FdXZifvKMvztOxCWhbduPbqQxzx+Nt7y5eh8HtXTE8TVvb2gNd7KZlRLK9px0PkCak9HkKse3GjgrV6D7usLct3vcchkMOeq2w7rfUmByrjcfMFETm1IseDulSzf0c/aXRmuPWkUMyckyTg+HTmX7r4iL27rZWxlHEsKUgmLRMQknXcZnYohtMZxFRs6stz48AaKvmZnXwGBoCRiMjIZZU+6SEXMwteQKXiMGxbn7hda6UwXEcZb7XYWXNOzmhHuAK4wEDLIRceu/ST2xRfiLlkKloU1fx4ymURYFub0aci6WsjlQCsi554NSiMiNiIWx2ycQOSC89GZLNHPfQa1NTC7RKLB3Dt6NEZTI0ZVFebkSUFue4hDKGz7iAmTDjtJ7ItxfaDo+vzwuRZeWdUB1Qk2dmS45D9WccO8MXz6pFFMrE7QWFPC+vYBVu7s598X70B5mgWzaqmvjPGHtZ08vLydOQ0pLj6umsU3zKEuGeXnL7XxzIYuassiCODcu1fQVF2CcBVXnjgS25S0p4uYlvH289GDCw2ypgatfNxnn8c89hhkXR1G4wR0egA8D7W3C1wX6uuxzz8Xb2Uz5uQmjPox+DtaggWJHS3IyhSyahhGfT3WCcfjrliJddKJiFQKd9GTaM8lcukliFSS4oO/QiQrDiQ8jtREhxBB1qrQX0RLwSs7+imPmVw4bwxPXzeLiXWl4AWB/CUzapg6spRn3+hi8RtdXDFrBD+5eio/vHwKj67u4LuLtrI7XeSXn5vB3ZdPZlJtCQ8372bVzn4WnlbP/Z+YhmUIjv+3l5g+qpwb5o1hd8ahK+Pw6vY+unvzeBkH5eu3t5ojBbpQwGxqxJwyGVk9HHPmDCBwvPI/vhcRi+EsegK/pQVZNwJRVoqz+GlUTy8ilQqyWoaBGFaJ6uhE7+3C39m6/zuRiKP7+nCXLcOaexKqbReypjoAewTqIBMthUAXPaaMKuPms8ezom2ArozDguk11FZEWb2zn0uOq+Ezp4xmdn0FA0Wf7z21nZUtaeoqopw5eRg/e7mNF7f0ctflk/nC/LFMGJ7gO4u2MbGmhKl1pSxat5elW/to7S0wKhXDMg0uOq6a0ckor7VnqElGuf/VXVimpD/vcdO5E3i1pR+n6CMM8dYmWpoI18EYNxb3+SU4v/1dMAJra9G5LGZDA96ataiODgQCv60N1dJKdMFH8datR1ZVIUsSuIufQaSS+DtaMMaODZwlpZDV1bgvv4Lu7kFt244xsg5dLOKtaA6uaVlHeC5aBxvkPnXCSMpjFjFb0tVfJBExGF+VIFPwgkUFKdjZk6foK26YX8/ejMuatjSr2tKMqYzx8sYetnflqYhZrG5NY6FJ2AZv7MkyYXiCT0+qpCvj8vruDABRU5J3fVIJi2PrSik4Pnc9vYM545OMq4zx8TkjuOeZFhQC/63M9WDGyXl+STAnWhaFn/yM6KevRQ6vwm9to/jwo4jyCtSu3WgVmFP3ycUgwFu9ZnCnvsRdtgJhmWSbVyNsC+e55w9+rGyb/L33HZh3Y7EjcrVpf5gkhUAVPW7/SCOXz6rlUw+uZ/mWHirLI3zrgomMTEZJxi1aewts7siyoycA2JVzqE/FmDWmnI4Bh5KIQSphsae/SCJikopbRC3Jrr4CEVOSLnis2NFPd86lPGqSLfpMG1lKbUWUhqo4O7pybO7IsvDhDZSYksuOr2Ph/DHc8tgmHlnRjhGz8A9KIBxmNWm/g6NBSHQ+H6QP0+lgJWlfrnjopvj9GZ7DLD/qw7jySh3YIK/1EbvT46A4WAARIWioinPrWeMZmYzg+ZrnN/Xw5MZuXt7cwxvfOIWC6/PE613MGlPOI6s7uOvpHQhLctnMWlxX0ZUpMrmujOvmjWHhr14nZki0DBYSHl3aSk1dKZ89eTTzJ6ZYvLGbG08fy6OrO/j4/29mwQkjmT26nHkTU2Qcn3XtGb71p630FT2Kh80MvY1fFw4uCPzZQsEHQOYhuQ0KSrNu1wCX372C+lFlXDy9mjv+uDXYqK40Dyxr5/OnjOa4UWXUV8b49kcmMrkmQSph43iK05oq+c2qPXSkHSZVJ5DAP5/bgNKalu4CH5k6HNOQXDqrlo0dWeY2pPB8zYMrdoNp8PCr7Sx6o4v+vMedz+ygkHUgYgau/buNPPaNwA8Y3DfNZMnBLa++G6yWGIO/K1K+xjAEDcPiOJ6ic6DIvIYUC2bU0Nya5j9fbqOi1MZ3FTXJKP9ydgNX/edaqssi7EkXKbck/3RqPZYheLh5DyvbBhg7LEbBVWzryiGkQA6uPvhFH0yBYUiU1m9hAcPfB7/rHR2HTlH75Q5uQjMEFPwgqS6AqHkgwb5v7grSYEFZpaHo78ukgC33h1zCkn/2GzD021lrCAG/6x0dhxs1AhC2Eey21CCHrNkqpRHG0P1Twb7XIBMVQJa2cXD5weNDp1cdcvr7A36TNQj0kN73DyFzODAHldc6BHlELDaECgGHCgGHCgGHCgGHCgGHCgGHgEOFgEOFgEOFgEOFgEOFgEOFgEOFgEPAoULAoULAoULAoULAoULAoULAIeBQIeBQIeBQIeBQIeBQIeBQIeAQcKgQcKgQcKgQcKgQcKgQcKgQcKgQcAg4VAg4VAg4VAg4VAg4VAg4VAg4BBwqBBwqBBwqBBwqBBwqBBwqBBwCDhUCDhUCDhUCDhUCDhUCDhUCDhUCDgGHCgEfyRIieOO3EMGr2IU4fJlDzwvx92vPW8mQB7f1zdr7DttoHrVwPQ+dy4Ftg+Mi4jEwzYNfiuy6wbFtgz/4XmPXDR6MfR2t9YE3iO87HtrJ+94qLuXBx/vBGUFbXBdhWUOuow56ObLuT4Npge8F5aQM6ppmcE2lwPNBCrTvB2X23XdfGz8QI3gQrigtJfGNr1N63z2U3PldZFUVuB56YACdz6MHMkSvuoLIxxag2tr2V4/feguyfvRgmQF0oRhcs+igs1l0oQCOgx7IoDOZ/cD0wMCB4yFwVftuzOlTid/0RXSxiHYcdH//4Eu1B8t6HrHPfprSn9xL6V0/wJjURPzmGzEaxqM696ILBYyJE4h98XqMSY0kbr0FPG//g6ELhTcd1ebRCFjn8yS+/U1EeRn5O+5E1o9BFwugFPZp89G5HM6Ti5GjRyEryvHPPANv82aEHcHf0YLu6UPEYlinzsXfth21eSuyfjQylUTn8uhMFllXC0rjrWwGwD71FLTj4C5bjohGB0ech33qXKy5J2NMmIDOZrFmz0KOHIm79EXwfXQmQ+RjFxP52AKyX/kaYvhwdC6HMakJq3MvIpHAW7M2+Fz/BrIiiXnsMYGlicWwzz8HtaMFb+MmRCz6Z2/aNo/G0SuTSYzJk8j+7y/jbdiITKfRvX3EbvoSxsg6RDKJKC1BdXRiNE4kcvFFREyT/N33Ern0YryXXyH6xS+gHYfoVZeT+873iH3hOlA+zmOPE73mE3jNq7DmnUL2/3wDc1Ij5pzZYJoYExso3P8AALEbPo85bSo6l0N392DNnkX8q1/G37IV+7R5ZL7yteChm3sSxd/+Hmfx04jKSoSvQGuMhvHYZ52J88ST6P409nnnkL/3PnS+gNaaktu+hk6nMa6+ktx3v4+3eg0iHj9omjgqnSyNRohgrpI1NZT+4PtELlmANWc22du+SeGBh7DPPw8RieC+9DIDN3wJ49hj0Lkselc7cvw4zOlT8bduQ2dzGOPGghDk77oH57kXEJEI2du/jffSK5gzpmPNO5Xcd+6gcO99RM47F9CIaAT79NPI3f4tig88CAKsk04Ez8PfuhVZW4usKA/mZwRIEczJSqGVD7ZN/r6fUvjFQxiTJ+E2rwLfRxgGFPLI4cMxZ84I2pjJYIwff8CnOGrnYK3BNNE9vXjrXyd+05dACFQmA7EYqr8fa+5JWDOmozo6wDAwGidin3EaFIuQyyGGVaLTA+hcHiIRig/9Gq95NbIyiYjHEbEYIh5DlJUiSksDQH39WCeegDlnFqqrG5RGuy46ncY68UOY06YhEglUezsilcTf3kLhZ/cHc6dl4S5ZSuQj52N/+HQil16Cedx0EAJRURHc0zSDz5IS0BpZWwOmgc4MIKIRCr/6Dd7K5gNTw1AfjzlX3fY+t8tc07OaEe4ArjAQgDAMvOUrMJsaiZx/LmrnToq/fgR/3XoiF16AMCT5u+4BNLKiAnPOLIr3/Qxv42bM8eNwX1iCt+517LknI+tq8VatQSTi+GtfQ/enkTU1uEtfQg4bht+yE+dPi4h85AJkaQn5f78bslkA/G3bsc85CwH4GzdRfOS3yKoqrJkz0MUi/qrViHgc//UNCNPEvvACZCqFt3wFIhLFe+01hNJox8F/YyMiWYHzxFMYx05B7enAWfwM9rxTMepG4K1ei+rvD0b4Qb1z3SL9fgf84uafMzPXTlbaSPThw6RYFO37wShXCmHboIPOY7BTRCyGzuUQ0Si6WNwfFgnTRHteUEdKdD4flC0WEYaBVgp8FZhmw4SIHRiUQiFwerQCaSAiNjqbCz49DxGLHTA+mUwQErku2JHgvrYVmOzBsEg7DsKy0U7xsG3Esv4sXDo64+BBUy0qyoMOHnQ89kEdGs+KSOTAOaUQiUTwGY8fVHZ/Xa0PlInFguOhcfGQmDQAqIEDMbMoKw3qRCIHmVNRXh4cD72vUmAYwb2HtElYh2/j4WLhoxPwvo72B//hfUmMfR0wtCMOPbev0/d9Hq7OoWUO/f7Qchym7qHl36yNQ8EdWvfNrhXmosNcdKijRP8DAp1m17YxdrQAAAAASUVORK5CYII=" alt="SAG" style="width:100%;height:100%;object-fit:contain">
+      </div>
+      <div style="font-size:15px;font-weight:600;color:#0A1628;line-height:1.4;text-align:center">Base de Datos<br>Estación de Cuarentena Agrícola<br>Servicio Agrícola y Ganadero</div>
+      <div style="font-size:11px;color:#888;margin-top:2px">Ingrese sus credenciales</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div>
+        <label style="font-size:10px;color:#888;font-weight:600;text-transform:uppercase;letter-spacing:.3px">Usuario</label>
+        <input id="login-user" autocomplete="username" style="width:100%;padding:9px 11px;border-radius:6px;
+          border:1px solid #ddd;font-size:13px;margin-top:3px;box-sizing:border-box"
+          onkeydown="if(event.key==='Enter')document.getElementById('login-pass').focus()">
+      </div>
+      <div>
+        <label style="font-size:10px;color:#888;font-weight:600;text-transform:uppercase;letter-spacing:.3px">Clave</label>
+        <input id="login-pass" type="password" autocomplete="current-password" style="width:100%;padding:9px 11px;
+          border-radius:6px;border:1px solid #ddd;font-size:13px;margin-top:3px;box-sizing:border-box"
+          onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <div id="login-error" style="display:none;font-size:11.5px;color:#dc2626;background:#fef2f2;
+        border:1px solid #fecaca;border-radius:5px;padding:6px 9px"></div>
+      <button onclick="doLogin()" style="width:100%;padding:10px 0;background:#006cb8;color:#fff;
+        border:none;border-radius:7px;font-size:12.5px;font-weight:600;
+        letter-spacing:.4px;text-transform:uppercase;cursor:pointer;margin-top:4px">Ingresar</button>
+      <div id="login-loading" style="display:none;text-align:center;font-size:11px;color:#888;margin-top:4px">Verificando...</div>
+    </div>
+  </div>
+</div>
+
+<div class="app">
+
+<!-- TOP BAR -->
+<div class="top">
+  <div class="top-logo"><img src="data:image/png;base64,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" alt="SAG"></div>
+  <div>
+    <div class="top-title">Base de Datos | Estación de Cuarentena Vegetal | RED Laboratorios SAG</div>
+    <div style="font-size:9.5px;color:rgba(255,255,255,.3);font-family:var(--mono)">v2.0 · Google Sheets</div>
+  </div>
+  <div class="top-mid">
+    <div id="active-badge">
+      <span style="opacity:.5;font-size:9px">ACTIVO</span>
+      <span id="active-text" style="font-weight:700"></span>
+      <span id="mode-badge">CONSULTA</span>
+    </div>
+    <div class="top-nav-btns" id="nav-btns">
+      <button onclick="navegarReg(-1)" id="btn-prev" title="Anterior">&#9664;</button>
+      <button onclick="navegarReg(1)"  id="btn-next" title="Siguiente">&#9654;</button>
+      <button onclick="toggleEdit()" id="btn-edit" style="font-size:11px;padding:3px 10px">Editar</button>
+    </div>
+  </div>
+  <div id="top-alert-bell" onclick="goStage('alerts')" title="Alertas activas"
+       style="position:relative;display:flex;align-items:center;justify-content:center;width:34px;height:34px;
+              border-radius:50%;background:rgba(255,255,255,.08);cursor:pointer;margin-right:6px;flex-shrink:0">
+    <span style="font-size:16px;line-height:1">&#128276;</span>
+    <span id="top-alert-badge" class="hidden"
+          style="position:absolute;top:-3px;right:-3px;background:var(--err);color:#fff;font-size:10px;
+                 font-weight:700;min-width:16px;height:16px;border-radius:8px;display:flex;align-items:center;
+                 justify-content:center;padding:0 3px;line-height:1">0</span>
+  </div>
+  <div id="gs-badge"><span class="dot" id="gs-dot"></span><span id="gs-txt">Sin conexion</span></div>
+</div>
+
+<!-- CONSULTA BANNER -->
+<div id="consulta-banner">
+  Modo consulta — haga clic en <strong>Editar</strong> para modificar datos.
+</div>
+
+<div class="body-wrap">
+
+<!-- LEFT SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="sb-toggle-btn">
+    <button onclick="toggleSidebar()" id="sb-toggle-icon" title="Colapsar menú">⇤</button>
+  </div>
+  <div class="sb-sec">Consultar</div>
+  <div class="sb-item" id="nav-hist" onclick="goStage('hist')"><span class="sb-num">H</span><span class="sb-lbl">Panel / Búsqueda</span></div>
+  <div class="sb-item" id="nav-alerts" onclick="goStage('alerts');buildAlerts();renderAlertsStage()"><span class="sb-num">A</span>Alertas<span class="sb-dot empty" id="dot-alerts"></span></div>
+  <div class="sb-item" id="nav-seguimiento" onclick="goStage('seguimiento')"><span class="sb-num">S</span>Seguimiento</div>
+  <div class="sb-item" id="nav-bitacora" onclick="goStage('bitacora')"><span class="sb-num">B</span>Bitácora<span class="sb-dot empty" id="dot-bitacora"></span></div>
+  <div class="sb-item" id="nav-voz" onclick="goStage('voz')"><span class="sb-num">V</span>Propuestas de Voz<span class="sb-dot empty" id="dot-voz"></span></div>
+  <hr class="sb-divider">
+  <div class="sb-sec">Registro</div>
+  <div class="sb-item" id="nav-1" onclick="goStage(1)"><span class="sb-num">I</span>Solicitud<span class="sb-dot empty" id="dot-1"></span></div>
+  <div class="sb-item" id="nav-2" onclick="goStage(2)"><span class="sb-num">II</span>Resolución<span class="sb-dot empty" id="dot-2"></span></div>
+  <div class="sb-item" id="nav-3" onclick="goStage(3)"><span class="sb-num">III</span>Ingreso ECA<span class="sb-dot empty" id="dot-3"></span></div>
+  <div class="sb-item" id="nav-4" onclick="goStage(4)"><span class="sb-num">IV</span>Análisis<span class="sb-dot empty" id="dot-4"></span></div>
+  <div class="sb-item" id="nav-5" onclick="goStage(5)"><span class="sb-num">V</span>Cobro<span class="sb-dot empty" id="dot-5"></span></div>
+  <div class="sb-item" id="nav-6" onclick="goStage(6)"><span class="sb-num">VI</span>Recuento<span class="sb-dot empty" id="dot-6"></span></div>
+  <div class="sb-item" id="nav-7" onclick="goStage(7)"><span class="sb-num">VII</span>Término<span class="sb-dot empty" id="dot-7"></span></div>
+  <hr class="sb-divider">
+  <div class="sb-sec">Sistema</div>
+  <div class="sb-item" id="nav-config" onclick="goStage('config')"><span class="sb-num">C</span>Configuracion</div>
+  <div class="sb-item" id="nav-usuarios" onclick="goStage('usuarios')"><span class="sb-num">U</span><span class="sb-lbl">Gestionar Usuarios</span></div>
+  <div class="sb-item" id="nav-importadores" onclick="goStage('importadores');cargarImportadoresAcceso()"><span class="sb-num">I</span><span class="sb-lbl">Acceso Importadores</span></div>
+  <div class="sb-actions">
+    <button class="btn btn-gd btn-sm" onclick="nuevaSolicitud()">+ Nueva Solicitud</button>
+    <button class="btn btn-danger btn-sm" onclick="abrirModalDestruccion()" style="width:100%;justify-content:center;margin-bottom:6px" title="Registrar destrucción o eliminación de una cuarentena, en cualquier etapa">🗑 Destrucción/Eliminación</button>
+    <button class="btn btn-gh btn-sm" id="compact-btn" onclick="toggleCompact()" title="Alternar modo compacto" style="width:100%;justify-content:center;margin-bottom:6px">⊟ Compacto</button>
+    <div id="unsaved-banner">⬤ Cambios sin guardar</div>
+    <button onclick="guardarTodo()" style="width:100%;padding:10px 0;background:linear-gradient(135deg,var(--nv),var(--nv2));color:#fff;border:1.5px solid #fff;border-radius:var(--rs);font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;transition:all .15s;font-family:var(--font)" onmouseover="this.style.background='var(--gd)';this.style.color='var(--inkv)'" onmouseout="this.style.background='linear-gradient(135deg,var(--nv),var(--nv2))';this.style.color='#fff'">Guardar</button>
+    <div style="text-align:center;font-size:8.5px;color:var(--g300);margin-top:8px;letter-spacing:.2px">Desarrollado por Eduardo Chávez W.</div>
+  </div>
+
+  <!-- PANEL ALERTAS: chips y tarjetas trasladados al main stage-alerts -->
+  <div id="sb-alerts-section" style="padding:8px 12px 4px;border-top:1px solid var(--g200)">
+    <span id="sb-alerts-badge" class="hidden" style="display:none"></span>
+    <a href="#" onclick="goStage('alerts');return false;"
+       style="font-size:9px;color:var(--g400);text-decoration:none;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:5px">
+      ⚠ <span id="sb-alerts-count-label">Vigilancia</span>
+    </a>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="content">
+<div id="status-bar" class="status-bar" style="display:none"></div>
+
+
+<!-- ════════════════════════════════════
+     STAGE SEGUIMIENTO DE ACTIVIDADES
+════════════════════════════════════ -->
+<div class="stage" id="stage-seguimiento">
+  <div class="sec-h">
+    <div class="sec-n">S</div>
+    <div>
+      <div class="sec-t">Seguimiento de Actividades</div>
+      <div class="sec-s">Vista transversal de todas las cuarentenas activas</div>
+    </div>
+    <div class="sec-actions">
+      <button class="btn btn-gh btn-sm" onclick="renderSeguimientoTabla()">Actualizar</button>
+      <button class="btn btn-gh btn-sm" onclick="descargarExcelSeguimiento()">Excel</button>
+      <button class="btn btn-nv btn-sm" onclick="enviarCambioCondicionesSeguimiento()">Cambio Condiciones</button>
+      <button class="btn btn-gh btn-sm" onclick="subirDocSeguimientoCCAA()" title="Sube o pega el correo de confirmación (PDF, imagen, Word o texto) y marca automáticamente las filas visibles que coincidan — ej. correo de eduardo.ferrada@sag.gob.cl">🤖 Extraer y marcar CCAA</button>
+      <button class="btn btn-gd btn-sm" onclick="confirmarSeguimientoBulk('ccaa')" title="Marca el cambio de condiciones como efectuado, con la fecha que indiques, en todas las filas marcadas">✓ Cambio Efectuado</button>
+      <button class="btn btn-gd btn-sm" onclick="confirmarSeguimientoBulk('muestreo')" title="Marca la toma de muestra como efectuada, con la fecha que indiques, en todas las filas marcadas">✓ Muestra Tomada</button>
+    </div>
+  </div>
+  <div class="tab-body" style="border-radius:0 0 var(--r) var(--r);padding:14px">
+    <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center">
+      <input id="seg-buscar" placeholder="Buscar Res., Solicitud, importador, especie" style="flex:1;min-width:220px;padding:7px 10px;border-radius:6px;border:1.5px solid var(--bd)" oninput="renderSeguimientoTabla()">
+      <select id="seg-anio" style="padding:7px 10px;border-radius:6px;border:1.5px solid var(--bd)" onchange="renderSeguimientoTabla()">
+        <option value="2023" selected>Desde 2023</option>
+        <option value="2024">Desde 2024</option>
+        <option value="2025">Desde 2025</option>
+        <option value="0">Todos los años</option>
+      </select>
+      <select id="seg-analisis" style="padding:7px 10px;border-radius:6px;border:1.5px solid var(--bd)" onchange="renderSeguimientoTabla()">
+        <option value="">Todos los análisis</option>
+        <option value="Virus">Virus</option>
+        <option value="Hongo">Hongo</option>
+        <option value="Bacteria">Bacteria</option>
+        <option value="Normal">Normal (Fitopl./Entom./Nemat.)</option>
+      </select>
+      <label style="font-size:11px;color:var(--g600);display:flex;gap:5px;align-items:center;cursor:pointer">
+        <input type="checkbox" id="seg-ocultar-cerradas" checked onchange="renderSeguimientoTabla()">Ocultar cerradas
+      </label>
+    </div>
+    <div style="border:1px solid var(--g100);border-radius:8px;overflow:auto;max-height:60vh">
+      <table class="tbl" id="seg-tabla">
+        <thead>
+          <tr id="seg-thead-row">
+            <th data-segcol="chk" style="width:30px"><input type="checkbox" id="seg-chk-all" title="Marcar/desmarcar todas las filas visibles" onchange="toggleSegChkAll(this)"><span class="cobro-col-resize" data-col="chk"></span></th>
+            <th data-segcol="res">Res./Sol.<span class="cobro-col-resize" data-col="res"></span></th>
+            <th data-segcol="imp">Importador<span class="cobro-col-resize" data-col="imp"></span></th>
+            <th data-segcol="cub" style="text-align:center">Cubículo<span class="cobro-col-resize" data-col="cub"></span></th>
+            <th data-segcol="esp">Especie<span class="cobro-col-resize" data-col="esp"></span></th>
+            <th data-segcol="an" style="text-align:center">Análisis<span class="cobro-col-resize" data-col="an"></span></th>
+            <th data-segcol="ccaaest" style="text-align:center">
+              CCAA est.<span class="cobro-col-resize" data-col="ccaaest"></span><br>
+              <input type="date" id="seg-f-ccaa-desde" onchange="renderSeguimientoTabla()" onclick="event.stopPropagation()" style="width:78px;font-size:9px;padding:1px" title="Desde">
+              <input type="date" id="seg-f-ccaa-hasta" onchange="renderSeguimientoTabla()" onclick="event.stopPropagation()" style="width:78px;font-size:9px;padding:1px" title="Hasta">
+            </th>
+            <th data-segcol="estccaa" style="text-align:center">
+              Estado CCAA<span class="cobro-col-resize" data-col="estccaa"></span><br>
+              <select id="seg-f-estado-ccaa" onchange="renderSeguimientoTabla()" onclick="event.stopPropagation()" style="font-size:9px;padding:1px">
+                <option value="">Todos</option>
+                <option value="vencida">Vencida</option>
+                <option value="proxima">Próxima</option>
+                <option value="pendiente">Pendiente</option>
+                <option value="solicitada">Solicitada</option>
+                <option value="confirmada">Confirmada</option>
+                <option value="sinfecha">Sin fecha</option>
+              </select>
+            </th>
+            <th data-segcol="muestreoest" style="text-align:center">
+              Muestreo est.<span class="cobro-col-resize" data-col="muestreoest"></span><br>
+              <input type="date" id="seg-f-muestreo-desde" onchange="renderSeguimientoTabla()" onclick="event.stopPropagation()" style="width:78px;font-size:9px;padding:1px" title="Desde">
+              <input type="date" id="seg-f-muestreo-hasta" onchange="renderSeguimientoTabla()" onclick="event.stopPropagation()" style="width:78px;font-size:9px;padding:1px" title="Hasta">
+            </th>
+            <th data-segcol="estmuestreo" style="text-align:center">
+              Estado muestreo<span class="cobro-col-resize" data-col="estmuestreo"></span><br>
+              <select id="seg-f-estado-muestreo" onchange="renderSeguimientoTabla()" onclick="event.stopPropagation()" style="font-size:9px;padding:1px">
+                <option value="">Todos</option>
+                <option value="vencido">Vencido</option>
+                <option value="pendiente">Pendiente</option>
+                <option value="realizado">Realizado</option>
+                <option value="sinfecha">Sin fecha</option>
+              </select>
+            </th>
+          </tr>
+        </thead>
+        <tbody id="seg-tbody"></tbody>
+      </table>
+    </div>
+    <div id="seg-count" style="font-size:10px;color:var(--g400);margin-top:8px"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     STAGE ALERTAS — Vigilancia Activa
+════════════════════════════════════ -->
+<div class="stage" id="stage-alerts">
+  <div class="sec-h">
+    <div class="sec-n">⚠</div>
+    <div>
+      <div class="sec-t">Vigilancia Activa</div>
+      <div class="sec-s">Cuarentenas en cubículos — alertas y por ingresar</div>
+    </div>
+    <div class="sec-actions">
+      <button class="btn btn-gh btn-sm" onclick="buildAlerts();renderAlertsStage()">Actualizar</button>
+      <button class="btn btn-gh btn-sm" onclick="restaurarAlertas()" title="Vuelve a mostrar todas las alertas que habías descartado con ✕">↩ Restaurar descartadas</button>
+      <button class="btn btn-gh btn-sm" onclick="enviarCorreoCCAAAlertas()" title="Si marcaste tarjetas CCAA con su checkbox, envía solo esas. Si no marcaste ninguna, envía todas las alertas CCAA activas (vencidas o próximas).">📧 Cambio Condiciones (alertas CCAA)</button>
+    </div>
+  </div>
+  <div class="tab-body" style="border-radius:0 0 var(--r) var(--r);padding:14px">
+
+    <!-- Filtro año -->
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap">
+      <label style="font-size:10px;color:var(--g600);display:flex;align-items:center;gap:6px">
+        Mostrar desde año:
+        <input type="number" id="al-year-filter" value="2023" min="2000" max="2099"
+          style="width:72px;font-family:var(--mono);font-size:12px;text-align:center;padding:4px 6px"
+          oninput="applyYearFilter()">
+      </label>
+      <span style="font-size:9px;color:var(--g400);font-style:italic">Solo cuarentenas no entregadas · no liberadas · no terminadas</span>
+    </div>
+
+    <!-- Actividades pendientes — lista con checkbox para envío de correo CCAA -->
+    <div id="cond-pendientes-container" style="margin-bottom:18px"></div>
+
+    <!-- Resumen ejecutivo — panel oscuro navy/gold (retirado: redundante con
+         "Actividades Pendientes" de arriba; renderAlertsDarkSummary() queda
+         sin usar, no se borra por si se necesita reactivar) -->
+
+    <!-- Resumen de disponibilidad de cubículos -->
+    <div id="al-disponibilidad-container" style="margin-bottom:16px"></div>
+
+    <!-- Tarjetas agrupadas por severidad -->
+    <div id="al-cards-container"></div>
+    <div id="al-incoming-container" style="margin-top:16px"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     BITÁCORA DE MANEJO
+════════════════════════════════════ -->
+<div class="stage" id="stage-bitacora">
+  <div class="sec-h">
+    <div class="sec-n">B</div>
+    <div>
+      <div class="sec-t">Bitácora de Manejo</div>
+      <div class="sec-s" id="bit-subt">Seleccione una cuarentena activa</div>
+    </div>
+    <div class="sec-actions">
+      <button class="btn btn-gh btn-sm" onclick="cargarBitacora(true)">Actualizar</button>
+      <button class="btn btn-gd btn-sm" onclick="abrirDrawerBitacora()">+ Registrar Actividad</button>
+    </div>
+  </div>
+  <div class="tab-body" style="border-radius:0 0 var(--r) var(--r);padding:14px">
+
+    <div id="bit-stats" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px"></div>
+
+    <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap" id="bit-filtros">
+      <span class="bit-chip sel" data-tipo="" onclick="filtrarBitacora(this)">Todos</span>
+      <span class="bit-chip" data-tipo="Riego" onclick="filtrarBitacora(this)">Riego</span>
+      <span class="bit-chip" data-tipo="Pesticida" onclick="filtrarBitacora(this)">Pesticida</span>
+      <span class="bit-chip" data-tipo="Injertación" onclick="filtrarBitacora(this)">Injertación</span>
+      <span class="bit-chip" data-tipo="Muestreo" onclick="filtrarBitacora(this)">Muestreo</span>
+      <span class="bit-chip" data-tipo="Observación" onclick="filtrarBitacora(this)">Observación</span>
+      <span class="bit-chip" data-tipo="Traslado" onclick="filtrarBitacora(this)">Traslado</span>
+    </div>
+
+    <div id="bit-timeline"><div style="padding:20px;text-align:center;color:var(--g400)">Sin actividades registradas todavía.</div></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     PROPUESTAS DE VOZ (bitacora_voz.html)
+════════════════════════════════════ -->
+<div class="stage" id="stage-voz">
+  <div class="sec-h">
+    <div class="sec-n">V</div>
+    <div>
+      <div class="sec-t">Propuestas de Voz</div>
+      <div class="sec-s" id="voz-subt">Cambios dictados desde el teléfono, pendientes de aprobación</div>
+    </div>
+    <div class="sec-actions">
+      <button class="btn btn-gh btn-sm" onclick="cargarPropuestasVoz(true)">Actualizar</button>
+    </div>
+  </div>
+  <div class="tab-body" style="border-radius:0 0 var(--r) var(--r);padding:14px">
+    <div id="voz-lista"><div style="padding:20px;text-align:center;color:var(--g400)">Sin propuestas pendientes.</div></div>
+  </div>
+</div>
+
+<div id="bit-drawer-overlay">
+  <div id="bit-drawer">
+    <div id="bit-drawer-handle" onmousedown="_bitDragStart(event)">
+      <span style="font-family:var(--serif);font-size:17px;font-weight:600;color:var(--gd)" id="bit-drawer-title">Registrar Actividad</span>
+      <span id="bit-drawer-close" onclick="cerrarDrawerBitacora()" title="Cerrar">✕</span>
+    </div>
+    <div id="bit-drawer-body">
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 22px;margin-bottom:14px" id="bit-tipo-grid">
+      <div class="bit-tipo-btn sel" data-tipo="Riego" onclick="selectBitTipo(this)">💧 Riego</div>
+      <div class="bit-tipo-btn" data-tipo="Pesticida" onclick="selectBitTipo(this)">🧪 Pesticida</div>
+      <div class="bit-tipo-btn" data-tipo="Injertación" onclick="selectBitTipo(this)">🌱 Injertación</div>
+      <div class="bit-tipo-btn" data-tipo="Muestreo" onclick="selectBitTipo(this)">🔬 Muestreo</div>
+      <div class="bit-tipo-btn" data-tipo="Observación" onclick="selectBitTipo(this)">📝 Observación</div>
+      <div class="bit-tipo-btn" data-tipo="Traslado" onclick="selectBitTipo(this)">🚚 Traslado</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 22px">
+      <div><label class="lbl">Fecha</label><input type="date" id="bit-fecha" style="width:100%"></div>
+      <div><label class="lbl">Hora</label><input type="time" id="bit-hora" style="width:100%"></div>
+      <div><label class="lbl">Responsable</label><input type="text" id="bit-resp" style="width:100%" placeholder="Nombre del técnico/profesional"></div>
+      <div><label class="lbl">Duración (min)</label><input type="number" id="bit-dur" style="width:100%" placeholder="ej. 15"></div>
+      <div style="grid-column:1/-1"><label class="lbl">Descripción</label><textarea id="bit-desc" style="width:100%;min-height:70px" placeholder="Detalle de la actividad realizada…"></textarea></div>
+      <div style="grid-column:1/-1"><label class="lbl">Etiquetas adicionales (opcional)</label><input type="text" id="bit-tags" style="width:100%" placeholder="ej. Babygold, clorosis, 3 plantas…"></div>
+    </div>
+
+    <div style="display:flex;justify-content:flex-end;gap:10px;padding:18px 22px 0">
+      <button class="btn btn-gh btn-sm" onclick="cerrarDrawerBitacora()">Cancelar</button>
+      <button class="btn btn-gd btn-sm" id="bit-btn-guardar" onclick="guardarActividadBitacora()">Guardar actividad</button>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     ETAPA I — SOLICITUD
+════════════════════════════════════ -->
+<div class="stage" id="stage-1">
+  <div class="sec-h">
+    <div class="sec-n">I</div>
+    <div>
+      <div class="sec-t">Solicitud de Ingreso</div>
+      <div class="sec-s">Informacion, importador, contrapartes, origen y material</div>
+    </div>
+    <div class="sec-actions">
+      <button class="btn btn-gh btn-sm" onclick="limpiarEtapa(1)">Limpiar</button>
+      <button class="btn btn-nv btn-sm" onclick="subirDoc(1)">Subir doc</button>
+      <button class="btn btn-gh btn-sm" onclick="mostrarPegarJSON(1)">Pegar JSON</button>
+    </div>
+  </div>
+  <div class="tabs" id="tabs-1">
+    <button class="tab active" onclick="showTab(1,0)">Solicitud</button>
+    <button class="tab" onclick="showTab(1,1)">Material</button>
+  </div>
+
+  <!-- Tab 1.0: Solicitud (Info ECA + Importador + Origen/Uso fusionados) -->
+  <div class="tab-panel active" id="t1-0">
+  <div class="tab-body cards">
+
+    <div class="card">
+    <!-- ── Info ECA ── -->
+    <div style="font-family:var(--serif);font-size:14px;font-weight:700;color:var(--inkv);margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--gd)">Info ECA</div>
+    <div class="fg" style="grid-template-columns:repeat(12,1fr);gap:10px 14px;align-items:start">
+      <div class="ff ff-primary" style="grid-column:span 2;align-self:start"><label class="lbl"><span class="req">*</span> N° Solicitud</label>
+        <div style="display:flex;gap:6px;align-items:center">
+          <input id="f1-nsol" readonly style="font-size:17px;font-weight:700;font-family:var(--mono)" placeholder="ej. 253 o 253.1">
+          <button id="nsol-lock" onclick="toggleSolLock()" title="Desbloquear"
+            style="background:none;border:none;cursor:pointer;font-size:13px;color:var(--g400);padding:0 3px">&#128274;</button>
+        </div>
+        <div id="nsol-warn" style="display:none;font-size:10px;color:var(--warn);margin-top:2px">
+          Modo manual — ingrese el numero historico correcto
+        </div>
+        <div style="display:flex;gap:6px;margin-top:8px;align-items:center">
+          <input type="file" id="f1-doc-input" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png" style="display:none">
+          <button class="btn btn-gh btn-sm" id="f1-doc-btn" onclick="adjuntarSolicitudPDF()" style="font-size:10px">📎 Adjuntar Solicitud</button>
+          <button class="btn btn-gh btn-sm" id="f1-doc-view" onclick="" style="font-size:10px;display:none">👁 Ver Solicitud</button>
+          <button class="btn btn-gh btn-sm" id="f1-timbre-view" onclick="" style="font-size:10px;display:none" title="Abrir el comprobante de recepción (PDF anexo generado por el sistema)">🏷️ Ver Timbre</button>
+          <input type="hidden" id="f1-doc-link-hidden">
+        </div>
+        <div style="margin-top:6px">
+          <input type="file" id="f1-extract-input" accept=".pdf,.jpg,.jpeg,.png,.docx" style="display:none">
+          <button class="btn btn-gh btn-sm" onclick="extraerDatosDocumento('f1')" style="font-size:10px;color:var(--gd)" title="Acepta PDF, imagen o Word (.docx) — si es el formulario oficial de solicitud, también rellena la tabla de Material">🤖 Extraer datos del documento</button>
+          <div id="f1-extract-result" style="margin-top:6px"></div>
+        </div>
+
+      </div>
+      <div class="ff" style="grid-column:span 2"><label class="lbl">Fecha Recepcion</label><input type="date" id="f1-fech-rec"></div>
+      <div class="ff ff-secondary" style="grid-column:span 3"><label class="lbl">Oficina <span class="auto">FIJO</span></label><input id="f1-oficina" readonly value="Red Laboratorios SAG - ECA"></div>
+      <div class="ff ff-secondary" style="grid-column:span 2"><label class="lbl">Region</label><input id="f1-region" value="Metropolitana"></div>
+      <div class="ff" style="grid-column:span 3;justify-content:flex-start;align-items:flex-end"><label class="lbl" style="visibility:hidden">.</label><span class="timbre-wrap" id="f1-timbre-wrap" style="display:none;margin:0"><span id="f1-timbre" class="timbre-aprob timbre-alto"></span></span></div>
+      <div class="ff" id="f1-fito-wrap" style="grid-column:span 12;justify-content:flex-start;display:none">
+        <span class="badge badge-nv" id="f1-fito-badge" title="Cruce Especie + País de Origen contra RequisitosFitosanitarios"></span>
+      </div>
+    </div>
+
+    </div>
+
+    <div class="card">
+    <!-- ── Importador ── -->
+    <div style="font-family:var(--serif);font-size:14px;font-weight:700;color:var(--inkv);margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--gd)">Importador</div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
+      <div class="ff ff-primary" style="flex:1">
+        <label class="lbl"><span class="req">*</span> Nombre Importador</label>
+        <div style="display:flex;gap:6px">
+          <select id="f1-imp" onchange="onImp()" style="flex:1"><option value="">— Seleccionar —</option></select>
+          <button class="btn btn-gh btn-sm" onclick="agregarNuevo('importador')" title="Agregar nuevo importador">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="fg" style="grid-template-columns:repeat(14,1fr);gap:10px 14px">
+      <div class="ff ff-secondary" style="grid-column:span 2"><label class="lbl">RUT <span class="auto">AUTO</span></label><input id="f1-rut"></div>
+      <div class="ff ff-secondary" style="grid-column:span 3"><label class="lbl">Dirección <span class="auto">AUTO</span></label><input id="f1-dir" placeholder="Calle y número"></div>
+      <div class="ff ff-secondary" style="grid-column:span 2"><label class="lbl">Comuna <span class="auto">AUTO</span></label><input id="f1-comuna"></div>
+      <div class="ff ff-secondary" style="grid-column:span 2"><label class="lbl">Región <span class="auto">AUTO</span></label><input id="f1-reg-imp"></div>
+      <div class="ff ff-secondary" style="grid-column:span 2"><label class="lbl">Teléfono <span class="auto">AUTO</span></label><input id="f1-tel" type="tel" placeholder="+56 9 XXXX XXXX"></div>
+      <div class="ff ff-secondary" style="grid-column:span 3"><label class="lbl">Correo Electrónico <span class="auto">AUTO</span></label><input id="f1-email" type="email"></div>
+    </div>
+    <hr class="divider">
+    <p style="font-size:11.5px;font-weight:600;color:var(--g600);margin-bottom:12px">Contrapartes</p>
+    <div class="fg" style="grid-template-columns:repeat(6,1fr);gap:10px 14px">
+      <div class="ff c3"><label class="lbl">Contraparte Importación</label><input id="f1-cp1-nombre" list="cp-dl"></div>
+      <div class="ff c1 ff-secondary"><label class="lbl">Teléfono</label><input id="f1-cp1-tel"></div>
+      <div class="ff c2 ff-secondary"><label class="lbl">Email</label><input id="f1-cp1-email" type="email"></div>
+      <div class="ff c3"><label class="lbl">Contraparte Cuarentena</label><input id="f1-cp2-nombre" list="cp-dl"></div>
+      <div class="ff c1 ff-secondary"><label class="lbl">Teléfono</label><input id="f1-cp2-tel"></div>
+      <div class="ff c2 ff-secondary"><label class="lbl">Email</label><input id="f1-cp2-email" type="email"></div>
+    </div>
+    <datalist id="cp-dl"></datalist>
+
+    </div>
+
+    <div class="card">
+    <!-- ── Origen / Uso ── -->
+    <div style="font-family:var(--serif);font-size:14px;font-weight:700;color:var(--inkv);margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--gd)">Origen / Uso</div>
+    <div class="fg">
+      <div class="ff c2"><label class="lbl">Nombre Proveedor</label>
+        <div style="display:flex;gap:6px">
+        <input id="f1-prov" oninput="cacheField('f1-prov')" list="prov-dl" placeholder="Ingrese o seleccione" style="flex:1" oninput="onProv()">
+        <button class="btn btn-gh btn-sm" onclick="agregarNuevo('proveedor')" title="Agregar nuevo proveedor">+</button>
+      </div>
+        <datalist id="prov-dl"></datalist></div>
+      <div class="ff c1 ff-secondary"><label class="lbl">Ciudad</label><input id="f1-prov-ciudad"></div>
+      <div class="ff c1 ff-primary"><label class="lbl"><span class="req">*</span> Pais Origen</label>
+        <select id="f1-pais" onchange="onPais()"><option value="">— Seleccionar —</option></select></div>
+      <div class="ff c1 ff-secondary"><label class="lbl">Zona CE <span class="auto">AUTO</span></label><input id="f1-zona-ce" readonly></div>
+      <div class="ff c1"><label class="lbl">Uso Propuesto</label>
+        <select id="f1-uso"><option value="">—</option><option>Investigación</option><option>Otro</option><option>Propagación</option></select></div>
+      <div class="ff c1 ff-secondary"><label class="lbl">N° Reg. Vivero</label><input id="f1-vivero"></div>
+      <div class="ff c1"><label class="lbl">N° CDA</label><input id="f1-cda" style="font-family:var(--mono)" oninput="cacheField('f1-cda')" placeholder="ej. 1234/2025"></div>
+      <div class="ff c1"><label class="lbl">N° Cert. Fitosanitario</label><input id="f1-cert-fito" style="font-family:var(--mono)" oninput="cacheField('f1-cert-fito')" placeholder="ej. 5678/2025"></div>
+      <div class="ff c1"><label class="lbl">Pto. Ingreso</label>
+        <select id="f1-pto"><option value="">—</option><option>Aeropuerto Internacional CAMB</option><option>AMB</option><option>Maritimo</option><option>Otro</option><option>Terrestre</option></select></div>
+      <div class="ff c1"><label class="lbl">Fecha Est. Ingreso</label><input type="date" id="f1-fing" oninput="autoFillFingAsig(this.value)"></div>
+      <div class="ff c1"><label class="lbl">Req. Frio</label>
+        <select id="f1-frio"><option value="">—</option><option>Si</option><option>No</option></select></div>
+      <div class="ff c1 ff-secondary"><label class="lbl">N° Horas Frio</label><input type="number" id="f1-horas-frio" min="0" placeholder="0"></div>
+    </div>
+  </div>
+
+  </div>
+  </div>
+
+  <!-- Tab 1.1: Material (tabla) -->
+  <div class="tab-panel" id="t1-1">
+  <div class="tab-body">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+      <p style="font-size:11.5px;color:var(--g600)">Identificacion del material a ingresar. Hasta 40 registros.</p>
+      <button class="btn btn-gh btn-sm" onclick="addEspRow()">+ Agregar fila</button>
+    </div>
+    <div class="tbl-wrap">
+    <table class="tbl" id="esp-tbl">
+      <thead><tr>
+        <th style="width:160px;text-align:center">Especie / Hibrido</th>
+        <th style="width:130px;text-align:center">Variedad(es)</th>
+        <th style="width:110px;text-align:center">Tipo Material</th>
+        <th style="width:70px;text-align:center">Cantidad</th>
+        <th style="width:110px;text-align:center">Portainjerto</th>
+        <th style="width:80px;text-align:center">N° Plantas Estab.</th>
+        <th style="width:110px;text-align:center">Fitosanitario</th>
+        <th style="width:30px;text-align:center;cursor:pointer"
+          onclick="toggleAllAnChecks('${key}')" title="Marcar/desmarcar todos">
+          <span style="font-family:var(--serif);font-size:13px;color:var(--gd)">✓</span>
+        </th>
+      </tr></thead>
+      <tbody id="esp-body"></tbody>
+    </table>
+    </div>
+  </div>
+  </div>
+
+  <div class="aprob-actions" id="f1-aprob-actions" style="display:none">
+    <button type="button" class="btn-aprobar" onclick="aprobarSolicitud()">&#10003; Aprobar solicitud</button>
+    <button type="button" class="btn-rechazar" onclick="rechazarSolicitud()">&#10007; Rechazar solicitud</button>
+  </div>
+  <div class="anular-actions" id="f1-anular-wrap" style="display:none">
+    <button type="button" class="btn-anular" onclick="anularSolicitud()">&#8855; Anular solicitud</button>
+  </div>
+  <div style="margin-top:8px;padding:0 2px">
+    <button type="button" class="btn btn-gh btn-sm" onclick="anularSolicitudDirecto()" title="Marca como Anulada en el registro (solo cambia el Status, sin correo al importador)">⊗ Anular registro</button>
+  </div>
+  <div style="margin-top:10px;padding:0 2px">
+    <button type="button" class="btn btn-gh btn-sm" onclick="generarBorradorResolucion()" title="Genera borrador Word de Resolución de Internación">📄 Generar Borrador Res.</button>
+    <button type="button" class="btn btn-gh btn-sm" onclick="generarTimbreRecepcion()" title="Genera un PDF de timbre de recepción con la fecha de recepción, anexo a la solicitud">🏷️ Generar Timbre Recepción</button>
+  </div>
+  <div style="margin-top:8px;padding:0 2px">
+    <button type="button" class="btn btn-gd btn-sm" onclick="abrirEnvioResolucionIngreso()" title="Envía por correo al importador la Resolución de Ingreso firmada, adjuntando el documento">📧 Enviar Resolución al Importador</button>
+  </div>
+  <div class="stage-nav">
+    <span></span>
+    <span class="stage-pg">1 / 7</span>
+    <button class="btn btn-nv btn-sm" onclick="goStage(2)">II. Resolucion &#8594;</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     ETAPA II — RESOLUCION
+════════════════════════════════════ -->
+<div class="stage" id="stage-2">
+  <div class="sec-h">
+    <div class="sec-n">II</div>
+    <div>
+      <div class="sec-t">Resolucion de Internacion</div>
+      <div class="sec-s">Datos de la resolucion, vigencia y estado</div>
+    </div>
+    <div class="sec-actions">
+      <button class="btn btn-gh btn-sm" onclick="limpiarEtapa(2)">Limpiar</button>
+      <button class="btn btn-nv btn-sm" onclick="subirDoc(2)">Subir doc</button>
+      <button class="btn btn-gh btn-sm" onclick="mostrarPegarJSON(2)">Pegar JSON</button>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="showTab(2,0)">Resolución</button>
+    <button class="tab" onclick="showTab(2,1)">Especies (traslado)</button>
+  </div>
+
+  <!-- Tab 2.0: Resolución (Datos Resolución + Solicitud Asociada fusionados) -->
+  <div class="tab-panel active" id="t2-0">
+  <div class="tab-body cards">
+
+    <div class="card">
+    <!-- ── Datos Resolución ── -->
+    <div style="font-family:var(--serif);font-size:14px;font-weight:700;color:var(--inkv);margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--gd)">Datos Resolución</div>
+    <div class="info-box">Al ingresar el N° de resolucion y el año, se cargaran automaticamente todos los datos desde Google Sheets.</div>
+    <div class="fg" style="grid-template-columns:repeat(6,1fr);gap:10px 14px">
+      <!-- Fila 1: N° Res · Año · Fecha Emisión · Vigencia Desde · Vigencia Hasta -->
+      <div class="ff c1 ff-primary"><label class="lbl"><span class="req">*</span> N° Resolución</label>
+        <input type="number" id="f2-nres" onchange="onRes();autoEstadoRes()" onkeydown="if(event.key==='Enter'){event.preventDefault();onRes();autoEstadoRes();}" style="font-size:16px;font-weight:700;font-family:var(--mono)"></div>
+        <div style="display:flex;gap:6px;margin-top:8px;align-items:center">
+          <input type="file" id="f2-doc-input" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png" style="display:none">
+          <button class="btn btn-gh btn-sm" id="f2-doc-btn" onclick="adjuntarResolucionPDF()" style="font-size:10px">📎 Adjuntar Resolución</button>
+          <button class="btn btn-gh btn-sm" id="f2-doc-view" onclick="" style="font-size:10px;display:none">👁 Ver Resolución</button>
+          <input type="hidden" id="f2-doc-link-hidden">
+        </div>
+        <div style="margin-top:6px">
+          <input type="file" id="f2-extract-input" accept=".pdf,.jpg,.jpeg,.png" style="display:none">
+          <button class="btn btn-gh btn-sm" onclick="extraerDatosDocumento('f2')" style="font-size:10px;color:var(--gd)">🤖 Extraer datos del documento</button>
+          <div id="f2-extract-result" style="margin-top:6px"></div>
+        </div>
+
+      <div class="ff c1"><label class="lbl">Año Emisión</label>
+        <input type="number" id="f2-anio-res" placeholder="ej. 2025" oninput="onRes()" style="font-family:var(--mono)"></div>
+      <div class="ff c2"><label class="lbl">Fecha Emisión</label><input type="date" id="f2-fres" oninput="onFRes();autoSetVigDesde()"></div>
+      <div class="ff c2"><label class="lbl">Vigencia Desde</label><input type="date" id="f2-vigdesde" oninput="this.dataset.autoSet='0';calcVigencia()"></div>
+      <!-- Fila 2: Vigencia Hasta · Prórroga · Res. Mod · Fec. Mod -->
+      <div class="ff c2"><label class="lbl">Vigencia Hasta <span class="auto">CALC</span></label><input type="date" id="f2-vighasta" readonly></div>
+      <div class="ff c2"><label class="lbl">Prórroga +15d</label><input type="date" id="f2-prorroga" oninput="onProrroga()"></div>
+      <div class="ff c1"><label class="lbl">N° Res. Modificación</label><input id="f2-res-mod" style="font-family:var(--mono)"></div>
+      <div class="ff c1"><label class="lbl">Fec. Modificación</label><input type="date" id="f2-fres-mod"></div>
+      <!-- Fila 3: Vigencia Final Desde · Hasta · Estado · Recibida · Proceso -->
+      <div class="ff c2"><label class="lbl">Vigencia Final Desde</label><input type="date" id="f2-vfin-desde"></div>
+      <div class="ff c2"><label class="lbl">Vigencia Final Hasta</label><input type="date" id="f2-vfin-hasta" oninput="onVfinHasta()"></div>
+      <div class="ff c1"><label class="lbl">Estado Resolución</label>
+        <select id="f2-estado"><option value="">—</option><option>Sin Firma</option><option>Enviada a Firma Res. Ingreso</option><option>Vencida</option><option>Vigente</option></select></div>
+      <div class="ff c1 ff-secondary"><label class="lbl">Recibida</label>
+        <select id="f2-recibida"><option value="">—</option><option>Si</option><option>No</option></select></div>
+      <div class="ff c2 ff-secondary"><label class="lbl">Proceso <span class="auto">AUTO</span></label>
+        <select id="f2-proceso"><option value="Sin Res.">Sin Res.</option><option value="Con Res.">Con Res.</option></select></div>
+    </div>
+
+    </div>
+
+    <div class="card">
+    <!-- ── Solicitud Asociada ── -->
+    <div style="font-family:var(--serif);font-size:14px;font-weight:700;color:var(--inkv);margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--gd)">Solicitud Asociada</div>
+    <div class="fg" style="grid-template-columns:repeat(6,1fr);gap:10px 14px">
+      <div class="ff c1"><label class="lbl"><span class="ro">REF</span> N° Solicitud</label><input id="r-nsol" readonly></div>
+      <div class="ff c1"><label class="lbl"><span class="ro">REF</span> Fecha Solicitud</label><input id="r-fsol" readonly></div>
+      <div class="ff c1"><label class="lbl"><span class="ro">REF</span> Tránsito</label><input id="r-transito" readonly></div>
+      <div class="ff c3"><label class="lbl"><span class="ro">REF</span> Importador</label><input id="r-imp" readonly></div>
+      <div class="ff c1"><label class="lbl"><span class="ro">REF</span> RUT</label><input id="r-rut" readonly></div>
+      <div class="ff c2"><label class="lbl"><span class="ro">REF</span> País Origen</label><input id="r-pais" readonly></div>
+      <div class="ff c2"><label class="lbl"><span class="ro">REF</span> Proveedor</label><input id="r-prov" readonly></div>
+      <div class="ff c1"><label class="lbl"><span class="ro">REF</span> Uso</label><input id="r-uso" readonly></div>
+      <div class="ff c1"><label class="lbl"><span class="ro">REF</span> Cod. Vivero</label><input id="r-vivero" readonly></div>
+    </div>
+  </div>
+
+  </div>
+  </div>
+
+  <!-- Tab 2.1: Especies -->
+  <div class="tab-panel" id="t2-1">
+  <div class="tab-body">
+    <div class="info-box">Datos trasladados automaticamente desde la Etapa I. Edite solo si difieren de la resolucion.</div>
+    <div class="tbl-wrap">
+    <table class="tbl" id="res-esp-tbl">
+      <thead><tr>
+        <th style="text-align:center">Especie / Hibrido</th><th style="text-align:center">Variedad(es)</th><th style="text-align:center">Tipo Material</th><th style="text-align:center">Cantidad</th><th style="text-align:center">Uso</th>
+      </tr></thead>
+      <tbody id="res-esp-body"></tbody>
+    </table>
+    </div>
+  </div>
+  </div>
+
+  <div class="stage-nav">
+    <button class="btn btn-gh btn-sm" onclick="goStage(1)">&#8592; I. Solicitud</button>
+    <span class="stage-pg">2 / 7</span>
+    <button class="btn btn-nv btn-sm" onclick="goStage(3)">III. Ingreso ECA &#8594;</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     ETAPA III — INGRESO ECA
+════════════════════════════════════ -->
+<div class="stage" id="stage-3">
+  <div class="sec-h">
+    <div class="sec-n">III</div>
+    <div>
+      <div class="sec-t">Ingreso y Establecimiento ECA</div>
+      <div class="sec-s">Recepcion, establecimiento y verificacion del material ingresado</div>
+    </div>
+    <div class="sec-actions">
+      <button class="btn btn-gh btn-sm" onclick="limpiarEtapa(3)">Limpiar</button>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="showTab(3,0)">Verificación y Establecimiento del Material</button>
+    <button class="tab" onclick="showTab(3,1);renderConsolidadoEspecies()">Consolidado por Especie</button>
+  </div>
+
+  <!-- Tab 3.1: Verificación y Establecimiento (merged) -->
+  <div class="tab-panel active" id="t3-0">
+  <div class="tab-body">
+    <div id="res-bar-3" class="res-bar" style="display:none">
+      <div><div class="rb-lbl">Resolucion</div><div class="rb-val" id="rb3-res">—</div></div>
+      <div class="rb-sep"></div>
+      <div><div class="rb-lbl">Importador</div><div class="rb-txt" id="rb3-imp">—</div></div>
+      <div class="rb-sep"></div>
+      <div><div class="rb-lbl">Solicitud</div><div class="rb-txt" id="rb3-sol">—</div></div>
+    </div>
+    <div class="fg" style="grid-template-columns:repeat(6,1fr);gap:10px 14px">
+      <!-- Fila 1: Fecha ingreso · Año · Cubículo · Cubículo 2 -->
+      <div class="ff c2 ff-primary"><label class="lbl">Fecha Ingreso ECA</label><input type="date" id="f3-fing" oninput="calcAnioIng()"></div>
+      <div class="ff c1"><label class="lbl">Año Ingreso <span class="auto">AUTO</span></label><input id="f3-anio" readonly style="font-family:var(--mono)"></div>
+      <div class="ff c2 ff-primary"><label class="lbl">Cubículo</label>
+        <select id="f3-cub"><option value="">— Seleccionar —</option></select></div>
+      <div class="ff c1"><label class="lbl">Cubículo 2 <span style="font-size:9px;color:var(--g400);font-weight:300">(opcional)</span></label>
+        <select id="f3-cub2"><option value="">—</option></select></div>
+      <!-- Fila 2: Fecha injertación · Fecha levantamiento · N° Plantas · N° Variedades · Estado -->
+      <div class="ff c2"><label class="lbl">Fecha Injertación / Plantación</label><input type="date" id="f3-finj" oninput="calcLev()"></div>
+      <div class="ff c2"><label class="lbl">Fecha Levantamiento Est. <span class="auto">CALC</span></label><input type="date" id="f3-flev" readonly></div>
+      <div class="ff c1"><label class="lbl">N° Plantas Estab.</label><input type="number" id="f3-nplan" min="0"></div>
+      <div class="ff c1"><label class="lbl">N° Variedades</label><input type="number" id="f3-nvar" min="0"></div>
+      <div class="ff c2"><label class="lbl">Estado</label>
+        <select id="f3-estado" onchange="onS3Estado()">
+          <option value="">—</option>
+          <option>Injertada</option><option>No Recibida</option>
+          <option>No Recibida/Destruida en Punto de Ingreso</option>
+          <option>Plantada</option><option>Recibida</option>
+        </select></div>
+      <div class="ff c2"><label class="lbl">N° Res. Destrucción/Eliminación</label><input id="f3-resdestr" oninput="cacheField('f3-resdestr')" placeholder="ej. 300/2026"></div>
+      <div class="ff c2"><label class="lbl">Fecha Res. Destrucción/Eliminación</label><input type="date" id="f3-fresdestr" oninput="cacheField('f3-fresdestr')"></div>
+    </div>
+
+    <!-- Tabla fusionada: Verificación + Establecimiento -->
+    <div style="margin-top:18px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+        <div style="font-size:11px;color:var(--g600)">Verifique el material recibido y registre las plantas establecidas.</div>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-gh btn-sm" onclick="addVerifRow()">+ Agregar fila</button>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+      <table class="tbl" id="verif-tbl">
+        <thead>
+          <!-- Row 1: section headers -->
+          <tr>
+            <th rowspan="2" style="width:44px;text-align:center;padding:7px 5px;cursor:pointer;user-select:none"
+              onclick="toggleAllVerifChecks()" title="Marcar/desmarcar todos">
+              <span id="ok-all-icon" style="font-size:15px;font-weight:300;font-family:'Cormorant Garamond',Georgia,serif;color:var(--gd)">✓</span>
+              <div style="font-size:8px;color:rgba(255,255,255,.5);margin-top:1px">todos</div>
+            </th>
+            <th rowspan="2" style="width:160px;text-align:center">Especie / Híbrido</th>
+            <th rowspan="2" style="width:110px;text-align:center">Variedad(es)</th>
+            <th rowspan="2" style="width:100px;text-align:center">Tipo Material</th>
+            <th colspan="2" style="text-align:center;border-bottom:1px solid var(--g200);background:var(--g50);font-size:10px;letter-spacing:.3px;text-transform:uppercase;color:var(--g600)">Verificación del Material Recibido</th>
+            <th colspan="2" style="text-align:center;border-bottom:1px solid var(--g200);background:var(--gold-bg);font-size:10px;letter-spacing:.3px;text-transform:uppercase;color:var(--g700)">Establecimiento del Material</th>
+            <th rowspan="2" style="text-align:left">Observaciones</th>
+            <th rowspan="2" style="width:28px"></th>
+          </tr>
+          <!-- Row 2: sub-headers -->
+          <tr>
+            <th style="width:75px;text-align:center;font-size:11px">Cant. Decl.</th>
+            <th style="width:75px;text-align:center;font-size:11px">Cant. Real</th>
+            <th style="width:95px;text-align:center;font-size:11px;background:var(--gold-bg);color:#000">
+              N° Plantas Establ.
+              <div style="margin-top:3px;visibility:hidden">
+                <button style="background:transparent;border:none;padding:1px 6px;font-size:9px">↓ Llenar</button>
+              </div>
+            </th>
+            <th style="width:110px;text-align:center;font-size:11px;background:var(--gold-bg);color:#000">
+              N° Plantas Brotadas
+              <div style="margin-top:3px">
+                <button onclick="autofillBrotadas()" title="Autocompletar todas las filas con el mismo valor"
+                  style="background:var(--nv);color:#fff;border:none;border-radius:3px;padding:1px 6px;
+                  font-size:9px;cursor:pointer;font-weight:600">↓ Llenar</button>
+              </div>
+            </th>
+          </tr>
+        </thead>
+        <tbody id="verif-body"></tbody>
+      </table>
+      </div>
+    </div>
+
+  </div>
+  </div>
+
+  <!-- Tab 3.2: Consolidado por Especie -->
+  <div class="tab-panel" id="t3-1">
+  <div class="tab-body">
+    <div id="esp-consolidado"></div>
+  </div>
+  </div>
+
+  <div class="stage-nav" style="flex-wrap:wrap;gap:6px">
+    <button class="btn btn-gh btn-sm" onclick="goStage(2)">&#8592; II. Resolucion</button>
+    <span class="stage-pg">3 / 7</span>
+    <div style="display:flex;gap:5px">
+      <button class="btn btn-gh btn-sm" onclick="generarActaRecepcion()" title="PDF">📄 Acta Recepción</button>
+      <button class="btn btn-gh btn-sm" onclick="generarActaInjertacion()" title="PDF">📄 Acta Injertación</button>
+      <button class="btn btn-gh btn-sm" onclick="generarFichaCPE()" title="PDF">📄 Ficha CPE</button>
+    </div>
+    <button class="btn btn-nv btn-sm" onclick="goStage(4)">IV. Analisis &#8594;</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     ETAPA IV — ANALISIS
+════════════════════════════════════ -->
+<div class="stage" id="stage-4">
+  <div class="sec-h">
+    <div class="sec-n">IV</div>
+    <div>
+      <div class="sec-t">Analisis Fitosanitarios</div>
+      <div class="sec-s">Virus · Hongos · Bacterias · Fitoplasmas · Entomologico · Nematologico</div>
+    </div>
+    <div class="sec-actions">
+      <button class="btn btn-gh btn-sm" onclick="limpiarEtapa(4)">Limpiar</button>
+      <button class="btn btn-gh btn-sm" onclick="sugerirFechasMuestreo()" title="Calcula y completa fechas estimadas de muestreo vacías según lógica estacional">📅 Sugerir fechas</button>
+      <button class="btn btn-nv btn-sm" onclick="autoCargarAnalisis()">Auto-cargar plagas</button>
+      <button class="btn btn-gh btn-sm" onclick="abrirModalCondiciones(document.getElementById('f1-nsol')?.value||'')" title="Solicitar cambio de condiciones ambientales para esta solicitud">📧 Cambio Condiciones</button>
+      <span id="cond-badge-ficha" class="badge badge-gd" style="display:none;font-size:10px"></span>
+    </div>
+  </div>
+  <div id="cond-bitacora-wrap" style="margin-bottom:14px">
+    <div style="display:flex;align-items:center;gap:8px;cursor:pointer" onclick="_toggleBitacoraCondiciones()">
+      <span id="cond-bit-toggle-icon" style="font-size:11px;transition:transform .15s">▶</span>
+      <span style="font-size:12px;font-weight:600;color:var(--g600)">🧪 Bitácora Condiciones Ambientales</span>
+      <span id="cond-bit-count" style="font-size:11px;color:var(--g400)"></span>
+    </div>
+    <div id="cond-bitacora-body" style="display:none;margin-top:8px;border:1px solid var(--g200);border-radius:var(--rs);overflow:auto;max-height:260px">
+      <table class="tbl" style="width:100%">
+        <thead><tr>
+          <th>Fecha Envío</th><th>Cambio</th><th>Enviado a</th><th>Fecha Real del Cambio</th><th>Confirmado por</th><th></th>
+        </tr></thead>
+        <tbody id="cond-bitacora-tbody"><tr><td colspan="6" style="text-align:center;padding:10px;color:var(--g400)">Sin registros.</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="tabs" id="tabs-4">
+    <button class="tab active" onclick="showTab(4,0)">Virologico</button>
+    <button class="tab" onclick="showTab(4,1)">Micologico</button>
+    <button class="tab" onclick="showTab(4,2)">Bacteriologico</button>
+    <button class="tab" onclick="showTab(4,3)">Fitoplasma</button>
+    <button class="tab" onclick="showTab(4,4)">Entomologico</button>
+    <button class="tab" onclick="showTab(4,5)">Nematologico</button>
+  </div>
+
+  <div id="res-bar-4" class="res-bar" style="display:none;border-radius:0">
+    <div><div class="rb-lbl">Resolucion</div><div class="rb-val" id="rb4-res">—</div></div>
+    <div class="rb-sep"></div>
+    <div><div class="rb-lbl">Importador</div><div class="rb-txt" id="rb4-imp">—</div></div>
+  </div>
+
+  <!-- Analysis tabs - one per type -->
+  <div id="an-tabs-wrap">
+    <div class="tab-panel active" id="t4-0"><div class="tab-body" id="an-body-0"></div></div>
+    <div class="tab-panel" id="t4-1"><div class="tab-body" id="an-body-1"></div></div>
+    <div class="tab-panel" id="t4-2"><div class="tab-body" id="an-body-2"></div></div>
+    <div class="tab-panel" id="t4-3"><div class="tab-body" id="an-body-3"></div></div>
+    <div class="tab-panel" id="t4-4"><div class="tab-body" id="an-body-4"></div></div>
+    <div class="tab-panel" id="t4-5"><div class="tab-body" id="an-body-5"></div></div>
+  </div>
+
+  <div class="stage-nav">
+    <button class="btn btn-gh btn-sm" onclick="goStage(3)">&#8592; III. ECA</button>
+    <span class="stage-pg">4 / 7</span>
+    <button class="btn btn-nv btn-sm" onclick="goStage(5)">V. Cobro &#8594;</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     ETAPA V — COBRO
+════════════════════════════════════ -->
+<div class="stage" id="stage-5">
+  <div class="sec-h">
+    <div class="sec-n">V</div>
+    <div>
+      <div class="sec-t">Cobro SPS / CORE</div>
+      <div class="sec-s">Cobro por analisis y por estadia en ECA</div>
+    </div>
+    <div class="sec-actions">
+      <button class="btn btn-gh btn-sm" onclick="limpiarEtapa(5)">Limpiar</button>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="showTab(5,0)">Cobro Analisis</button>
+    <button class="tab" onclick="showTab(5,1);renderEstimacionCobro()">Estimación Análisis</button>
+  </div>
+
+  <!-- Tab 5.1: Cobro analisis -->
+  <div class="tab-panel active" id="t5-0">
+  <div class="tab-body">
+    <div class="info-box">Datos trasladados desde la Etapa IV. Complete SPS y CORE por cada analisis.</div>
+    <div class="tbl-wrap">
+    <table class="tbl" id="cobro-tbl" style="table-layout:fixed;width:100%">
+      <thead><tr id="cobro-thead-row">
+        <th data-cobro-col="chk"     style="width:32px;position:relative"></th>
+        <th data-cobro-col="plaga"   style="width:34%;text-align:center;position:relative">Patogeno / Plaga<span class="cobro-col-resize" data-col="plaga"></span></th>
+        <th data-cobro-col="nan"     style="width:10%;text-align:center;position:relative">N° Análisis<span class="cobro-col-resize" data-col="nan"></span></th>
+        <th data-cobro-col="sps"     style="width:14%;text-align:center;position:relative">N° SPS<span class="cobro-col-resize" data-col="sps"></span></th>
+        <th data-cobro-col="aviso"   style="width:8%;text-align:center;position:relative">Aviso<span class="cobro-col-resize" data-col="aviso"></span></th>
+        <th data-cobro-col="core"    style="width:14%;text-align:center;position:relative">N° CORE<span class="cobro-col-resize" data-col="core"></span></th>
+        <th data-cobro-col="estado"  style="width:12%;text-align:center;position:relative">Estado<span class="cobro-col-resize" data-col="estado"></span></th>
+      </tr></thead>
+      <tbody id="cobro-body"></tbody>
+    </table>
+    </div>
+    <div id="cobro-total" style="margin-top:12px;padding:10px 14px;background:var(--gold-bg);border-radius:var(--rs);font-size:12px;color:var(--g700)">
+      Complete los analisis en la Etapa IV para ver el calculo.
+    </div>
+  </div>
+  </div>
+
+  <!-- Tab 5.2: Estimación de Análisis -->
+  <div class="tab-panel" id="t5-1">
+  <div class="tab-body">
+    <div class="info-box">Estimación basada en variedades establecidas (Cant. Real) × plagas por especie y zona de origen. Solo referencia — el cobro real se registra en "Cobro Análisis".</div>
+    <div id="estimacion-cobro-body"></div>
+  </div>
+  </div>
+
+  <div class="stage-nav">
+    <button class="btn btn-gh btn-sm" onclick="goStage(4)">&#8592; IV. Análisis</button>
+    <span class="stage-pg">5 / 7</span>
+    <button class="btn btn-nv btn-sm" onclick="goStage(6)">VI. Recuento &#8594;</button>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     ETAPA VI — CIERRE
+════════════════════════════════════ -->
+<div class="stage" id="stage-6">
+  <div class="sec-h">
+    <div class="sec-n">VI</div>
+    <div>
+      <div class="sec-t">Recuento Final</div>
+      <div class="sec-s">Plantas finales con cobro estadía</div>
+    </div>
+    <div class="sec-actions">
+      <button class="btn btn-gh btn-sm" onclick="limpiarEtapa(6)">Limpiar</button>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="showTab(6,0)">Plantas Finales</button>
+  </div>
+
+  <!-- Tab 6.1: Plantas finales -->
+  <div class="tab-panel active" id="t6-0">
+  <div class="tab-body">
+    <div class="info-box">Confirme o corrija la cantidad de plantas obtenidas al final del proceso. Datos pre-cargados desde Etapa III. Desmarque "Entregar" en las variedades que <b>no</b> se entregarán en esta acta (análisis pendiente, resultado positivo, etc.): quedarán fuera del conteo final y del Acta de Entrega.</div>
+    <div class="tbl-wrap">
+    <table class="tbl" id="plantas-tbl">
+      <thead><tr>
+        <th>Especie / Híbrido</th>
+        <th style="text-align:center">Variedad</th>
+        <th style="text-align:center">N° Plantas Estab.</th>
+        <th style="text-align:center">N° Plantas Finales</th>
+        <th style="width:60px;text-align:center">Entregar</th>
+        <th style="text-align:center">N° SPS Estadía</th>
+        <th style="width:80px;text-align:center">Aviso</th>
+        <th style="text-align:center">N° CORE Estadía</th>
+        <th style="text-align:center">Observaciones</th>
+      </tr></thead>
+      <tbody id="plantas-body"></tbody>
+    </table>
+    </div>
+    <div id="pend-entrega-box" style="margin-top:14px;padding:12px 14px;border:1px solid var(--gold-bd);background:var(--gold-bg);border-radius:var(--rs)">
+      <div style="font-family:var(--serif);font-weight:700;font-size:13px;color:var(--inkv);margin-bottom:6px">Entrega Parcial — Registro de Variedades Pendientes</div>
+      <div id="pend-var-list" style="font-size:12px;font-family:var(--mono);margin-bottom:8px;color:var(--inkv)">Sin variedades pendientes.</div>
+      <label class="lbl">Observaciones / Motivo (se guarda con el registro, para gestionar resolución complementaria)</label>
+      <textarea id="f6-var-pend" oninput="cacheField('f6-var-pend')" rows="2" placeholder="Ej: Variedad X queda pendiente por análisis de Xylella fastidiosa; se tramitará resolución complementaria una vez recibido el resultado."></textarea>
+    </div>
+  </div>
+  </div>
+
+
+  <div class="stage-nav" style="flex-wrap:wrap;gap:6px">
+    <button class="btn btn-gh btn-sm" onclick="goStage(5)">&#8592; V. Cobro</button>
+    <span class="stage-pg">6 / 7</span>
+    <button class="btn btn-gh btn-sm" onclick="generarRecuentoPlantas()" title="PDF">📄 Recuento Plantas</button>
+    <button class="btn btn-nv btn-sm" onclick="goStage(7)">VII. Término &#8594;</button>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     ETAPA VII — RESOLUCIÓN DE TÉRMINO
+════════════════════════════════════ -->
+<div class="stage" id="stage-7">
+  <div class="sec-h">
+    <div class="sec-n">VII</div>
+    <div>
+      <div class="sec-t">Resolución de Término</div>
+      <div class="sec-s">Cierre del proceso, firma y entrega</div>
+    </div>
+    <div class="sec-actions">
+      <button class="btn btn-gh btn-sm" onclick="limpiarEtapa(7)">Limpiar</button>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="showTab(7,0)">Resolución Término</button>
+  </div>
+
+<!-- Tab 7.1: Resolucion de Termino -->
+  <div class="tab-panel" id="t7-0">
+  <div class="tab-body">
+    <div class="info-box">Complete los datos de la resolución de término y el estado de cierre del proceso.</div>
+    <div class="fg" style="grid-template-columns:repeat(6,1fr);gap:10px 14px">
+      <div class="ff c1 ff-primary"><label class="lbl">N° Res. Término <span class="req">*</span></label><input id="f6-nrest" oninput="cacheField('f6-nrest')" style="font-family:var(--mono)" placeholder="Ej: 1234"></div>
+      <div class="ff c2"><label class="lbl">Fecha Res. Término</label><input type="date" id="f6-frterm" oninput="cacheField('f6-frterm')"></div>
+      <div class="ff c2"><label class="lbl">Estado A Firma</label>
+        <select id="f6-afirma" onchange="cacheField('f6-afirma')"><option value="">—</option><option>Pendiente Envío a Firma</option><option>Enviado a Firma</option><option>Firmada</option></select></div>
+      <div class="ff c1"><label class="lbl">Terminada</label>
+        <select id="f6-term" onchange="cacheField('f6-term')"><option value="">—</option><option>SI</option><option>NO</option></select></div>
+    </div>
+    <hr class="divider">
+    <div class="fg" style="grid-template-columns:repeat(6,1fr);gap:10px 14px">
+      <div class="ff c1"><label class="lbl">Liberada</label>
+        <select id="f6-lib" onchange="cacheField('f6-lib')"><option value="">—</option><option>SI</option><option>NO</option></select></div>
+      <div class="ff c2"><label class="lbl">Fecha Entrega</label><input type="date" id="f6-fent" oninput="cacheField('f6-fent');autoStatusPorEntrega()"></div>
+      <div class="ff c2"><label class="lbl">Status Final</label>
+        <select id="f6-stat" onchange="updateStatusBadge();cacheField('f6-stat')" onchange="updateStatusBadge()">
+          <option value="">—</option><option>A destruir</option><option>Destruida</option>
+          <option>Eliminada</option><option>Desistida</option>
+          <option>Entregada</option><option>Liberada</option><option>No Recibida</option>
+          <option>No Prosperó</option><option>Terminada</option>
+        </select></div>
+      <div class="ff c2"><label class="lbl">N° Res. Destrucción/Eliminación</label><input id="f6-resdestr" oninput="cacheField('f6-resdestr')" placeholder="ej. 300/2026"></div>
+      <div class="ff c2"><label class="lbl">Fecha Res. Destrucción/Eliminación</label><input type="date" id="f6-fresdestr" oninput="cacheField('f6-fresdestr')"></div>
+      <div class="ff c1">
+        <label class="lbl">Status</label>
+        <div id="f6-stat-badge" style="padding:6px 8px;min-height:34px;display:flex;align-items:center">
+          <span id="status-badge-display" class="badge badge-nv" style="display:none"></span>
+        </div>
+      </div>
+      <div class="ff c4"><label class="lbl">Observaciones</label><textarea id="f6-obs" oninput="cacheField('f6-obs')" rows="3" placeholder="Observaciones generales del cierre..."></textarea></div>
+    </div>
+    <hr class="divider">
+    <!-- Firma section -->
+    <div style="background:var(--gold-bg);border:1px solid var(--gold-bd);border-radius:var(--rs);padding:14px;margin-top:4px">
+      <div style="font-family:var(--serif);font-size:14px;font-weight:700;color:var(--inkv);margin-bottom:12px">Datos de Firma</div>
+      <div class="fg" style="grid-template-columns:repeat(6,1fr);gap:10px 14px">
+        <div class="ff c3"><label class="lbl">Responsable SAG</label><input id="f6-firma-resp" placeholder="Nombre del funcionario..."></div>
+        <div class="ff c2"><label class="lbl">Cargo</label><input id="f6-firma-cargo" placeholder="Inspector, Profesional..."></div>
+        <div class="ff c1"><label class="lbl">Teléfono</label><input id="f6-firma-tel" placeholder="+56 2 ..."></div>
+        <div class="ff c3"><label class="lbl">Email</label><input type="email" id="f6-firma-email" placeholder="correo@sag.gob.cl"></div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <div class="stage-nav" style="flex-wrap:wrap;gap:6px">
+    <button class="btn btn-gh btn-sm" onclick="goStage(6)">&#8592; VI. Recuento Final</button>
+    <span class="stage-pg">7 / 7</span>
+    <div style="display:flex;gap:5px">
+      <button type="button" class="btn btn-gh btn-sm" onclick="subirDoc(3)" style="font-size:10px;color:var(--gd)" title="Acepta PDF, imagen o Word — resolución de término firmada o informe de término (F-IIT-IMP-PA-016)">🤖 Extraer datos del documento</button>
+      <button type="button" class="btn btn-gh btn-sm" onclick="generarBorradorTerminoCPE()" title="Genera borrador Word de Resolución de Término CPE">📄 Borrador Res. Término</button>
+      <button class="btn btn-gh btn-sm" onclick="generarInformeTermino()" title="PDF">📄 Informe Término</button>
+      <button class="btn btn-gh btn-sm" onclick="generarActaEntrega()" title="PDF">📄 Acta Entrega</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     PANEL CONSULTA
+════════════════════════════════════ -->
+<div class="stage" id="stage-panel">
+  <div class="sec-h">
+    <div class="sec-n">P</div>
+    <div><div class="sec-t">Búsqueda</div></div>
+  </div>
+  <div class="tab-body" style="border-radius:0 0 var(--r) var(--r)">
+    <!-- Stats -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px" id="stats-grid">
+      <div style="background:var(--nv);border-radius:var(--r);padding:14px 16px;color:#fff;box-shadow:var(--sh)">
+        <div style="font-family:var(--serif);font-size:28px;font-weight:700" id="stat-total">—</div>
+        <div style="font-size:10px;opacity:.5;margin-top:2px" id="stat-lbl-total">Resoluciones</div>
+      </div>
+      <div style="background:var(--nv);border-radius:var(--r);padding:14px 16px;color:#fff;box-shadow:var(--sh)">
+        <div style="font-family:var(--serif);font-size:28px;font-weight:700" id="stat-activas">—</div>
+        <div style="font-size:10px;opacity:.5;margin-top:2px" id="stat-lbl-activas">En proceso</div>
+      </div>
+      <div style="background:var(--nv);border-radius:var(--r);padding:14px 16px;color:#fff;box-shadow:var(--sh)">
+        <div style="font-family:var(--serif);font-size:28px;font-weight:700" id="stat-pend">—</div>
+        <div style="font-size:10px;opacity:.5;margin-top:2px" id="stat-lbl-pend">Analisis pendientes</div>
+      </div>
+    </div>
+    <!-- Busqueda -->
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 2fr;gap:10px;margin-bottom:14px">
+      <div class="ff"><label class="lbl">N° Resolucion</label><input type="number" id="p-res" placeholder="ej. 1590" onkeydown="if(event.key==='Enter')buscarPanel()" style="font-family:var(--mono)"></div>
+      <div class="ff"><label class="lbl">Ano Res.</label><input type="number" id="p-anio-res" placeholder="2025" onkeydown="if(event.key==='Enter')buscarPanel()" style="font-family:var(--mono)"></div>
+      <div class="ff"><label class="lbl">N° Solicitud</label><input type="number" id="p-sol" placeholder="ej. 263" onkeydown="if(event.key==='Enter')buscarPanel()" style="font-family:var(--mono)"></div>
+      <div class="ff"><label class="lbl">Importador / texto libre</label><input id="p-texto" placeholder="Busqueda libre..." onkeydown="if(event.key==='Enter')buscarPanel()"></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:16px">
+      <button class="btn btn-nv btn-sm" onclick="buscarPanel()">Buscar</button>
+      <button class="btn btn-gh btn-sm" onclick="limpiarBusqueda()">Limpiar</button>
+      <button class="btn btn-gh btn-sm" onclick="exportarCSVBusqueda()" title="Exportar resultados a CSV/Excel">⬇ CSV</button>
+      <button class="btn btn-danger btn-sm" onclick="confirmarEliminarSeleccionadosPanel()">🗑 Eliminar selec.</button>
+    </div>
+    <!-- Resultados -->
+    <div id="panel-result" style="display:none;margin-bottom:16px"></div>
+    <!-- Recientes -->
+    <div id="listado-reciente">
+      <div style="font-size:11px;font-weight:600;color:var(--g400);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px">
+        Registros recientes <span id="recientes-sub" style="font-weight:300"></span>
+      </div>
+      <div id="recientes-body" style="overflow:auto;height:600px;min-height:180px;max-height:85vh;resize:vertical;border:1px solid var(--g200);border-radius:var(--rs)"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     HISTORIAL Y BUSQUEDA
+════════════════════════════════════ -->
+<div class="stage" id="stage-hist">
+  <div class="sec-h">
+    <div class="sec-n">H</div>
+    <div><div class="sec-t">Panel de Consulta</div><div class="sec-s">Registros, búsqueda y exportación</div></div>
+    <div class="sec-actions">
+      <button class="btn btn-gh btn-sm" onclick="recargar()">Actualizar</button>
+      <button class="btn btn-gh btn-sm" onclick="limpiarFiltrosHist()">Limpiar filtros</button>
+      <button class="btn btn-gh btn-sm" onclick="descargarExcelHistorial()">Excel</button>
+      <button class="btn btn-danger btn-sm" onclick="confirmarEliminarSeleccionados()">🗑 Eliminar selec.</button>
+      <button class="btn btn-gh btn-sm" onclick="abrirModalCondiciones()">📧 Cambio Condiciones</button>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" id="panel-tab-0" onclick="showPanelTab(0)">Todos los Registros</button>
+    <button class="tab" id="panel-tab-1" onclick="showPanelTab(1)">Búsqueda Rápida</button>
+    <button class="tab" id="panel-tab-2" onclick="showPanelTab(2)">Reportes PMG</button>
+    <button class="tab" id="panel-tab-3" onclick="showPanelTab(3)">Informe Mensual</button>
+  </div>
+  <div id="panel-content-0" class="tab-panel active">
+  <div class="tab-body" style="border-radius:0 0 var(--r) var(--r);padding:14px">
+    <!-- Filtros globales -->
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+      <input id="hq" placeholder="Busqueda libre..." style="flex:1;min-width:160px" oninput="filterHist()">
+      <select id="hest" onchange="filterHist()" style="min-width:130px"><option value="">Estado analisis</option><option>Analizada</option><option>En analisis</option><option>No Analizada</option><option>Sin sintomas</option></select>
+      <select id="hres" onchange="filterHist()" style="min-width:100px"><option value="">Resultado</option><option>N/A</option><option>Negativo</option><option>Positivo</option></select>
+      <select id="hstat" onchange="filterHist()" style="min-width:120px"><option value="">Status</option><option>A destruir</option><option>Entregada</option><option>Liberada</option><option>No Recibida</option></select>
+    </div>
+    <!-- Info + toggle cols -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:6px">
+      <div id="h-info" style="font-size:11px;color:var(--g400);font-family:var(--mono)"></div>
+      <details style="font-size:11px">
+        <summary style="cursor:pointer;color:var(--g400);font-size:11px;font-weight:600;padding:3px 8px;border:1px solid var(--g200);border-radius:4px">Columnas</summary>
+        <div id="col-toggle-wrap" style="position:absolute;z-index:20;background:var(--wh);border:1px solid var(--g200);border-radius:var(--r);padding:10px;margin-top:4px;box-shadow:var(--sh2);display:flex;flex-wrap:wrap;gap:5px;max-width:400px"></div>
+      </details>
+    </div>
+    <!-- Tabla historial -->
+    <div id="hist-table-wrap" style="overflow:auto;height:750px;min-height:220px;max-height:85vh;resize:vertical;border:1px solid var(--g200);border-radius:var(--rs)">
+      <table class="tbl" id="hist-table-main" style="table-layout:auto">
+        <thead id="hist-thead"></thead>
+        <tbody id="ht-body">
+          <tr><td colspan="17" style="text-align:center;padding:30px;color:var(--g400)">Conecte Google Sheets para ver el historial</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  </div><!-- /panel-content-0 -->
+
+  <!-- Tab: Búsqueda Rápida -->
+  <div id="panel-content-1" class="tab-panel">
+  <div class="tab-body" style="border-radius:0 0 var(--r) var(--r);padding:18px">
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:14px">
+      <div class="ff c1"><label class="lbl">N° Resolución</label><input type="number" id="pb-res" placeholder="ej. 1590" onkeydown="if(event.key==='Enter')buscarPanel()" style="font-family:var(--mono)"></div>
+      <div class="ff c1"><label class="lbl">Año Res.</label><input type="number" id="pb-anio-res" placeholder="2025" onkeydown="if(event.key==='Enter')buscarPanel()" style="font-family:var(--mono)"></div>
+      <div class="ff c1"><label class="lbl">N° Solicitud</label><input type="number" id="pb-sol" placeholder="ej. 263" onkeydown="if(event.key==='Enter')buscarPanel()" style="font-family:var(--mono)"></div>
+      <div class="ff c1"><label class="lbl">Año Ingreso ECA</label><input type="number" id="pb-anio-ing" placeholder="2025" onkeydown="if(event.key==='Enter')buscarPanel()" style="font-family:var(--mono)"></div>
+      <div class="ff c1"><label class="lbl">Año Solicitud</label><input type="number" id="pb-anio-sol" placeholder="2025" onkeydown="if(event.key==='Enter')buscarPanel()" style="font-family:var(--mono)"></div>
+      <div class="ff c1"><label class="lbl">Texto libre</label><input id="pb-texto" placeholder="Importador, especie..." onkeydown="if(event.key==='Enter')buscarPanel()"></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:16px;align-items:end;flex-wrap:wrap">
+      <button class="btn btn-nv btn-sm" onclick="buscarPanel()">Buscar</button>
+      <button class="btn btn-gh btn-sm" onclick="limpiarBusqueda()">Limpiar</button>
+      <button class="btn btn-gh btn-sm" onclick="exportarCSVBusqueda()" title="Exportar resultados a CSV/Excel">⬇ CSV</button>
+      <button class="btn btn-danger btn-sm" onclick="confirmarEliminarSeleccionadosPanel()">🗑 Eliminar selec.</button>
+      <label style="font-size:10px;color:var(--g600);display:flex;align-items:center;gap:6px;margin-left:8px">
+        Vista por defecto desde año:
+        <input type="number" id="pb-year-filter" value="" placeholder="2023" min="2000" max="2099"
+          style="width:64px;font-family:var(--mono);font-size:12px;text-align:center;padding:4px 6px"
+          onchange="_panelYearFilter = this.value.trim() ? parseInt(this.value,10) : null; buscarPanelDefault();">
+      </label>
+      <details style="font-size:11px;margin-left:auto">
+        <summary style="cursor:pointer;color:var(--g400);font-size:11px;font-weight:600;padding:3px 8px;border:1px solid var(--g200);border-radius:4px">Columnas</summary>
+        <div id="panel-col-toggle-wrap" style="position:absolute;z-index:20;background:var(--wh);border:1px solid var(--g200);border-radius:var(--r);padding:10px;margin-top:4px;box-shadow:var(--sh2);display:flex;flex-wrap:wrap;gap:5px;max-width:460px;max-height:320px;overflow:auto"></div>
+      </details>
+    </div>
+    <div id="panel-results" style="overflow:auto;height:650px;min-height:200px;max-height:85vh;resize:vertical;border:1px solid var(--g200);border-radius:var(--rs)">
+      <table class="tbl" id="panel-table" style="table-layout:auto"><thead id="panel-thead" class="panel-thead-sticky"></thead><tbody id="panel-tbody"></tbody></table>
+    </div>
+  </div>
+  </div><!-- /panel-content-1 -->
+
+  <!-- Tab: Reportes PMG -->
+  <div id="panel-content-2" class="tab-panel">
+  <div class="tab-body" style="border-radius:0 0 var(--r) var(--r);padding:18px">
+    <div class="info-box" style="margin-bottom:14px">Medios de verificación PMG Calidad de Servicio: solicitudes recibidas, resoluciones de importación y resoluciones de término emitidas dentro del período. Un registro único por Solicitud (no se repite por plaga/análisis).</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:14px">
+      <div class="ff c1"><label class="lbl">Desde</label><input type="date" id="rpt-desde" onchange="generarReportePMG()"></div>
+      <div class="ff c1"><label class="lbl">Hasta</label><input type="date" id="rpt-hasta" onchange="generarReportePMG()"></div>
+      <button class="btn btn-nv btn-sm" onclick="generarReportePMG()">Generar</button>
+      <button class="btn btn-gh btn-sm" onclick="limpiarReportePMG()">Limpiar</button>
+      <button class="btn btn-gh btn-sm" onclick="descargarExcelReportePMG()">⬇ Excel</button>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:6px">
+      <div id="rpt-info" style="font-size:11px;color:var(--g400);font-family:var(--mono)"></div>
+      <details style="font-size:11px">
+        <summary style="cursor:pointer;color:var(--g400);font-size:11px;font-weight:600;padding:3px 8px;border:1px solid var(--g200);border-radius:4px">Columnas</summary>
+        <div id="rpt-col-toggle-wrap" style="position:absolute;z-index:20;background:var(--wh);border:1px solid var(--g200);border-radius:var(--r);padding:10px;margin-top:4px;box-shadow:var(--sh2);display:flex;flex-wrap:wrap;gap:5px;max-width:460px;max-height:320px;overflow:auto"></div>
+      </details>
+    </div>
+    <div id="rpt-table-wrap" style="overflow:auto;height:600px;min-height:220px;max-height:85vh;resize:vertical;border:1px solid var(--g200);border-radius:var(--rs)">
+      <table class="tbl" id="rpt-table"><thead id="rpt-thead"></thead><tbody id="rpt-tbody">
+        <tr><td style="text-align:center;padding:30px;color:var(--g400)">Presione "Generar" para construir el reporte.</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+  </div><!-- /panel-content-2 -->
+
+  <!-- Tab: Informe Mensual -->
+  <div id="panel-content-3" class="tab-panel">
+  <div class="tab-body" style="border-radius:0 0 var(--r) var(--r);padding:18px">
+    <div class="info-box" style="margin-bottom:14px">Informe Mensual Cuarentena Posentrada (F-IIT-IMP-PA-018) para nivel central SAG. Muestra cuarentenas con resolución emitida en los últimos 24 meses hasta el fin del mes/año seleccionado (vigentes/pendientes) más las que se cerraron (Terminada/Caducada/Destruida/Desistida/Eliminada) durante este período. Una vez reportada como cerrada, deja de aparecer en informes siguientes.</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:14px">
+      <div class="ff c1"><label class="lbl">Mes</label>
+        <select id="inf-mes">
+          <option value="1">Enero</option><option value="2">Febrero</option><option value="3">Marzo</option>
+          <option value="4">Abril</option><option value="5">Mayo</option><option value="6">Junio</option>
+          <option value="7">Julio</option><option value="8">Agosto</option><option value="9">Septiembre</option>
+          <option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option>
+        </select></div>
+      <div class="ff c1"><label class="lbl">Año</label><input type="number" id="inf-anio" style="font-family:var(--mono)"></div>
+      <button class="btn btn-nv btn-sm" onclick="generarInformeMensual()">Generar</button>
+      <button class="btn btn-gh btn-sm" onclick="descargarExcelInformeMensual()">⬇ Excel</button>
+      <button class="btn btn-gh btn-sm" onclick="descargarPdfInformePrevia()">⬇ PDF</button>
+      <label style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--g600);margin-left:8px">
+        <input type="checkbox" id="inf-incluir-cerradas" style="width:14px;height:14px">
+        Incluir cerradas de meses anteriores (auditoría)
+      </label>
+    </div>
+    <div id="inf-resumen" style="margin-bottom:12px"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:6px">
+      <div id="inf-info" style="font-size:11px;color:var(--g400);font-family:var(--mono)"></div>
+    </div>
+    <div id="inf-table-wrap" style="overflow:auto;height:440px;min-height:220px;max-height:70vh;resize:vertical;border:1px solid var(--g200);border-radius:var(--rs)">
+      <table class="tbl" id="inf-table"><thead id="inf-thead"></thead><tbody id="inf-tbody">
+        <tr><td style="text-align:center;padding:30px;color:var(--g400)">Seleccione mes/año y presione "Generar".</td></tr>
+      </tbody></table>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--g200);margin-top:14px;padding-top:14px;flex-wrap:wrap;gap:10px">
+      <label style="display:flex;align-items:center;gap:8px;font-size:12px">
+        <input type="checkbox" id="inf-enviar-check" style="width:15px;height:15px">
+        Enviar por correo a nivel central al guardar
+      </label>
+      <button class="btn btn-nv btn-sm" onclick="guardarInformeMensual()">Guardar informe</button>
+    </div>
+    <div style="margin-top:20px;border-top:1px solid var(--g200);padding-top:12px">
+      <div style="font-size:11px;color:var(--g400);font-family:var(--mono);margin-bottom:8px">Informes guardados</div>
+      <div style="overflow:auto;border:1px solid var(--g200);border-radius:var(--rs)">
+        <table class="tbl" id="inf-guardados-table">
+          <thead><tr><th>Mes/Año</th><th>Fecha Generación</th><th>Registros</th><th>Enviado</th><th>Acciones</th></tr></thead>
+          <tbody id="inf-guardados-tbody"><tr><td colspan="5" style="text-align:center;padding:14px;color:var(--g400)">Cargando...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  </div><!-- /panel-content-3 -->
+</div>
+
+
+<!-- ════════════════════════════════════
+     GESTIONAR USUARIOS (solo admin)
+════════════════════════════════════ -->
+<div class="stage" id="stage-usuarios">
+  <div class="sec-h">
+    <div class="sec-n">U</div>
+    <div><div class="sec-t">Gestionar Usuarios</div><div class="sec-s">Crear, editar y desactivar cuentas de acceso</div></div>
+    <div class="sec-actions">
+      <button class="btn btn-gh btn-sm" onclick="recargarUsuarios()">Actualizar</button>
+    </div>
+  </div>
+  <div class="tab-body" style="padding:18px">
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:14px;align-items:end">
+      <div class="ff c2"><label class="lbl">Usuario</label><input id="nu-user" placeholder="ej. jperez"></div>
+      <div class="ff c2"><label class="lbl">Clave</label><input id="nu-pass" type="password" placeholder="Mínimo 6 caracteres"></div>
+      <div class="ff c1"><label class="lbl">Rol</label>
+        <select id="nu-rol"><option value="usuario_basico">usuario_basico</option><option value="admin">admin</option></select></div>
+      <div class="ff c1"><button class="btn btn-nv btn-sm" onclick="crearUsuario()" style="width:100%;justify-content:center">+ Crear</button></div>
+    </div>
+    <div id="usuarios-result" style="font-size:11.5px;margin-bottom:10px"></div>
+    <div style="overflow:auto;border:1px solid var(--g200);border-radius:var(--rs)">
+      <table class="tbl" id="usuarios-table">
+        <thead><tr><th>Usuario</th><th>Rol</th><th>Activo</th><th>Acciones</th></tr></thead>
+        <tbody id="usuarios-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     ACCESO IMPORTADORES
+════════════════════════════════════ -->
+<div class="stage" id="stage-importadores">
+  <div class="sec-h">
+    <div class="sec-n">I</div>
+    <div><div class="sec-t">Acceso Importadores</div><div class="sec-s">Crear y gestionar accesos al portal público</div></div>
+    <div class="sec-actions">
+      <button class="btn btn-gh btn-sm" onclick="cargarImportadoresAcceso()">Actualizar</button>
+    </div>
+  </div>
+  <div class="tab-body" style="padding:18px">
+
+    <!-- Crear / Regenerar acceso -->
+    <div style="background:var(--g50,#f8f8f8);border:1px solid var(--g200,#e0e0e0);border-radius:var(--rs,4px);padding:16px;margin-bottom:18px">
+      <div style="font-family:var(--serif);font-size:14px;font-weight:700;color:var(--inkv);margin-bottom:12px">Crear / Regenerar Acceso</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px;align-items:end">
+        <div class="ff">
+          <label class="lbl">RUT Importador <span style="color:var(--err,#c0392b)">*</span></label>
+          <input id="imp-rut" placeholder="ej. 77.115.370-4" style="width:100%">
+        </div>
+        <div class="ff">
+          <label class="lbl">Correo <span style="font-size:10px;color:#888">(requerido si es nuevo)</span></label>
+          <input id="imp-correo" type="email" placeholder="correo@empresa.cl" style="width:100%">
+        </div>
+        <div class="ff">
+          <label class="lbl">Creado por</label>
+          <input id="imp-creadopor" placeholder="ej. Eduardo" style="width:100%">
+        </div>
+        <button class="btn btn-nv btn-sm" onclick="crearAccesoImportador()" style="white-space:nowrap">+ Crear / Regenerar</button>
+      </div>
+      <div id="imp-result" style="margin-top:12px;font-size:13px"></div>
+    </div>
+
+    <!-- Listado de importadores con acceso -->
+    <div style="overflow:auto;border:1px solid var(--g200,#e0e0e0);border-radius:var(--rs,4px)">
+      <table class="tbl" id="imp-table">
+        <thead>
+          <tr>
+            <th>RUT</th>
+            <th>Fecha Creación</th>
+            <th>Creado Por</th>
+            <th>Activo</th>
+            <th>Cambio Clave</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="imp-tbody">
+          <tr><td colspan="6" style="text-align:center;color:#999;padding:20px">Cargando...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     CONFIGURACION
+════════════════════════════════════ -->
+<div class="stage" id="stage-config">
+  <div class="sec-h">
+    <div class="sec-n">C</div>
+    <div><div class="sec-t">Configuracion</div><div class="sec-s">Conexion a Google Sheets y API Keys</div></div>
+  </div>
+  <div class="tab-body" style="border-radius:0 0 var(--r) var(--r)">
+    <!-- ── Toggle recepción de solicitudes ── -->
+    <div class="cfg-step" style="border:2px solid var(--nv);border-radius:var(--rs)">
+      <div class="cfg-step-title" style="display:flex;align-items:center;justify-content:space-between">
+        <span><span class="cfg-num">★</span>Recepción de Solicitudes</span>
+        <span id="recepcion-badge" style="font-size:11px;padding:3px 10px;border-radius:10px;font-weight:600"></span>
+      </div>
+      <div style="font-size:12px;color:var(--g400);margin-bottom:12px">
+        Controla si el portal público acepta nuevas solicitudes. Al cerrar, el importador verá un aviso de que no hay espacios disponibles.
+      </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <button class="btn btn-nv btn-sm" onclick="setRecepcionSolicitudes(true)">✓ Abrir recepción</button>
+        <button class="btn btn-gh btn-sm" onclick="setRecepcionSolicitudes(false)" style="border-color:var(--err,#c0392b);color:var(--err,#c0392b)">✕ Cerrar recepción</button>
+        <span id="recepcion-result" style="font-size:12px;color:#777"></span>
+      </div>
+    </div>
+
+    <div class="cfg-step">
+      <div class="cfg-step-title"><span class="cfg-num">1</span>Google Sheets</div>
+      <div class="fg" style="grid-template-columns:repeat(6,1fr);gap:10px 14px">
+        <div class="ff c6"><label class="lbl">Sheet ID</label><input id="cfg-sheet-id" placeholder="1_L7hz3..."></div>
+        <div class="ff c6"><label class="lbl">Anthropic API Key (documentos, opcional)</label><input id="cfg-anthropic-key" type="password" placeholder="sk-ant-..."></div>
+      </div>
+      <div style="font-size:10.5px;color:var(--g400);margin-top:6px">API Key y OAuth Client ID son fijos por la aplicación y no requieren configuración manual.</div>
+      <!-- Hidden legacy fields kept for guardarConfig() compatibility -->
+      <input type="hidden" id="cfg-api-key">
+      <input type="hidden" id="cfg-oauth-id">
+
+      <!-- ── DIAGNÓSTICO DE CUBÍCULO (debug visual) ── -->
+      <div style="margin-top:24px;border-top:1px solid var(--g100);padding-top:18px">
+        <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:4px">Diagnóstico de Cubículo</div>
+        <div style="font-size:10.5px;color:var(--g400);margin-bottom:10px">
+          Muestra el estado interno real del cubículo: qué registros lo ocupan, cuántas filas
+          tiene cada uno, y qué valores de Entregada/Terminada/Liberada se están leyendo.
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:10px">
+          <input id="diag-cub" placeholder="ej. 7.5" style="font-family:var(--mono);width:120px">
+          <button class="btn btn-nv btn-sm" onclick="diagnosticarCubiculo()">Diagnosticar</button>
+        </div>
+        <pre id="diag-cub-result" style="font-size:11px;background:var(--g50);padding:10px;border-radius:6px;overflow:auto;max-height:400px;white-space:pre-wrap"></pre>
+      </div>
+
+      <!-- ── LIMPIEZA DE FILAS DUPLICADAS POR RESOLUCIÓN ── -->
+      <div style="margin-top:24px;border-top:1px solid var(--g100);padding-top:18px">
+        <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:4px">Limpieza de Filas Duplicadas por Resolución</div>
+        <div style="font-size:10.5px;color:var(--g400);margin-bottom:10px">
+          Para una Resolución específica, detecta filas con combinación idéntica de
+          Especie + Patógeno + Análisis y conserva solo UNA copia de cada una (la más reciente),
+          eliminando el resto.
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:end;margin-bottom:10px">
+          <div class="ff c1"><label class="lbl">N° Resolución</label><input id="dup-res" placeholder="ej. 942" style="font-family:var(--mono)"></div>
+          <div class="ff c1"><label class="lbl">Año</label><input id="dup-anio" placeholder="ej. 2026" style="font-family:var(--mono)"></div>
+          <div class="ff c2"><button class="btn btn-nv btn-sm" onclick="escanearDuplicadosResolucion()" style="width:100%;justify-content:center">Escanear</button></div>
+        </div>
+        <div id="dup-scan-result" style="font-size:11.5px"></div>
+      </div>
+
+      <!-- ── LIMPIEZA DE FECHAS CORRUPTAS (Date.toString() en el Sheet) ── -->
+      <div style="margin-top:24px;border-top:1px solid var(--g100);padding-top:18px">
+        <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:4px">Limpieza de Fechas Corruptas</div>
+        <div style="font-size:10.5px;color:var(--g400);margin-bottom:10px">
+          Detecta y corrige celdas de fecha guardadas en formato texto JavaScript
+          (ej. "Sat Aug 15 2020 00:00:45 GMT-0400...") convirtiéndolas a DD-MM-YYYY,
+          en cualquier columna de fecha de la pestaña Detalle. No borra información, solo reformatea.
+        </div>
+        <button class="btn btn-nv btn-sm" onclick="escanearFechasCorruptas()">Escanear Fechas Corruptas</button>
+        <div id="fechas-scan-result" style="margin-top:10px;font-size:11.5px"></div>
+      </div>
+
+      <!-- ── GENERADOR DE HASH PARA RECUPERACIÓN DE CLAVES ── -->
+      <div style="margin-top:24px;border-top:1px solid var(--g100);padding-top:18px">
+        <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:4px">Generador de Hash de Clave</div>
+        <div style="font-size:10.5px;color:var(--g400);margin-bottom:10px">
+          Use esto para crear o recuperar la clave de cualquier usuario. Escriba la clave nueva,
+          copie el hash generado, y péguelo en la columna <strong>Hash_Clave</strong> de la pestaña
+          <strong>Usuarios</strong> del Google Sheet, en la fila del usuario correspondiente.
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:end">
+          <div class="ff c3"><label class="lbl">Nueva clave</label>
+            <input id="hashgen-pass" type="password" placeholder="Mínimo 6 caracteres" oninput="genHashLive()"></div>
+          <div class="ff c1"><button class="btn btn-gh btn-sm" onclick="toggleHashVis()" id="hashgen-toggle" style="width:100%;justify-content:center">👁 Ver</button></div>
+          <div class="ff c2"><button class="btn btn-nv btn-sm" onclick="copyHashResult()" style="width:100%;justify-content:center">Copiar Hash</button></div>
+        </div>
+        <div style="margin-top:10px">
+          <label class="lbl">Hash SHA-256 resultante</label>
+          <input id="hashgen-result" readonly style="font-family:var(--mono);font-size:11px;width:100%;
+            background:var(--g50);color:var(--g600);padding:8px 10px;border-radius:6px;border:1px solid var(--g200)">
+        </div>
+        <div id="hashgen-copied" style="display:none;font-size:10.5px;color:var(--ok);margin-top:4px">✓ Copiado al portapapeles</div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button class="btn btn-nv btn-sm" onclick="guardarConfig()">Guardar configuracion</button>
+        <button class="btn btn-gh btn-sm" onclick="testConexion()">Probar conexion</button>
+        <button class="btn btn-gh btn-sm" onclick="conectarGSheets()">Conectar con Google</button>
+      </div>
+      <div id="cfg-result" style="margin-top:10px;font-size:12px"></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<!-- RIGHT TIMELINE -->
+<div class="timeline" id="timeline">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--g100)">
+  <div class="tl-title" style="margin:0;border:none;padding:0">Seguimiento</div>
+  <button onclick="toggleTimeline()" id="tl-collapse-btn" title="Colapsar/expandir"
+    style="background:none;border:1px solid var(--g200);border-radius:4px;cursor:pointer;
+    font-size:11px;color:var(--g400);padding:2px 7px;transition:all .12s">&rsaquo;&rsaquo;</button>
+</div>
+  <div id="tl-body"></div>
+</div>
+
+</div><!-- /body-wrap -->
+</div><!-- /app -->
+<datalist id="pi-dl"></datalist>
+
+<datalist id="esp-dl">
+  <option value="Actinidia arguta">
+  <option value="Actinidia chinensis">
+  <option value="Actinidia deliciosa">
+  <option value="Actinidia spp.">
+  <option value="Castanea crenata">
+  <option value="Castanea sativa">
+  <option value="Citrus reticulata">
+  <option value="Citrus sinensis">
+  <option value="Citrus spp.">
+  <option value="Corylus avellana">
+  <option value="Cydonia oblonga">
+  <option value="Diospyros kaki">
+  <option value="Ficus carica">
+  <option value="Fortunella spp.">
+  <option value="Fragaria x ananassa">
+  <option value="Juglans hindsii">
+  <option value="Juglans major">
+  <option value="Juglans nigra">
+  <option value="Juglans regia">
+  <option value="Juglans spp.">
+  <option value="Litchi cinensis">
+  <option value="Malus domestica">
+  <option value="Malus spp.">
+  <option value="Olea europaea subsp. europaea">
+  <option value="Opuntia ficus-indica">
+  <option value="Persea americana">
+  <option value="Pistacia spp.">
+  <option value="Poncirus trifoliata">
+  <option value="Prunus armeniaca">
+  <option value="Prunus avium">
+  <option value="Prunus cerasifera">
+  <option value="Prunus cerasus">
+  <option value="Prunus davidiana">
+  <option value="Prunus domestica">
+  <option value="Prunus dulcis">
+  <option value="Prunus fruticosa">
+  <option value="Prunus insititia">
+  <option value="Prunus mahaleb">
+  <option value="Prunus persica">
+  <option value="Prunus persica var. nucipersica">
+  <option value="Prunus spp.">
+  <option value="Prunus salicina">
+  <option value="Prunus serotina">
+  <option value="Prunus serrulata">
+  <option value="Prunus spinosa">
+  <option value="Punica granatum">
+  <option value="Pyrus communis">
+  <option value="Pyrus spp.">
+  <option value="Ribes spp.">
+  <option value="Rubus fruticosus">
+  <option value="Rubus idaeus">
+  <option value="Rubus occidentalis">
+  <option value="Vaccinium corymbosum">
+  <option value="Vaccinium spp.">
+  <option value="Vitis spp.">
+</datalist>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-title" id="m-t">Confirmar</div>
+    <div class="modal-body" id="m-b"></div>
+    <div class="modal-actions">
+      <button class="btn btn-gh btn-sm" onclick="closeModal()">Cancelar</button>
+      <button class="btn btn-nv btn-sm" id="m-ok">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<!-- JSON PASTE MODAL -->
+<div class="modal-overlay" id="json-modal">
+  <div class="modal" id="json-modal" style="max-width:520px">
+    <div class="modal-title">Pegar JSON desde Claude.ai</div>
+    <div class="modal-body">Copie el JSON que le entrego Claude.ai y peguelo aqui:</div>
+    <textarea id="json-paste-area" rows="10" style="width:100%;font-family:var(--mono);font-size:11px;border:1.5px solid var(--g100);border-radius:var(--rs);padding:10px;resize:vertical;outline:none;margin-bottom:10px"></textarea>
+    <div id="json-paste-error" style="display:none;color:var(--err);font-size:11px;margin-bottom:8px"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn btn-gh btn-sm" onclick="cerrarJsonModal()">Cancelar</button>
+      <button class="btn btn-nv btn-sm" onclick="aplicarJSON()">Aplicar al formulario</button>
+    </div>
+  </div>
+</div>
+
+<!-- CAMBIO DE CONDICIONES AMBIENTALES — modal independiente, no reutiliza #modal -->
+<div class="modal-overlay" id="modal-cond">
+  <div class="modal" style="max-width:760px">
+    <div class="modal-title">Solicitar Cambio de Condiciones Ambientales</div>
+    <div class="modal-body" style="margin-bottom:10px">
+      Se enviará a: <b>eduardo.ferrada@sag.gob.cl</b> (cc: eduardo.chavez@sag.gob.cl)
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">
+      <label style="font-size:12px;display:flex;gap:6px;align-items:center;cursor:pointer">
+        <input type="checkbox" id="cond-sel-all" onchange="_condToggleAll(this.checked)" style="appearance:auto;-webkit-appearance:auto;width:14px;height:14px;cursor:pointer"> Seleccionar todos los elegibles
+      </label>
+      <span id="cond-count" style="font-size:11px;color:var(--g400)"></span>
+    </div>
+    <div style="max-height:360px;overflow:auto;border:1.5px solid var(--g100);border-radius:var(--rs)">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th style="width:36px">&nbsp;</th>
+            <th>Resolución / Solicitud</th>
+            <th>Cubículo</th>
+            <th>Especie</th>
+            <th>Condición actual</th>
+            <th>Condición a solicitar</th>
+          </tr>
+        </thead>
+        <tbody id="cond-tbody"></tbody>
+      </table>
+    </div>
+    <div class="modal-actions" style="margin-top:12px">
+      <button class="btn btn-gh btn-sm" onclick="cerrarModalCondiciones()">Cancelar</button>
+      <button class="btn btn-nv btn-sm" id="cond-enviar-btn" onclick="previsualizarCambioCondiciones()">📧 Ver borrador y enviar</button>
+    </div>
+  </div>
+</div>
+
+<!-- CAMBIAR CLAVE MODAL -->
+<div class="modal-overlay" id="chpass-modal">
+  <div class="modal" style="max-width:380px">
+    <div class="modal-title">Cambiar mi clave</div>
+    <div class="modal-body" style="margin-bottom:10px">Usuario: <b id="chpass-user" style="font-family:var(--mono)"></b></div>
+    <div class="ff" style="margin-bottom:10px">
+      <label class="lbl">Clave actual</label>
+      <input id="chpass-actual" type="password" style="width:100%;padding:9px 11px;border-radius:6px;border:1.5px solid var(--g100)" autocomplete="current-password">
+    </div>
+    <div class="ff" style="margin-bottom:10px">
+      <label class="lbl">Clave nueva</label>
+      <input id="chpass-nueva" type="password" placeholder="Mínimo 6 caracteres" style="width:100%;padding:9px 11px;border-radius:6px;border:1.5px solid var(--g100)" autocomplete="new-password">
+    </div>
+    <div class="ff" style="margin-bottom:10px">
+      <label class="lbl">Confirmar clave nueva</label>
+      <input id="chpass-confirmar" type="password" style="width:100%;padding:9px 11px;border-radius:6px;border:1.5px solid var(--g100)" autocomplete="new-password"
+        onkeydown="if(event.key==='Enter')guardarCambioClave()">
+    </div>
+    <div id="chpass-error" style="display:none;font-size:11.5px;color:#dc2626;background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:7px 10px;margin-bottom:10px"></div>
+    <div id="chpass-ok" style="display:none;font-size:11.5px;color:var(--ok);background:#f0fdf4;border:1px solid #bbf7d0;border-radius:6px;padding:7px 10px;margin-bottom:10px"></div>
+    <div id="chpass-loading" style="display:none;text-align:center;font-size:11px;color:#888;margin-bottom:8px">Guardando...</div>
+    <div class="modal-actions">
+      <button class="btn btn-gh btn-sm" onclick="cerrarCambiarClave()">Cancelar</button>
+      <button class="btn btn-nv btn-sm" onclick="guardarCambioClave()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+</body></html>

@@ -1,0 +1,81 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../estilos.css"><style>.stage{display:block!important}</style></head><body><div class="content">
+<div class="stage" id="stage-7">
+  <div class="sec-h">
+    <div class="sec-n">VII</div>
+    <div>
+      <div class="sec-t">Resolución de Término</div>
+      <div class="sec-s">Cierre del proceso, firma y entrega</div>
+    </div>
+    <div class="sec-actions">
+      <button class="btn btn-gh btn-sm" onclick="limpiarEtapa(7)">Limpiar</button>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="showTab(7,0)">Resolución Término</button>
+  </div>
+
+<!-- Tab 7.1: Resolucion de Termino -->
+  <div class="tab-panel" id="t7-0">
+  <div class="tab-body">
+    <div class="info-box">Complete los datos de la resolución de término y el estado de cierre del proceso.</div>
+    <div class="fg" style="grid-template-columns:repeat(6,1fr);gap:10px 14px">
+      <div class="ff c1 ff-primary"><label class="lbl">N° Res. Término <span class="req">*</span></label><input id="f6-nrest" oninput="cacheField('f6-nrest')" style="font-family:var(--mono)" placeholder="Ej: 1234"></div>
+      <div class="ff c2"><label class="lbl">Fecha Res. Término</label><input type="date" id="f6-frterm" oninput="cacheField('f6-frterm')"></div>
+      <div class="ff c2"><label class="lbl">Estado A Firma</label>
+        <select id="f6-afirma" onchange="cacheField('f6-afirma')"><option value="">—</option><option>Pendiente Envío a Firma</option><option>Enviado a Firma</option><option>Firmada</option></select></div>
+      <div class="ff c1"><label class="lbl">Terminada</label>
+        <select id="f6-term" onchange="cacheField('f6-term')"><option value="">—</option><option>SI</option><option>NO</option></select></div>
+    </div>
+    <hr class="divider">
+    <div class="fg" style="grid-template-columns:repeat(6,1fr);gap:10px 14px">
+      <div class="ff c1"><label class="lbl">Liberada</label>
+        <select id="f6-lib" onchange="cacheField('f6-lib')"><option value="">—</option><option>SI</option><option>NO</option></select></div>
+      <div class="ff c2"><label class="lbl">Fecha Entrega</label><input type="date" id="f6-fent" oninput="cacheField('f6-fent');autoStatusPorEntrega()"></div>
+      <div class="ff c2"><label class="lbl">Status Final</label>
+        <select id="f6-stat" onchange="updateStatusBadge();cacheField('f6-stat')" onchange="updateStatusBadge()">
+          <option value="">—</option><option>A destruir</option><option>Destruida</option>
+          <option>Eliminada</option><option>Desistida</option>
+          <option>Entregada</option><option>Liberada</option><option>No Recibida</option>
+          <option>No Prosperó</option><option>Terminada</option>
+        </select></div>
+      <div class="ff c2"><label class="lbl">N° Res. Destrucción/Eliminación</label><input id="f6-resdestr" oninput="cacheField('f6-resdestr')" placeholder="ej. 300/2026"></div>
+      <div class="ff c2"><label class="lbl">Fecha Res. Destrucción/Eliminación</label><input type="date" id="f6-fresdestr" oninput="cacheField('f6-fresdestr')"></div>
+      <div class="ff c1">
+        <label class="lbl">Status</label>
+        <div id="f6-stat-badge" style="padding:6px 8px;min-height:34px;display:flex;align-items:center">
+          <span id="status-badge-display" class="badge badge-nv" style="display:none"></span>
+        </div>
+      </div>
+      <div class="ff c4"><label class="lbl">Observaciones</label><textarea id="f6-obs" oninput="cacheField('f6-obs')" rows="3" placeholder="Observaciones generales del cierre..."></textarea></div>
+    </div>
+    <hr class="divider">
+    <!-- Firma section -->
+    <div style="background:var(--gold-bg);border:1px solid var(--gold-bd);border-radius:var(--rs);padding:14px;margin-top:4px">
+      <div style="font-family:var(--serif);font-size:14px;font-weight:700;color:var(--inkv);margin-bottom:12px">Datos de Firma</div>
+      <div class="fg" style="grid-template-columns:repeat(6,1fr);gap:10px 14px">
+        <div class="ff c3"><label class="lbl">Responsable SAG</label><input id="f6-firma-resp" placeholder="Nombre del funcionario..."></div>
+        <div class="ff c2"><label class="lbl">Cargo</label><input id="f6-firma-cargo" placeholder="Inspector, Profesional..."></div>
+        <div class="ff c1"><label class="lbl">Teléfono</label><input id="f6-firma-tel" placeholder="+56 2 ..."></div>
+        <div class="ff c3"><label class="lbl">Email</label><input type="email" id="f6-firma-email" placeholder="correo@sag.gob.cl"></div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <div class="stage-nav" style="flex-wrap:wrap;gap:6px">
+    <button class="btn btn-gh btn-sm" onclick="goStage(6)">&#8592; VI. Recuento Final</button>
+    <span class="stage-pg">7 / 7</span>
+    <div style="display:flex;gap:5px">
+      <button type="button" class="btn btn-gh btn-sm" onclick="subirDoc(3)" style="font-size:10px;color:var(--gd)" title="Acepta PDF, imagen o Word — resolución de término firmada o informe de término (F-IIT-IMP-PA-016)">🤖 Extraer datos del documento</button>
+      <button type="button" class="btn btn-gh btn-sm" onclick="generarBorradorTerminoCPE()" title="Genera borrador Word de Resolución de Término CPE">📄 Borrador Res. Término</button>
+      <button class="btn btn-gh btn-sm" onclick="generarInformeTermino()" title="PDF">📄 Informe Término</button>
+      <button class="btn btn-gh btn-sm" onclick="generarActaEntrega()" title="PDF">📄 Acta Entrega</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     PANEL CONSULTA
+════════════════════════════════════ -->
+</div></body></html>

@@ -1,0 +1,55 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../estilos.css"><style>.stage{display:block!important}</style></head><body><div class="content">
+<div class="stage" id="stage-voz">
+  <div class="sec-h">
+    <div class="sec-n">V</div>
+    <div>
+      <div class="sec-t">Propuestas de Voz</div>
+      <div class="sec-s" id="voz-subt">Cambios dictados desde el teléfono, pendientes de aprobación</div>
+    </div>
+    <div class="sec-actions">
+      <button class="btn btn-gh btn-sm" onclick="cargarPropuestasVoz(true)">Actualizar</button>
+    </div>
+  </div>
+  <div class="tab-body" style="border-radius:0 0 var(--r) var(--r);padding:14px">
+    <div id="voz-lista"><div style="padding:20px;text-align:center;color:var(--g400)">Sin propuestas pendientes.</div></div>
+  </div>
+</div>
+
+<div id="bit-drawer-overlay">
+  <div id="bit-drawer">
+    <div id="bit-drawer-handle" onmousedown="_bitDragStart(event)">
+      <span style="font-family:var(--serif);font-size:17px;font-weight:600;color:var(--gd)" id="bit-drawer-title">Registrar Actividad</span>
+      <span id="bit-drawer-close" onclick="cerrarDrawerBitacora()" title="Cerrar">✕</span>
+    </div>
+    <div id="bit-drawer-body">
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 22px;margin-bottom:14px" id="bit-tipo-grid">
+      <div class="bit-tipo-btn sel" data-tipo="Riego" onclick="selectBitTipo(this)">💧 Riego</div>
+      <div class="bit-tipo-btn" data-tipo="Pesticida" onclick="selectBitTipo(this)">🧪 Pesticida</div>
+      <div class="bit-tipo-btn" data-tipo="Injertación" onclick="selectBitTipo(this)">🌱 Injertación</div>
+      <div class="bit-tipo-btn" data-tipo="Muestreo" onclick="selectBitTipo(this)">🔬 Muestreo</div>
+      <div class="bit-tipo-btn" data-tipo="Observación" onclick="selectBitTipo(this)">📝 Observación</div>
+      <div class="bit-tipo-btn" data-tipo="Traslado" onclick="selectBitTipo(this)">🚚 Traslado</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 22px">
+      <div><label class="lbl">Fecha</label><input type="date" id="bit-fecha" style="width:100%"></div>
+      <div><label class="lbl">Hora</label><input type="time" id="bit-hora" style="width:100%"></div>
+      <div><label class="lbl">Responsable</label><input type="text" id="bit-resp" style="width:100%" placeholder="Nombre del técnico/profesional"></div>
+      <div><label class="lbl">Duración (min)</label><input type="number" id="bit-dur" style="width:100%" placeholder="ej. 15"></div>
+      <div style="grid-column:1/-1"><label class="lbl">Descripción</label><textarea id="bit-desc" style="width:100%;min-height:70px" placeholder="Detalle de la actividad realizada…"></textarea></div>
+      <div style="grid-column:1/-1"><label class="lbl">Etiquetas adicionales (opcional)</label><input type="text" id="bit-tags" style="width:100%" placeholder="ej. Babygold, clorosis, 3 plantas…"></div>
+    </div>
+
+    <div style="display:flex;justify-content:flex-end;gap:10px;padding:18px 22px 0">
+      <button class="btn btn-gh btn-sm" onclick="cerrarDrawerBitacora()">Cancelar</button>
+      <button class="btn btn-gd btn-sm" id="bit-btn-guardar" onclick="guardarActividadBitacora()">Guardar actividad</button>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     ETAPA I — SOLICITUD
+════════════════════════════════════ -->
+</div></body></html>

@@ -1,0 +1,92 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../estilos.css"><style>.stage{display:block!important}</style></head><body><div class="content">
+<div class="stage" id="stage-seguimiento">
+  <div class="sec-h">
+    <div class="sec-n">S</div>
+    <div>
+      <div class="sec-t">Seguimiento de Actividades</div>
+      <div class="sec-s">Vista transversal de todas las cuarentenas activas</div>
+    </div>
+    <div class="sec-actions">
+      <button class="btn btn-gh btn-sm" onclick="renderSeguimientoTabla()">Actualizar</button>
+      <button class="btn btn-gh btn-sm" onclick="descargarExcelSeguimiento()">Excel</button>
+      <button class="btn btn-nv btn-sm" onclick="enviarCambioCondicionesSeguimiento()">Cambio Condiciones</button>
+      <button class="btn btn-gh btn-sm" onclick="subirDocSeguimientoCCAA()" title="Sube o pega el correo de confirmación (PDF, imagen, Word o texto) y marca automáticamente las filas visibles que coincidan — ej. correo de eduardo.ferrada@sag.gob.cl">🤖 Extraer y marcar CCAA</button>
+      <button class="btn btn-gd btn-sm" onclick="confirmarSeguimientoBulk('ccaa')" title="Marca el cambio de condiciones como efectuado, con la fecha que indiques, en todas las filas marcadas">✓ Cambio Efectuado</button>
+      <button class="btn btn-gd btn-sm" onclick="confirmarSeguimientoBulk('muestreo')" title="Marca la toma de muestra como efectuada, con la fecha que indiques, en todas las filas marcadas">✓ Muestra Tomada</button>
+    </div>
+  </div>
+  <div class="tab-body" style="border-radius:0 0 var(--r) var(--r);padding:14px">
+    <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center">
+      <input id="seg-buscar" placeholder="Buscar Res., Solicitud, importador, especie" style="flex:1;min-width:220px;padding:7px 10px;border-radius:6px;border:1.5px solid var(--bd)" oninput="renderSeguimientoTabla()">
+      <select id="seg-anio" style="padding:7px 10px;border-radius:6px;border:1.5px solid var(--bd)" onchange="renderSeguimientoTabla()">
+        <option value="2023" selected>Desde 2023</option>
+        <option value="2024">Desde 2024</option>
+        <option value="2025">Desde 2025</option>
+        <option value="0">Todos los años</option>
+      </select>
+      <select id="seg-analisis" style="padding:7px 10px;border-radius:6px;border:1.5px solid var(--bd)" onchange="renderSeguimientoTabla()">
+        <option value="">Todos los análisis</option>
+        <option value="Virus">Virus</option>
+        <option value="Hongo">Hongo</option>
+        <option value="Bacteria">Bacteria</option>
+        <option value="Normal">Normal (Fitopl./Entom./Nemat.)</option>
+      </select>
+      <label style="font-size:11px;color:var(--g600);display:flex;gap:5px;align-items:center;cursor:pointer">
+        <input type="checkbox" id="seg-ocultar-cerradas" checked onchange="renderSeguimientoTabla()">Ocultar cerradas
+      </label>
+    </div>
+    <div style="border:1px solid var(--g100);border-radius:8px;overflow:auto;max-height:60vh">
+      <table class="tbl" id="seg-tabla">
+        <thead>
+          <tr id="seg-thead-row">
+            <th data-segcol="chk" style="width:30px"><input type="checkbox" id="seg-chk-all" title="Marcar/desmarcar todas las filas visibles" onchange="toggleSegChkAll(this)"><span class="cobro-col-resize" data-col="chk"></span></th>
+            <th data-segcol="res">Res./Sol.<span class="cobro-col-resize" data-col="res"></span></th>
+            <th data-segcol="imp">Importador<span class="cobro-col-resize" data-col="imp"></span></th>
+            <th data-segcol="cub" style="text-align:center">Cubículo<span class="cobro-col-resize" data-col="cub"></span></th>
+            <th data-segcol="esp">Especie<span class="cobro-col-resize" data-col="esp"></span></th>
+            <th data-segcol="an" style="text-align:center">Análisis<span class="cobro-col-resize" data-col="an"></span></th>
+            <th data-segcol="ccaaest" style="text-align:center">
+              CCAA est.<span class="cobro-col-resize" data-col="ccaaest"></span><br>
+              <input type="date" id="seg-f-ccaa-desde" onchange="renderSeguimientoTabla()" onclick="event.stopPropagation()" style="width:78px;font-size:9px;padding:1px" title="Desde">
+              <input type="date" id="seg-f-ccaa-hasta" onchange="renderSeguimientoTabla()" onclick="event.stopPropagation()" style="width:78px;font-size:9px;padding:1px" title="Hasta">
+            </th>
+            <th data-segcol="estccaa" style="text-align:center">
+              Estado CCAA<span class="cobro-col-resize" data-col="estccaa"></span><br>
+              <select id="seg-f-estado-ccaa" onchange="renderSeguimientoTabla()" onclick="event.stopPropagation()" style="font-size:9px;padding:1px">
+                <option value="">Todos</option>
+                <option value="vencida">Vencida</option>
+                <option value="proxima">Próxima</option>
+                <option value="pendiente">Pendiente</option>
+                <option value="solicitada">Solicitada</option>
+                <option value="confirmada">Confirmada</option>
+                <option value="sinfecha">Sin fecha</option>
+              </select>
+            </th>
+            <th data-segcol="muestreoest" style="text-align:center">
+              Muestreo est.<span class="cobro-col-resize" data-col="muestreoest"></span><br>
+              <input type="date" id="seg-f-muestreo-desde" onchange="renderSeguimientoTabla()" onclick="event.stopPropagation()" style="width:78px;font-size:9px;padding:1px" title="Desde">
+              <input type="date" id="seg-f-muestreo-hasta" onchange="renderSeguimientoTabla()" onclick="event.stopPropagation()" style="width:78px;font-size:9px;padding:1px" title="Hasta">
+            </th>
+            <th data-segcol="estmuestreo" style="text-align:center">
+              Estado muestreo<span class="cobro-col-resize" data-col="estmuestreo"></span><br>
+              <select id="seg-f-estado-muestreo" onchange="renderSeguimientoTabla()" onclick="event.stopPropagation()" style="font-size:9px;padding:1px">
+                <option value="">Todos</option>
+                <option value="vencido">Vencido</option>
+                <option value="pendiente">Pendiente</option>
+                <option value="realizado">Realizado</option>
+                <option value="sinfecha">Sin fecha</option>
+              </select>
+            </th>
+          </tr>
+        </thead>
+        <tbody id="seg-tbody"></tbody>
+      </table>
+    </div>
+    <div id="seg-count" style="font-size:10px;color:var(--g400);margin-top:8px"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     STAGE ALERTAS — Vigilancia Activa
+════════════════════════════════════ -->
+</div></body></html>

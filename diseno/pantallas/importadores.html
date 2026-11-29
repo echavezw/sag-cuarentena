@@ -1,0 +1,57 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../estilos.css"><style>.stage{display:block!important}</style></head><body><div class="content">
+<div class="stage" id="stage-importadores">
+  <div class="sec-h">
+    <div class="sec-n">I</div>
+    <div><div class="sec-t">Acceso Importadores</div><div class="sec-s">Crear y gestionar accesos al portal público</div></div>
+    <div class="sec-actions">
+      <button class="btn btn-gh btn-sm" onclick="cargarImportadoresAcceso()">Actualizar</button>
+    </div>
+  </div>
+  <div class="tab-body" style="padding:18px">
+
+    <!-- Crear / Regenerar acceso -->
+    <div style="background:var(--g50,#f8f8f8);border:1px solid var(--g200,#e0e0e0);border-radius:var(--rs,4px);padding:16px;margin-bottom:18px">
+      <div style="font-family:var(--serif);font-size:14px;font-weight:700;color:var(--inkv);margin-bottom:12px">Crear / Regenerar Acceso</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px;align-items:end">
+        <div class="ff">
+          <label class="lbl">RUT Importador <span style="color:var(--err,#c0392b)">*</span></label>
+          <input id="imp-rut" placeholder="ej. 77.115.370-4" style="width:100%">
+        </div>
+        <div class="ff">
+          <label class="lbl">Correo <span style="font-size:10px;color:#888">(requerido si es nuevo)</span></label>
+          <input id="imp-correo" type="email" placeholder="correo@empresa.cl" style="width:100%">
+        </div>
+        <div class="ff">
+          <label class="lbl">Creado por</label>
+          <input id="imp-creadopor" placeholder="ej. Eduardo" style="width:100%">
+        </div>
+        <button class="btn btn-nv btn-sm" onclick="crearAccesoImportador()" style="white-space:nowrap">+ Crear / Regenerar</button>
+      </div>
+      <div id="imp-result" style="margin-top:12px;font-size:13px"></div>
+    </div>
+
+    <!-- Listado de importadores con acceso -->
+    <div style="overflow:auto;border:1px solid var(--g200,#e0e0e0);border-radius:var(--rs,4px)">
+      <table class="tbl" id="imp-table">
+        <thead>
+          <tr>
+            <th>RUT</th>
+            <th>Fecha Creación</th>
+            <th>Creado Por</th>
+            <th>Activo</th>
+            <th>Cambio Clave</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="imp-tbody">
+          <tr><td colspan="6" style="text-align:center;color:#999;padding:20px">Cargando...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     CONFIGURACION
+════════════════════════════════════ -->
+</div></body></html>

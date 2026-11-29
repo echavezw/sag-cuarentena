@@ -1,0 +1,162 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../estilos.css"><style>.stage{display:block!important}</style></head><body><div class="content">
+<div class="stage" id="stage-hist">
+  <div class="sec-h">
+    <div class="sec-n">H</div>
+    <div><div class="sec-t">Panel de Consulta</div><div class="sec-s">Registros, búsqueda y exportación</div></div>
+    <div class="sec-actions">
+      <button class="btn btn-gh btn-sm" onclick="recargar()">Actualizar</button>
+      <button class="btn btn-gh btn-sm" onclick="limpiarFiltrosHist()">Limpiar filtros</button>
+      <button class="btn btn-gh btn-sm" onclick="descargarExcelHistorial()">Excel</button>
+      <button class="btn btn-danger btn-sm" onclick="confirmarEliminarSeleccionados()">🗑 Eliminar selec.</button>
+      <button class="btn btn-gh btn-sm" onclick="abrirModalCondiciones()">📧 Cambio Condiciones</button>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" id="panel-tab-0" onclick="showPanelTab(0)">Todos los Registros</button>
+    <button class="tab" id="panel-tab-1" onclick="showPanelTab(1)">Búsqueda Rápida</button>
+    <button class="tab" id="panel-tab-2" onclick="showPanelTab(2)">Reportes PMG</button>
+    <button class="tab" id="panel-tab-3" onclick="showPanelTab(3)">Informe Mensual</button>
+  </div>
+  <div id="panel-content-0" class="tab-panel active">
+  <div class="tab-body" style="border-radius:0 0 var(--r) var(--r);padding:14px">
+    <!-- Filtros globales -->
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+      <input id="hq" placeholder="Busqueda libre..." style="flex:1;min-width:160px" oninput="filterHist()">
+      <select id="hest" onchange="filterHist()" style="min-width:130px"><option value="">Estado analisis</option><option>Analizada</option><option>En analisis</option><option>No Analizada</option><option>Sin sintomas</option></select>
+      <select id="hres" onchange="filterHist()" style="min-width:100px"><option value="">Resultado</option><option>N/A</option><option>Negativo</option><option>Positivo</option></select>
+      <select id="hstat" onchange="filterHist()" style="min-width:120px"><option value="">Status</option><option>A destruir</option><option>Entregada</option><option>Liberada</option><option>No Recibida</option></select>
+    </div>
+    <!-- Info + toggle cols -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:6px">
+      <div id="h-info" style="font-size:11px;color:var(--g400);font-family:var(--mono)"></div>
+      <details style="font-size:11px">
+        <summary style="cursor:pointer;color:var(--g400);font-size:11px;font-weight:600;padding:3px 8px;border:1px solid var(--g200);border-radius:4px">Columnas</summary>
+        <div id="col-toggle-wrap" style="position:absolute;z-index:20;background:var(--wh);border:1px solid var(--g200);border-radius:var(--r);padding:10px;margin-top:4px;box-shadow:var(--sh2);display:flex;flex-wrap:wrap;gap:5px;max-width:400px"></div>
+      </details>
+    </div>
+    <!-- Tabla historial -->
+    <div id="hist-table-wrap" style="overflow:auto;height:750px;min-height:220px;max-height:85vh;resize:vertical;border:1px solid var(--g200);border-radius:var(--rs)">
+      <table class="tbl" id="hist-table-main" style="table-layout:auto">
+        <thead id="hist-thead"></thead>
+        <tbody id="ht-body">
+          <tr><td colspan="17" style="text-align:center;padding:30px;color:var(--g400)">Conecte Google Sheets para ver el historial</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  </div><!-- /panel-content-0 -->
+
+  <!-- Tab: Búsqueda Rápida -->
+  <div id="panel-content-1" class="tab-panel">
+  <div class="tab-body" style="border-radius:0 0 var(--r) var(--r);padding:18px">
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:14px">
+      <div class="ff c1"><label class="lbl">N° Resolución</label><input type="number" id="pb-res" placeholder="ej. 1590" onkeydown="if(event.key==='Enter')buscarPanel()" style="font-family:var(--mono)"></div>
+      <div class="ff c1"><label class="lbl">Año Res.</label><input type="number" id="pb-anio-res" placeholder="2025" onkeydown="if(event.key==='Enter')buscarPanel()" style="font-family:var(--mono)"></div>
+      <div class="ff c1"><label class="lbl">N° Solicitud</label><input type="number" id="pb-sol" placeholder="ej. 263" onkeydown="if(event.key==='Enter')buscarPanel()" style="font-family:var(--mono)"></div>
+      <div class="ff c1"><label class="lbl">Año Ingreso ECA</label><input type="number" id="pb-anio-ing" placeholder="2025" onkeydown="if(event.key==='Enter')buscarPanel()" style="font-family:var(--mono)"></div>
+      <div class="ff c1"><label class="lbl">Año Solicitud</label><input type="number" id="pb-anio-sol" placeholder="2025" onkeydown="if(event.key==='Enter')buscarPanel()" style="font-family:var(--mono)"></div>
+      <div class="ff c1"><label class="lbl">Texto libre</label><input id="pb-texto" placeholder="Importador, especie..." onkeydown="if(event.key==='Enter')buscarPanel()"></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:16px;align-items:end;flex-wrap:wrap">
+      <button class="btn btn-nv btn-sm" onclick="buscarPanel()">Buscar</button>
+      <button class="btn btn-gh btn-sm" onclick="limpiarBusqueda()">Limpiar</button>
+      <button class="btn btn-gh btn-sm" onclick="exportarCSVBusqueda()" title="Exportar resultados a CSV/Excel">⬇ CSV</button>
+      <button class="btn btn-danger btn-sm" onclick="confirmarEliminarSeleccionadosPanel()">🗑 Eliminar selec.</button>
+      <label style="font-size:10px;color:var(--g600);display:flex;align-items:center;gap:6px;margin-left:8px">
+        Vista por defecto desde año:
+        <input type="number" id="pb-year-filter" value="" placeholder="2023" min="2000" max="2099"
+          style="width:64px;font-family:var(--mono);font-size:12px;text-align:center;padding:4px 6px"
+          onchange="_panelYearFilter = this.value.trim() ? parseInt(this.value,10) : null; buscarPanelDefault();">
+      </label>
+      <details style="font-size:11px;margin-left:auto">
+        <summary style="cursor:pointer;color:var(--g400);font-size:11px;font-weight:600;padding:3px 8px;border:1px solid var(--g200);border-radius:4px">Columnas</summary>
+        <div id="panel-col-toggle-wrap" style="position:absolute;z-index:20;background:var(--wh);border:1px solid var(--g200);border-radius:var(--r);padding:10px;margin-top:4px;box-shadow:var(--sh2);display:flex;flex-wrap:wrap;gap:5px;max-width:460px;max-height:320px;overflow:auto"></div>
+      </details>
+    </div>
+    <div id="panel-results" style="overflow:auto;height:650px;min-height:200px;max-height:85vh;resize:vertical;border:1px solid var(--g200);border-radius:var(--rs)">
+      <table class="tbl" id="panel-table" style="table-layout:auto"><thead id="panel-thead" class="panel-thead-sticky"></thead><tbody id="panel-tbody"></tbody></table>
+    </div>
+  </div>
+  </div><!-- /panel-content-1 -->
+
+  <!-- Tab: Reportes PMG -->
+  <div id="panel-content-2" class="tab-panel">
+  <div class="tab-body" style="border-radius:0 0 var(--r) var(--r);padding:18px">
+    <div class="info-box" style="margin-bottom:14px">Medios de verificación PMG Calidad de Servicio: solicitudes recibidas, resoluciones de importación y resoluciones de término emitidas dentro del período. Un registro único por Solicitud (no se repite por plaga/análisis).</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:14px">
+      <div class="ff c1"><label class="lbl">Desde</label><input type="date" id="rpt-desde" onchange="generarReportePMG()"></div>
+      <div class="ff c1"><label class="lbl">Hasta</label><input type="date" id="rpt-hasta" onchange="generarReportePMG()"></div>
+      <button class="btn btn-nv btn-sm" onclick="generarReportePMG()">Generar</button>
+      <button class="btn btn-gh btn-sm" onclick="limpiarReportePMG()">Limpiar</button>
+      <button class="btn btn-gh btn-sm" onclick="descargarExcelReportePMG()">⬇ Excel</button>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:6px">
+      <div id="rpt-info" style="font-size:11px;color:var(--g400);font-family:var(--mono)"></div>
+      <details style="font-size:11px">
+        <summary style="cursor:pointer;color:var(--g400);font-size:11px;font-weight:600;padding:3px 8px;border:1px solid var(--g200);border-radius:4px">Columnas</summary>
+        <div id="rpt-col-toggle-wrap" style="position:absolute;z-index:20;background:var(--wh);border:1px solid var(--g200);border-radius:var(--r);padding:10px;margin-top:4px;box-shadow:var(--sh2);display:flex;flex-wrap:wrap;gap:5px;max-width:460px;max-height:320px;overflow:auto"></div>
+      </details>
+    </div>
+    <div id="rpt-table-wrap" style="overflow:auto;height:600px;min-height:220px;max-height:85vh;resize:vertical;border:1px solid var(--g200);border-radius:var(--rs)">
+      <table class="tbl" id="rpt-table"><thead id="rpt-thead"></thead><tbody id="rpt-tbody">
+        <tr><td style="text-align:center;padding:30px;color:var(--g400)">Presione "Generar" para construir el reporte.</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+  </div><!-- /panel-content-2 -->
+
+  <!-- Tab: Informe Mensual -->
+  <div id="panel-content-3" class="tab-panel">
+  <div class="tab-body" style="border-radius:0 0 var(--r) var(--r);padding:18px">
+    <div class="info-box" style="margin-bottom:14px">Informe Mensual Cuarentena Posentrada (F-IIT-IMP-PA-018) para nivel central SAG. Muestra cuarentenas con resolución emitida en los últimos 24 meses hasta el fin del mes/año seleccionado (vigentes/pendientes) más las que se cerraron (Terminada/Caducada/Destruida/Desistida/Eliminada) durante este período. Una vez reportada como cerrada, deja de aparecer en informes siguientes.</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:14px">
+      <div class="ff c1"><label class="lbl">Mes</label>
+        <select id="inf-mes">
+          <option value="1">Enero</option><option value="2">Febrero</option><option value="3">Marzo</option>
+          <option value="4">Abril</option><option value="5">Mayo</option><option value="6">Junio</option>
+          <option value="7">Julio</option><option value="8">Agosto</option><option value="9">Septiembre</option>
+          <option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option>
+        </select></div>
+      <div class="ff c1"><label class="lbl">Año</label><input type="number" id="inf-anio" style="font-family:var(--mono)"></div>
+      <button class="btn btn-nv btn-sm" onclick="generarInformeMensual()">Generar</button>
+      <button class="btn btn-gh btn-sm" onclick="descargarExcelInformeMensual()">⬇ Excel</button>
+      <button class="btn btn-gh btn-sm" onclick="descargarPdfInformePrevia()">⬇ PDF</button>
+      <label style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--g600);margin-left:8px">
+        <input type="checkbox" id="inf-incluir-cerradas" style="width:14px;height:14px">
+        Incluir cerradas de meses anteriores (auditoría)
+      </label>
+    </div>
+    <div id="inf-resumen" style="margin-bottom:12px"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:6px">
+      <div id="inf-info" style="font-size:11px;color:var(--g400);font-family:var(--mono)"></div>
+    </div>
+    <div id="inf-table-wrap" style="overflow:auto;height:440px;min-height:220px;max-height:70vh;resize:vertical;border:1px solid var(--g200);border-radius:var(--rs)">
+      <table class="tbl" id="inf-table"><thead id="inf-thead"></thead><tbody id="inf-tbody">
+        <tr><td style="text-align:center;padding:30px;color:var(--g400)">Seleccione mes/año y presione "Generar".</td></tr>
+      </tbody></table>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--g200);margin-top:14px;padding-top:14px;flex-wrap:wrap;gap:10px">
+      <label style="display:flex;align-items:center;gap:8px;font-size:12px">
+        <input type="checkbox" id="inf-enviar-check" style="width:15px;height:15px">
+        Enviar por correo a nivel central al guardar
+      </label>
+      <button class="btn btn-nv btn-sm" onclick="guardarInformeMensual()">Guardar informe</button>
+    </div>
+    <div style="margin-top:20px;border-top:1px solid var(--g200);padding-top:12px">
+      <div style="font-size:11px;color:var(--g400);font-family:var(--mono);margin-bottom:8px">Informes guardados</div>
+      <div style="overflow:auto;border:1px solid var(--g200);border-radius:var(--rs)">
+        <table class="tbl" id="inf-guardados-table">
+          <thead><tr><th>Mes/Año</th><th>Fecha Generación</th><th>Registros</th><th>Enviado</th><th>Acciones</th></tr></thead>
+          <tbody id="inf-guardados-tbody"><tr><td colspan="5" style="text-align:center;padding:14px;color:var(--g400)">Cargando...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  </div><!-- /panel-content-3 -->
+</div>
+
+
+<!-- ════════════════════════════════════
+     GESTIONAR USUARIOS (solo admin)
+════════════════════════════════════ -->
+</div></body></html>

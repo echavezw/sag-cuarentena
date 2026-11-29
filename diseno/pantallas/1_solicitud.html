@@ -1,0 +1,182 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../estilos.css"><style>.stage{display:block!important}</style></head><body><div class="content">
+<div class="stage" id="stage-1">
+  <div class="sec-h">
+    <div class="sec-n">I</div>
+    <div>
+      <div class="sec-t">Solicitud de Ingreso</div>
+      <div class="sec-s">Informacion, importador, contrapartes, origen y material</div>
+    </div>
+    <div class="sec-actions">
+      <button class="btn btn-gh btn-sm" onclick="limpiarEtapa(1)">Limpiar</button>
+      <button class="btn btn-nv btn-sm" onclick="subirDoc(1)">Subir doc</button>
+      <button class="btn btn-gh btn-sm" onclick="mostrarPegarJSON(1)">Pegar JSON</button>
+    </div>
+  </div>
+  <div class="tabs" id="tabs-1">
+    <button class="tab active" onclick="showTab(1,0)">Solicitud</button>
+    <button class="tab" onclick="showTab(1,1)">Material</button>
+  </div>
+
+  <!-- Tab 1.0: Solicitud (Info ECA + Importador + Origen/Uso fusionados) -->
+  <div class="tab-panel active" id="t1-0">
+  <div class="tab-body cards">
+
+    <div class="card">
+    <!-- ── Info ECA ── -->
+    <div style="font-family:var(--serif);font-size:14px;font-weight:700;color:var(--inkv);margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--gd)">Info ECA</div>
+    <div class="fg" style="grid-template-columns:repeat(12,1fr);gap:10px 14px;align-items:start">
+      <div class="ff ff-primary" style="grid-column:span 2;align-self:start"><label class="lbl"><span class="req">*</span> N° Solicitud</label>
+        <div style="display:flex;gap:6px;align-items:center">
+          <input id="f1-nsol" readonly style="font-size:17px;font-weight:700;font-family:var(--mono)" placeholder="ej. 253 o 253.1">
+          <button id="nsol-lock" onclick="toggleSolLock()" title="Desbloquear"
+            style="background:none;border:none;cursor:pointer;font-size:13px;color:var(--g400);padding:0 3px">&#128274;</button>
+        </div>
+        <div id="nsol-warn" style="display:none;font-size:10px;color:var(--warn);margin-top:2px">
+          Modo manual — ingrese el numero historico correcto
+        </div>
+        <div style="display:flex;gap:6px;margin-top:8px;align-items:center">
+          <input type="file" id="f1-doc-input" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png" style="display:none">
+          <button class="btn btn-gh btn-sm" id="f1-doc-btn" onclick="adjuntarSolicitudPDF()" style="font-size:10px">📎 Adjuntar Solicitud</button>
+          <button class="btn btn-gh btn-sm" id="f1-doc-view" onclick="" style="font-size:10px;display:none">👁 Ver Solicitud</button>
+          <button class="btn btn-gh btn-sm" id="f1-timbre-view" onclick="" style="font-size:10px;display:none" title="Abrir el comprobante de recepción (PDF anexo generado por el sistema)">🏷️ Ver Timbre</button>
+          <input type="hidden" id="f1-doc-link-hidden">
+        </div>
+        <div style="margin-top:6px">
+          <input type="file" id="f1-extract-input" accept=".pdf,.jpg,.jpeg,.png,.docx" style="display:none">
+          <button class="btn btn-gh btn-sm" onclick="extraerDatosDocumento('f1')" style="font-size:10px;color:var(--gd)" title="Acepta PDF, imagen o Word (.docx) — si es el formulario oficial de solicitud, también rellena la tabla de Material">🤖 Extraer datos del documento</button>
+          <div id="f1-extract-result" style="margin-top:6px"></div>
+        </div>
+
+      </div>
+      <div class="ff" style="grid-column:span 2"><label class="lbl">Fecha Recepcion</label><input type="date" id="f1-fech-rec"></div>
+      <div class="ff ff-secondary" style="grid-column:span 3"><label class="lbl">Oficina <span class="auto">FIJO</span></label><input id="f1-oficina" readonly value="Red Laboratorios SAG - ECA"></div>
+      <div class="ff ff-secondary" style="grid-column:span 2"><label class="lbl">Region</label><input id="f1-region" value="Metropolitana"></div>
+      <div class="ff" style="grid-column:span 3;justify-content:flex-start;align-items:flex-end"><label class="lbl" style="visibility:hidden">.</label><span class="timbre-wrap" id="f1-timbre-wrap" style="display:none;margin:0"><span id="f1-timbre" class="timbre-aprob timbre-alto"></span></span></div>
+      <div class="ff" id="f1-fito-wrap" style="grid-column:span 12;justify-content:flex-start;display:none">
+        <span class="badge badge-nv" id="f1-fito-badge" title="Cruce Especie + País de Origen contra RequisitosFitosanitarios"></span>
+      </div>
+    </div>
+
+    </div>
+
+    <div class="card">
+    <!-- ── Importador ── -->
+    <div style="font-family:var(--serif);font-size:14px;font-weight:700;color:var(--inkv);margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--gd)">Importador</div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
+      <div class="ff ff-primary" style="flex:1">
+        <label class="lbl"><span class="req">*</span> Nombre Importador</label>
+        <div style="display:flex;gap:6px">
+          <select id="f1-imp" onchange="onImp()" style="flex:1"><option value="">— Seleccionar —</option></select>
+          <button class="btn btn-gh btn-sm" onclick="agregarNuevo('importador')" title="Agregar nuevo importador">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="fg" style="grid-template-columns:repeat(14,1fr);gap:10px 14px">
+      <div class="ff ff-secondary" style="grid-column:span 2"><label class="lbl">RUT <span class="auto">AUTO</span></label><input id="f1-rut"></div>
+      <div class="ff ff-secondary" style="grid-column:span 3"><label class="lbl">Dirección <span class="auto">AUTO</span></label><input id="f1-dir" placeholder="Calle y número"></div>
+      <div class="ff ff-secondary" style="grid-column:span 2"><label class="lbl">Comuna <span class="auto">AUTO</span></label><input id="f1-comuna"></div>
+      <div class="ff ff-secondary" style="grid-column:span 2"><label class="lbl">Región <span class="auto">AUTO</span></label><input id="f1-reg-imp"></div>
+      <div class="ff ff-secondary" style="grid-column:span 2"><label class="lbl">Teléfono <span class="auto">AUTO</span></label><input id="f1-tel" type="tel" placeholder="+56 9 XXXX XXXX"></div>
+      <div class="ff ff-secondary" style="grid-column:span 3"><label class="lbl">Correo Electrónico <span class="auto">AUTO</span></label><input id="f1-email" type="email"></div>
+    </div>
+    <hr class="divider">
+    <p style="font-size:11.5px;font-weight:600;color:var(--g600);margin-bottom:12px">Contrapartes</p>
+    <div class="fg" style="grid-template-columns:repeat(6,1fr);gap:10px 14px">
+      <div class="ff c3"><label class="lbl">Contraparte Importación</label><input id="f1-cp1-nombre" list="cp-dl"></div>
+      <div class="ff c1 ff-secondary"><label class="lbl">Teléfono</label><input id="f1-cp1-tel"></div>
+      <div class="ff c2 ff-secondary"><label class="lbl">Email</label><input id="f1-cp1-email" type="email"></div>
+      <div class="ff c3"><label class="lbl">Contraparte Cuarentena</label><input id="f1-cp2-nombre" list="cp-dl"></div>
+      <div class="ff c1 ff-secondary"><label class="lbl">Teléfono</label><input id="f1-cp2-tel"></div>
+      <div class="ff c2 ff-secondary"><label class="lbl">Email</label><input id="f1-cp2-email" type="email"></div>
+    </div>
+    <datalist id="cp-dl"></datalist>
+
+    </div>
+
+    <div class="card">
+    <!-- ── Origen / Uso ── -->
+    <div style="font-family:var(--serif);font-size:14px;font-weight:700;color:var(--inkv);margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--gd)">Origen / Uso</div>
+    <div class="fg">
+      <div class="ff c2"><label class="lbl">Nombre Proveedor</label>
+        <div style="display:flex;gap:6px">
+        <input id="f1-prov" oninput="cacheField('f1-prov')" list="prov-dl" placeholder="Ingrese o seleccione" style="flex:1" oninput="onProv()">
+        <button class="btn btn-gh btn-sm" onclick="agregarNuevo('proveedor')" title="Agregar nuevo proveedor">+</button>
+      </div>
+        <datalist id="prov-dl"></datalist></div>
+      <div class="ff c1 ff-secondary"><label class="lbl">Ciudad</label><input id="f1-prov-ciudad"></div>
+      <div class="ff c1 ff-primary"><label class="lbl"><span class="req">*</span> Pais Origen</label>
+        <select id="f1-pais" onchange="onPais()"><option value="">— Seleccionar —</option></select></div>
+      <div class="ff c1 ff-secondary"><label class="lbl">Zona CE <span class="auto">AUTO</span></label><input id="f1-zona-ce" readonly></div>
+      <div class="ff c1"><label class="lbl">Uso Propuesto</label>
+        <select id="f1-uso"><option value="">—</option><option>Investigación</option><option>Otro</option><option>Propagación</option></select></div>
+      <div class="ff c1 ff-secondary"><label class="lbl">N° Reg. Vivero</label><input id="f1-vivero"></div>
+      <div class="ff c1"><label class="lbl">N° CDA</label><input id="f1-cda" style="font-family:var(--mono)" oninput="cacheField('f1-cda')" placeholder="ej. 1234/2025"></div>
+      <div class="ff c1"><label class="lbl">N° Cert. Fitosanitario</label><input id="f1-cert-fito" style="font-family:var(--mono)" oninput="cacheField('f1-cert-fito')" placeholder="ej. 5678/2025"></div>
+      <div class="ff c1"><label class="lbl">Pto. Ingreso</label>
+        <select id="f1-pto"><option value="">—</option><option>Aeropuerto Internacional CAMB</option><option>AMB</option><option>Maritimo</option><option>Otro</option><option>Terrestre</option></select></div>
+      <div class="ff c1"><label class="lbl">Fecha Est. Ingreso</label><input type="date" id="f1-fing" oninput="autoFillFingAsig(this.value)"></div>
+      <div class="ff c1"><label class="lbl">Req. Frio</label>
+        <select id="f1-frio"><option value="">—</option><option>Si</option><option>No</option></select></div>
+      <div class="ff c1 ff-secondary"><label class="lbl">N° Horas Frio</label><input type="number" id="f1-horas-frio" min="0" placeholder="0"></div>
+    </div>
+  </div>
+
+  </div>
+  </div>
+
+  <!-- Tab 1.1: Material (tabla) -->
+  <div class="tab-panel" id="t1-1">
+  <div class="tab-body">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+      <p style="font-size:11.5px;color:var(--g600)">Identificacion del material a ingresar. Hasta 40 registros.</p>
+      <button class="btn btn-gh btn-sm" onclick="addEspRow()">+ Agregar fila</button>
+    </div>
+    <div class="tbl-wrap">
+    <table class="tbl" id="esp-tbl">
+      <thead><tr>
+        <th style="width:160px;text-align:center">Especie / Hibrido</th>
+        <th style="width:130px;text-align:center">Variedad(es)</th>
+        <th style="width:110px;text-align:center">Tipo Material</th>
+        <th style="width:70px;text-align:center">Cantidad</th>
+        <th style="width:110px;text-align:center">Portainjerto</th>
+        <th style="width:80px;text-align:center">N° Plantas Estab.</th>
+        <th style="width:110px;text-align:center">Fitosanitario</th>
+        <th style="width:30px;text-align:center;cursor:pointer"
+          onclick="toggleAllAnChecks('${key}')" title="Marcar/desmarcar todos">
+          <span style="font-family:var(--serif);font-size:13px;color:var(--gd)">✓</span>
+        </th>
+      </tr></thead>
+      <tbody id="esp-body"></tbody>
+    </table>
+    </div>
+  </div>
+  </div>
+
+  <div class="aprob-actions" id="f1-aprob-actions" style="display:none">
+    <button type="button" class="btn-aprobar" onclick="aprobarSolicitud()">&#10003; Aprobar solicitud</button>
+    <button type="button" class="btn-rechazar" onclick="rechazarSolicitud()">&#10007; Rechazar solicitud</button>
+  </div>
+  <div class="anular-actions" id="f1-anular-wrap" style="display:none">
+    <button type="button" class="btn-anular" onclick="anularSolicitud()">&#8855; Anular solicitud</button>
+  </div>
+  <div style="margin-top:8px;padding:0 2px">
+    <button type="button" class="btn btn-gh btn-sm" onclick="anularSolicitudDirecto()" title="Marca como Anulada en el registro (solo cambia el Status, sin correo al importador)">⊗ Anular registro</button>
+  </div>
+  <div style="margin-top:10px;padding:0 2px">
+    <button type="button" class="btn btn-gh btn-sm" onclick="generarBorradorResolucion()" title="Genera borrador Word de Resolución de Internación">📄 Generar Borrador Res.</button>
+    <button type="button" class="btn btn-gh btn-sm" onclick="generarTimbreRecepcion()" title="Genera un PDF de timbre de recepción con la fecha de recepción, anexo a la solicitud">🏷️ Generar Timbre Recepción</button>
+  </div>
+  <div style="margin-top:8px;padding:0 2px">
+    <button type="button" class="btn btn-gd btn-sm" onclick="abrirEnvioResolucionIngreso()" title="Envía por correo al importador la Resolución de Ingreso firmada, adjuntando el documento">📧 Enviar Resolución al Importador</button>
+  </div>
+  <div class="stage-nav">
+    <span></span>
+    <span class="stage-pg">1 / 7</span>
+    <button class="btn btn-nv btn-sm" onclick="goStage(2)">II. Resolucion &#8594;</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     ETAPA II — RESOLUCION
+════════════════════════════════════ -->
+</div></body></html>

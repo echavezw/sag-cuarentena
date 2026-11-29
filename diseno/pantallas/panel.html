@@ -1,0 +1,51 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../estilos.css"><style>.stage{display:block!important}</style></head><body><div class="content">
+<div class="stage" id="stage-panel">
+  <div class="sec-h">
+    <div class="sec-n">P</div>
+    <div><div class="sec-t">Búsqueda</div></div>
+  </div>
+  <div class="tab-body" style="border-radius:0 0 var(--r) var(--r)">
+    <!-- Stats -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px" id="stats-grid">
+      <div style="background:var(--nv);border-radius:var(--r);padding:14px 16px;color:#fff;box-shadow:var(--sh)">
+        <div style="font-family:var(--serif);font-size:28px;font-weight:700" id="stat-total">—</div>
+        <div style="font-size:10px;opacity:.5;margin-top:2px" id="stat-lbl-total">Resoluciones</div>
+      </div>
+      <div style="background:var(--nv);border-radius:var(--r);padding:14px 16px;color:#fff;box-shadow:var(--sh)">
+        <div style="font-family:var(--serif);font-size:28px;font-weight:700" id="stat-activas">—</div>
+        <div style="font-size:10px;opacity:.5;margin-top:2px" id="stat-lbl-activas">En proceso</div>
+      </div>
+      <div style="background:var(--nv);border-radius:var(--r);padding:14px 16px;color:#fff;box-shadow:var(--sh)">
+        <div style="font-family:var(--serif);font-size:28px;font-weight:700" id="stat-pend">—</div>
+        <div style="font-size:10px;opacity:.5;margin-top:2px" id="stat-lbl-pend">Analisis pendientes</div>
+      </div>
+    </div>
+    <!-- Busqueda -->
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 2fr;gap:10px;margin-bottom:14px">
+      <div class="ff"><label class="lbl">N° Resolucion</label><input type="number" id="p-res" placeholder="ej. 1590" onkeydown="if(event.key==='Enter')buscarPanel()" style="font-family:var(--mono)"></div>
+      <div class="ff"><label class="lbl">Ano Res.</label><input type="number" id="p-anio-res" placeholder="2025" onkeydown="if(event.key==='Enter')buscarPanel()" style="font-family:var(--mono)"></div>
+      <div class="ff"><label class="lbl">N° Solicitud</label><input type="number" id="p-sol" placeholder="ej. 263" onkeydown="if(event.key==='Enter')buscarPanel()" style="font-family:var(--mono)"></div>
+      <div class="ff"><label class="lbl">Importador / texto libre</label><input id="p-texto" placeholder="Busqueda libre..." onkeydown="if(event.key==='Enter')buscarPanel()"></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:16px">
+      <button class="btn btn-nv btn-sm" onclick="buscarPanel()">Buscar</button>
+      <button class="btn btn-gh btn-sm" onclick="limpiarBusqueda()">Limpiar</button>
+      <button class="btn btn-gh btn-sm" onclick="exportarCSVBusqueda()" title="Exportar resultados a CSV/Excel">⬇ CSV</button>
+      <button class="btn btn-danger btn-sm" onclick="confirmarEliminarSeleccionadosPanel()">🗑 Eliminar selec.</button>
+    </div>
+    <!-- Resultados -->
+    <div id="panel-result" style="display:none;margin-bottom:16px"></div>
+    <!-- Recientes -->
+    <div id="listado-reciente">
+      <div style="font-size:11px;font-weight:600;color:var(--g400);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px">
+        Registros recientes <span id="recientes-sub" style="font-weight:300"></span>
+      </div>
+      <div id="recientes-body" style="overflow:auto;height:600px;min-height:180px;max-height:85vh;resize:vertical;border:1px solid var(--g200);border-radius:var(--rs)"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     HISTORIAL Y BUSQUEDA
+════════════════════════════════════ -->
+</div></body></html>

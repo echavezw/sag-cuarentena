@@ -1,0 +1,59 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../estilos.css"><style>.stage{display:block!important}</style></head><body><div class="content">
+<div class="stage" id="stage-6">
+  <div class="sec-h">
+    <div class="sec-n">VI</div>
+    <div>
+      <div class="sec-t">Recuento Final</div>
+      <div class="sec-s">Plantas finales con cobro estadía</div>
+    </div>
+    <div class="sec-actions">
+      <button class="btn btn-gh btn-sm" onclick="limpiarEtapa(6)">Limpiar</button>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="showTab(6,0)">Plantas Finales</button>
+  </div>
+
+  <!-- Tab 6.1: Plantas finales -->
+  <div class="tab-panel active" id="t6-0">
+  <div class="tab-body">
+    <div class="info-box">Confirme o corrija la cantidad de plantas obtenidas al final del proceso. Datos pre-cargados desde Etapa III. Desmarque "Entregar" en las variedades que <b>no</b> se entregarán en esta acta (análisis pendiente, resultado positivo, etc.): quedarán fuera del conteo final y del Acta de Entrega.</div>
+    <div class="tbl-wrap">
+    <table class="tbl" id="plantas-tbl">
+      <thead><tr>
+        <th>Especie / Híbrido</th>
+        <th style="text-align:center">Variedad</th>
+        <th style="text-align:center">N° Plantas Estab.</th>
+        <th style="text-align:center">N° Plantas Finales</th>
+        <th style="width:60px;text-align:center">Entregar</th>
+        <th style="text-align:center">N° SPS Estadía</th>
+        <th style="width:80px;text-align:center">Aviso</th>
+        <th style="text-align:center">N° CORE Estadía</th>
+        <th style="text-align:center">Observaciones</th>
+      </tr></thead>
+      <tbody id="plantas-body"></tbody>
+    </table>
+    </div>
+    <div id="pend-entrega-box" style="margin-top:14px;padding:12px 14px;border:1px solid var(--gold-bd);background:var(--gold-bg);border-radius:var(--rs)">
+      <div style="font-family:var(--serif);font-weight:700;font-size:13px;color:var(--inkv);margin-bottom:6px">Entrega Parcial — Registro de Variedades Pendientes</div>
+      <div id="pend-var-list" style="font-size:12px;font-family:var(--mono);margin-bottom:8px;color:var(--inkv)">Sin variedades pendientes.</div>
+      <label class="lbl">Observaciones / Motivo (se guarda con el registro, para gestionar resolución complementaria)</label>
+      <textarea id="f6-var-pend" oninput="cacheField('f6-var-pend')" rows="2" placeholder="Ej: Variedad X queda pendiente por análisis de Xylella fastidiosa; se tramitará resolución complementaria una vez recibido el resultado."></textarea>
+    </div>
+  </div>
+  </div>
+
+
+  <div class="stage-nav" style="flex-wrap:wrap;gap:6px">
+    <button class="btn btn-gh btn-sm" onclick="goStage(5)">&#8592; V. Cobro</button>
+    <span class="stage-pg">6 / 7</span>
+    <button class="btn btn-gh btn-sm" onclick="generarRecuentoPlantas()" title="PDF">📄 Recuento Plantas</button>
+    <button class="btn btn-nv btn-sm" onclick="goStage(7)">VII. Término &#8594;</button>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     ETAPA VII — RESOLUCIÓN DE TÉRMINO
+════════════════════════════════════ -->
+</div></body></html>

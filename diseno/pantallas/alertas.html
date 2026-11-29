@@ -1,0 +1,47 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../estilos.css"><style>.stage{display:block!important}</style></head><body><div class="content">
+<div class="stage" id="stage-alerts">
+  <div class="sec-h">
+    <div class="sec-n">⚠</div>
+    <div>
+      <div class="sec-t">Vigilancia Activa</div>
+      <div class="sec-s">Cuarentenas en cubículos — alertas y por ingresar</div>
+    </div>
+    <div class="sec-actions">
+      <button class="btn btn-gh btn-sm" onclick="buildAlerts();renderAlertsStage()">Actualizar</button>
+      <button class="btn btn-gh btn-sm" onclick="restaurarAlertas()" title="Vuelve a mostrar todas las alertas que habías descartado con ✕">↩ Restaurar descartadas</button>
+      <button class="btn btn-gh btn-sm" onclick="enviarCorreoCCAAAlertas()" title="Si marcaste tarjetas CCAA con su checkbox, envía solo esas. Si no marcaste ninguna, envía todas las alertas CCAA activas (vencidas o próximas).">📧 Cambio Condiciones (alertas CCAA)</button>
+    </div>
+  </div>
+  <div class="tab-body" style="border-radius:0 0 var(--r) var(--r);padding:14px">
+
+    <!-- Filtro año -->
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap">
+      <label style="font-size:10px;color:var(--g600);display:flex;align-items:center;gap:6px">
+        Mostrar desde año:
+        <input type="number" id="al-year-filter" value="2023" min="2000" max="2099"
+          style="width:72px;font-family:var(--mono);font-size:12px;text-align:center;padding:4px 6px"
+          oninput="applyYearFilter()">
+      </label>
+      <span style="font-size:9px;color:var(--g400);font-style:italic">Solo cuarentenas no entregadas · no liberadas · no terminadas</span>
+    </div>
+
+    <!-- Actividades pendientes — lista con checkbox para envío de correo CCAA -->
+    <div id="cond-pendientes-container" style="margin-bottom:18px"></div>
+
+    <!-- Resumen ejecutivo — panel oscuro navy/gold (retirado: redundante con
+         "Actividades Pendientes" de arriba; renderAlertsDarkSummary() queda
+         sin usar, no se borra por si se necesita reactivar) -->
+
+    <!-- Resumen de disponibilidad de cubículos -->
+    <div id="al-disponibilidad-container" style="margin-bottom:16px"></div>
+
+    <!-- Tarjetas agrupadas por severidad -->
+    <div id="al-cards-container"></div>
+    <div id="al-incoming-container" style="margin-top:16px"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     BITÁCORA DE MANEJO
+════════════════════════════════════ -->
+</div></body></html>

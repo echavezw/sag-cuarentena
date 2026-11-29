@@ -1,0 +1,61 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../estilos.css"><style>.stage{display:block!important}</style></head><body><div class="content">
+<div class="stage" id="stage-5">
+  <div class="sec-h">
+    <div class="sec-n">V</div>
+    <div>
+      <div class="sec-t">Cobro SPS / CORE</div>
+      <div class="sec-s">Cobro por analisis y por estadia en ECA</div>
+    </div>
+    <div class="sec-actions">
+      <button class="btn btn-gh btn-sm" onclick="limpiarEtapa(5)">Limpiar</button>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="showTab(5,0)">Cobro Analisis</button>
+    <button class="tab" onclick="showTab(5,1);renderEstimacionCobro()">Estimación Análisis</button>
+  </div>
+
+  <!-- Tab 5.1: Cobro analisis -->
+  <div class="tab-panel active" id="t5-0">
+  <div class="tab-body">
+    <div class="info-box">Datos trasladados desde la Etapa IV. Complete SPS y CORE por cada analisis.</div>
+    <div class="tbl-wrap">
+    <table class="tbl" id="cobro-tbl" style="table-layout:fixed;width:100%">
+      <thead><tr id="cobro-thead-row">
+        <th data-cobro-col="chk"     style="width:32px;position:relative"></th>
+        <th data-cobro-col="plaga"   style="width:34%;text-align:center;position:relative">Patogeno / Plaga<span class="cobro-col-resize" data-col="plaga"></span></th>
+        <th data-cobro-col="nan"     style="width:10%;text-align:center;position:relative">N° Análisis<span class="cobro-col-resize" data-col="nan"></span></th>
+        <th data-cobro-col="sps"     style="width:14%;text-align:center;position:relative">N° SPS<span class="cobro-col-resize" data-col="sps"></span></th>
+        <th data-cobro-col="aviso"   style="width:8%;text-align:center;position:relative">Aviso<span class="cobro-col-resize" data-col="aviso"></span></th>
+        <th data-cobro-col="core"    style="width:14%;text-align:center;position:relative">N° CORE<span class="cobro-col-resize" data-col="core"></span></th>
+        <th data-cobro-col="estado"  style="width:12%;text-align:center;position:relative">Estado<span class="cobro-col-resize" data-col="estado"></span></th>
+      </tr></thead>
+      <tbody id="cobro-body"></tbody>
+    </table>
+    </div>
+    <div id="cobro-total" style="margin-top:12px;padding:10px 14px;background:var(--gold-bg);border-radius:var(--rs);font-size:12px;color:var(--g700)">
+      Complete los analisis en la Etapa IV para ver el calculo.
+    </div>
+  </div>
+  </div>
+
+  <!-- Tab 5.2: Estimación de Análisis -->
+  <div class="tab-panel" id="t5-1">
+  <div class="tab-body">
+    <div class="info-box">Estimación basada en variedades establecidas (Cant. Real) × plagas por especie y zona de origen. Solo referencia — el cobro real se registra en "Cobro Análisis".</div>
+    <div id="estimacion-cobro-body"></div>
+  </div>
+  </div>
+
+  <div class="stage-nav">
+    <button class="btn btn-gh btn-sm" onclick="goStage(4)">&#8592; IV. Análisis</button>
+    <span class="stage-pg">5 / 7</span>
+    <button class="btn btn-nv btn-sm" onclick="goStage(6)">VI. Recuento &#8594;</button>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     ETAPA VI — CIERRE
+════════════════════════════════════ -->
+</div></body></html>

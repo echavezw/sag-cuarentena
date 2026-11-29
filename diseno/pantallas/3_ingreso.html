@@ -1,0 +1,128 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../estilos.css"><style>.stage{display:block!important}</style></head><body><div class="content">
+<div class="stage" id="stage-3">
+  <div class="sec-h">
+    <div class="sec-n">III</div>
+    <div>
+      <div class="sec-t">Ingreso y Establecimiento ECA</div>
+      <div class="sec-s">Recepcion, establecimiento y verificacion del material ingresado</div>
+    </div>
+    <div class="sec-actions">
+      <button class="btn btn-gh btn-sm" onclick="limpiarEtapa(3)">Limpiar</button>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="showTab(3,0)">Verificación y Establecimiento del Material</button>
+    <button class="tab" onclick="showTab(3,1);renderConsolidadoEspecies()">Consolidado por Especie</button>
+  </div>
+
+  <!-- Tab 3.1: Verificación y Establecimiento (merged) -->
+  <div class="tab-panel active" id="t3-0">
+  <div class="tab-body">
+    <div id="res-bar-3" class="res-bar" style="display:none">
+      <div><div class="rb-lbl">Resolucion</div><div class="rb-val" id="rb3-res">—</div></div>
+      <div class="rb-sep"></div>
+      <div><div class="rb-lbl">Importador</div><div class="rb-txt" id="rb3-imp">—</div></div>
+      <div class="rb-sep"></div>
+      <div><div class="rb-lbl">Solicitud</div><div class="rb-txt" id="rb3-sol">—</div></div>
+    </div>
+    <div class="fg" style="grid-template-columns:repeat(6,1fr);gap:10px 14px">
+      <!-- Fila 1: Fecha ingreso · Año · Cubículo · Cubículo 2 -->
+      <div class="ff c2 ff-primary"><label class="lbl">Fecha Ingreso ECA</label><input type="date" id="f3-fing" oninput="calcAnioIng()"></div>
+      <div class="ff c1"><label class="lbl">Año Ingreso <span class="auto">AUTO</span></label><input id="f3-anio" readonly style="font-family:var(--mono)"></div>
+      <div class="ff c2 ff-primary"><label class="lbl">Cubículo</label>
+        <select id="f3-cub"><option value="">— Seleccionar —</option></select></div>
+      <div class="ff c1"><label class="lbl">Cubículo 2 <span style="font-size:9px;color:var(--g400);font-weight:300">(opcional)</span></label>
+        <select id="f3-cub2"><option value="">—</option></select></div>
+      <!-- Fila 2: Fecha injertación · Fecha levantamiento · N° Plantas · N° Variedades · Estado -->
+      <div class="ff c2"><label class="lbl">Fecha Injertación / Plantación</label><input type="date" id="f3-finj" oninput="calcLev()"></div>
+      <div class="ff c2"><label class="lbl">Fecha Levantamiento Est. <span class="auto">CALC</span></label><input type="date" id="f3-flev" readonly></div>
+      <div class="ff c1"><label class="lbl">N° Plantas Estab.</label><input type="number" id="f3-nplan" min="0"></div>
+      <div class="ff c1"><label class="lbl">N° Variedades</label><input type="number" id="f3-nvar" min="0"></div>
+      <div class="ff c2"><label class="lbl">Estado</label>
+        <select id="f3-estado" onchange="onS3Estado()">
+          <option value="">—</option>
+          <option>Injertada</option><option>No Recibida</option>
+          <option>No Recibida/Destruida en Punto de Ingreso</option>
+          <option>Plantada</option><option>Recibida</option>
+        </select></div>
+      <div class="ff c2"><label class="lbl">N° Res. Destrucción/Eliminación</label><input id="f3-resdestr" oninput="cacheField('f3-resdestr')" placeholder="ej. 300/2026"></div>
+      <div class="ff c2"><label class="lbl">Fecha Res. Destrucción/Eliminación</label><input type="date" id="f3-fresdestr" oninput="cacheField('f3-fresdestr')"></div>
+    </div>
+
+    <!-- Tabla fusionada: Verificación + Establecimiento -->
+    <div style="margin-top:18px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+        <div style="font-size:11px;color:var(--g600)">Verifique el material recibido y registre las plantas establecidas.</div>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-gh btn-sm" onclick="addVerifRow()">+ Agregar fila</button>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+      <table class="tbl" id="verif-tbl">
+        <thead>
+          <!-- Row 1: section headers -->
+          <tr>
+            <th rowspan="2" style="width:44px;text-align:center;padding:7px 5px;cursor:pointer;user-select:none"
+              onclick="toggleAllVerifChecks()" title="Marcar/desmarcar todos">
+              <span id="ok-all-icon" style="font-size:15px;font-weight:300;font-family:'Cormorant Garamond',Georgia,serif;color:var(--gd)">✓</span>
+              <div style="font-size:8px;color:rgba(255,255,255,.5);margin-top:1px">todos</div>
+            </th>
+            <th rowspan="2" style="width:160px;text-align:center">Especie / Híbrido</th>
+            <th rowspan="2" style="width:110px;text-align:center">Variedad(es)</th>
+            <th rowspan="2" style="width:100px;text-align:center">Tipo Material</th>
+            <th colspan="2" style="text-align:center;border-bottom:1px solid var(--g200);background:var(--g50);font-size:10px;letter-spacing:.3px;text-transform:uppercase;color:var(--g600)">Verificación del Material Recibido</th>
+            <th colspan="2" style="text-align:center;border-bottom:1px solid var(--g200);background:var(--gold-bg);font-size:10px;letter-spacing:.3px;text-transform:uppercase;color:var(--g700)">Establecimiento del Material</th>
+            <th rowspan="2" style="text-align:left">Observaciones</th>
+            <th rowspan="2" style="width:28px"></th>
+          </tr>
+          <!-- Row 2: sub-headers -->
+          <tr>
+            <th style="width:75px;text-align:center;font-size:11px">Cant. Decl.</th>
+            <th style="width:75px;text-align:center;font-size:11px">Cant. Real</th>
+            <th style="width:95px;text-align:center;font-size:11px;background:var(--gold-bg);color:#000">
+              N° Plantas Establ.
+              <div style="margin-top:3px;visibility:hidden">
+                <button style="background:transparent;border:none;padding:1px 6px;font-size:9px">↓ Llenar</button>
+              </div>
+            </th>
+            <th style="width:110px;text-align:center;font-size:11px;background:var(--gold-bg);color:#000">
+              N° Plantas Brotadas
+              <div style="margin-top:3px">
+                <button onclick="autofillBrotadas()" title="Autocompletar todas las filas con el mismo valor"
+                  style="background:var(--nv);color:#fff;border:none;border-radius:3px;padding:1px 6px;
+                  font-size:9px;cursor:pointer;font-weight:600">↓ Llenar</button>
+              </div>
+            </th>
+          </tr>
+        </thead>
+        <tbody id="verif-body"></tbody>
+      </table>
+      </div>
+    </div>
+
+  </div>
+  </div>
+
+  <!-- Tab 3.2: Consolidado por Especie -->
+  <div class="tab-panel" id="t3-1">
+  <div class="tab-body">
+    <div id="esp-consolidado"></div>
+  </div>
+  </div>
+
+  <div class="stage-nav" style="flex-wrap:wrap;gap:6px">
+    <button class="btn btn-gh btn-sm" onclick="goStage(2)">&#8592; II. Resolucion</button>
+    <span class="stage-pg">3 / 7</span>
+    <div style="display:flex;gap:5px">
+      <button class="btn btn-gh btn-sm" onclick="generarActaRecepcion()" title="PDF">📄 Acta Recepción</button>
+      <button class="btn btn-gh btn-sm" onclick="generarActaInjertacion()" title="PDF">📄 Acta Injertación</button>
+      <button class="btn btn-gh btn-sm" onclick="generarFichaCPE()" title="PDF">📄 Ficha CPE</button>
+    </div>
+    <button class="btn btn-nv btn-sm" onclick="goStage(4)">IV. Analisis &#8594;</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     ETAPA IV — ANALISIS
+════════════════════════════════════ -->
+</div></body></html>

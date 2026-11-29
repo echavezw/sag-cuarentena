@@ -1,0 +1,183 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../estilos.css"><style>.stage{display:block!important}</style></head><body><div class="content">
+<div class="stage" id="stage-config">
+  <div class="sec-h">
+    <div class="sec-n">C</div>
+    <div><div class="sec-t">Configuracion</div><div class="sec-s">Conexion a Google Sheets y API Keys</div></div>
+  </div>
+  <div class="tab-body" style="border-radius:0 0 var(--r) var(--r)">
+    <!-- ── Toggle recepción de solicitudes ── -->
+    <div class="cfg-step" style="border:2px solid var(--nv);border-radius:var(--rs)">
+      <div class="cfg-step-title" style="display:flex;align-items:center;justify-content:space-between">
+        <span><span class="cfg-num">★</span>Recepción de Solicitudes</span>
+        <span id="recepcion-badge" style="font-size:11px;padding:3px 10px;border-radius:10px;font-weight:600"></span>
+      </div>
+      <div style="font-size:12px;color:var(--g400);margin-bottom:12px">
+        Controla si el portal público acepta nuevas solicitudes. Al cerrar, el importador verá un aviso de que no hay espacios disponibles.
+      </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <button class="btn btn-nv btn-sm" onclick="setRecepcionSolicitudes(true)">✓ Abrir recepción</button>
+        <button class="btn btn-gh btn-sm" onclick="setRecepcionSolicitudes(false)" style="border-color:var(--err,#c0392b);color:var(--err,#c0392b)">✕ Cerrar recepción</button>
+        <span id="recepcion-result" style="font-size:12px;color:#777"></span>
+      </div>
+    </div>
+
+    <div class="cfg-step">
+      <div class="cfg-step-title"><span class="cfg-num">1</span>Google Sheets</div>
+      <div class="fg" style="grid-template-columns:repeat(6,1fr);gap:10px 14px">
+        <div class="ff c6"><label class="lbl">Sheet ID</label><input id="cfg-sheet-id" placeholder="1_L7hz3..."></div>
+        <div class="ff c6"><label class="lbl">Anthropic API Key (documentos, opcional)</label><input id="cfg-anthropic-key" type="password" placeholder="sk-ant-..."></div>
+      </div>
+      <div style="font-size:10.5px;color:var(--g400);margin-top:6px">API Key y OAuth Client ID son fijos por la aplicación y no requieren configuración manual.</div>
+      <!-- Hidden legacy fields kept for guardarConfig() compatibility -->
+      <input type="hidden" id="cfg-api-key">
+      <input type="hidden" id="cfg-oauth-id">
+
+      <!-- ── DIAGNÓSTICO DE CUBÍCULO (debug visual) ── -->
+      <div style="margin-top:24px;border-top:1px solid var(--g100);padding-top:18px">
+        <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:4px">Diagnóstico de Cubículo</div>
+        <div style="font-size:10.5px;color:var(--g400);margin-bottom:10px">
+          Muestra el estado interno real del cubículo: qué registros lo ocupan, cuántas filas
+          tiene cada uno, y qué valores de Entregada/Terminada/Liberada se están leyendo.
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:10px">
+          <input id="diag-cub" placeholder="ej. 7.5" style="font-family:var(--mono);width:120px">
+          <button class="btn btn-nv btn-sm" onclick="diagnosticarCubiculo()">Diagnosticar</button>
+        </div>
+        <pre id="diag-cub-result" style="font-size:11px;background:var(--g50);padding:10px;border-radius:6px;overflow:auto;max-height:400px;white-space:pre-wrap"></pre>
+      </div>
+
+      <!-- ── LIMPIEZA DE FILAS DUPLICADAS POR RESOLUCIÓN ── -->
+      <div style="margin-top:24px;border-top:1px solid var(--g100);padding-top:18px">
+        <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:4px">Limpieza de Filas Duplicadas por Resolución</div>
+        <div style="font-size:10.5px;color:var(--g400);margin-bottom:10px">
+          Para una Resolución específica, detecta filas con combinación idéntica de
+          Especie + Patógeno + Análisis y conserva solo UNA copia de cada una (la más reciente),
+          eliminando el resto.
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:end;margin-bottom:10px">
+          <div class="ff c1"><label class="lbl">N° Resolución</label><input id="dup-res" placeholder="ej. 942" style="font-family:var(--mono)"></div>
+          <div class="ff c1"><label class="lbl">Año</label><input id="dup-anio" placeholder="ej. 2026" style="font-family:var(--mono)"></div>
+          <div class="ff c2"><button class="btn btn-nv btn-sm" onclick="escanearDuplicadosResolucion()" style="width:100%;justify-content:center">Escanear</button></div>
+        </div>
+        <div id="dup-scan-result" style="font-size:11.5px"></div>
+      </div>
+
+      <!-- ── LIMPIEZA DE FECHAS CORRUPTAS (Date.toString() en el Sheet) ── -->
+      <div style="margin-top:24px;border-top:1px solid var(--g100);padding-top:18px">
+        <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:4px">Limpieza de Fechas Corruptas</div>
+        <div style="font-size:10.5px;color:var(--g400);margin-bottom:10px">
+          Detecta y corrige celdas de fecha guardadas en formato texto JavaScript
+          (ej. "Sat Aug 15 2020 00:00:45 GMT-0400...") convirtiéndolas a DD-MM-YYYY,
+          en cualquier columna de fecha de la pestaña Detalle. No borra información, solo reformatea.
+        </div>
+        <button class="btn btn-nv btn-sm" onclick="escanearFechasCorruptas()">Escanear Fechas Corruptas</button>
+        <div id="fechas-scan-result" style="margin-top:10px;font-size:11.5px"></div>
+      </div>
+
+      <!-- ── GENERADOR DE HASH PARA RECUPERACIÓN DE CLAVES ── -->
+      <div style="margin-top:24px;border-top:1px solid var(--g100);padding-top:18px">
+        <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:4px">Generador de Hash de Clave</div>
+        <div style="font-size:10.5px;color:var(--g400);margin-bottom:10px">
+          Use esto para crear o recuperar la clave de cualquier usuario. Escriba la clave nueva,
+          copie el hash generado, y péguelo en la columna <strong>Hash_Clave</strong> de la pestaña
+          <strong>Usuarios</strong> del Google Sheet, en la fila del usuario correspondiente.
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:end">
+          <div class="ff c3"><label class="lbl">Nueva clave</label>
+            <input id="hashgen-pass" type="password" placeholder="Mínimo 6 caracteres" oninput="genHashLive()"></div>
+          <div class="ff c1"><button class="btn btn-gh btn-sm" onclick="toggleHashVis()" id="hashgen-toggle" style="width:100%;justify-content:center">👁 Ver</button></div>
+          <div class="ff c2"><button class="btn btn-nv btn-sm" onclick="copyHashResult()" style="width:100%;justify-content:center">Copiar Hash</button></div>
+        </div>
+        <div style="margin-top:10px">
+          <label class="lbl">Hash SHA-256 resultante</label>
+          <input id="hashgen-result" readonly style="font-family:var(--mono);font-size:11px;width:100%;
+            background:var(--g50);color:var(--g600);padding:8px 10px;border-radius:6px;border:1px solid var(--g200)">
+        </div>
+        <div id="hashgen-copied" style="display:none;font-size:10.5px;color:var(--ok);margin-top:4px">✓ Copiado al portapapeles</div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button class="btn btn-nv btn-sm" onclick="guardarConfig()">Guardar configuracion</button>
+        <button class="btn btn-gh btn-sm" onclick="testConexion()">Probar conexion</button>
+        <button class="btn btn-gh btn-sm" onclick="conectarGSheets()">Conectar con Google</button>
+      </div>
+      <div id="cfg-result" style="margin-top:10px;font-size:12px"></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<!-- RIGHT TIMELINE -->
+<div class="timeline" id="timeline">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--g100)">
+  <div class="tl-title" style="margin:0;border:none;padding:0">Seguimiento</div>
+  <button onclick="toggleTimeline()" id="tl-collapse-btn" title="Colapsar/expandir"
+    style="background:none;border:1px solid var(--g200);border-radius:4px;cursor:pointer;
+    font-size:11px;color:var(--g400);padding:2px 7px;transition:all .12s">&rsaquo;&rsaquo;</button>
+</div>
+  <div id="tl-body"></div>
+</div>
+
+</div><!-- /body-wrap -->
+</div><!-- /app -->
+<datalist id="pi-dl"></datalist>
+
+<datalist id="esp-dl">
+  <option value="Actinidia arguta">
+  <option value="Actinidia chinensis">
+  <option value="Actinidia deliciosa">
+  <option value="Actinidia spp.">
+  <option value="Castanea crenata">
+  <option value="Castanea sativa">
+  <option value="Citrus reticulata">
+  <option value="Citrus sinensis">
+  <option value="Citrus spp.">
+  <option value="Corylus avellana">
+  <option value="Cydonia oblonga">
+  <option value="Diospyros kaki">
+  <option value="Ficus carica">
+  <option value="Fortunella spp.">
+  <option value="Fragaria x ananassa">
+  <option value="Juglans hindsii">
+  <option value="Juglans major">
+  <option value="Juglans nigra">
+  <option value="Juglans regia">
+  <option value="Juglans spp.">
+  <option value="Litchi cinensis">
+  <option value="Malus domestica">
+  <option value="Malus spp.">
+  <option value="Olea europaea subsp. europaea">
+  <option value="Opuntia ficus-indica">
+  <option value="Persea americana">
+  <option value="Pistacia spp.">
+  <option value="Poncirus trifoliata">
+  <option value="Prunus armeniaca">
+  <option value="Prunus avium">
+  <option value="Prunus cerasifera">
+  <option value="Prunus cerasus">
+  <option value="Prunus davidiana">
+  <option value="Prunus domestica">
+  <option value="Prunus dulcis">
+  <option value="Prunus fruticosa">
+  <option value="Prunus insititia">
+  <option value="Prunus mahaleb">
+  <option value="Prunus persica">
+  <option value="Prunus persica var. nucipersica">
+  <option value="Prunus spp.">
+  <option value="Prunus salicina">
+  <option value="Prunus serotina">
+  <option value="Prunus serrulata">
+  <option value="Prunus spinosa">
+  <option value="Punica granatum">
+  <option value="Pyrus communis">
+  <option value="Pyrus spp.">
+  <option value="Ribes spp.">
+  <option value="Rubus fruticosus">
+  <option value="Rubus idaeus">
+  <option value="Rubus occidentalis">
+  <option value="Vaccinium corymbosum">
+  <option value="Vaccinium spp.">
+  <option value="Vitis spp.">
+</datalist>
+
+</div></body></html>

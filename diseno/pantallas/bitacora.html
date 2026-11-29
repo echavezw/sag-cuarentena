@@ -1,0 +1,35 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../estilos.css"><style>.stage{display:block!important}</style></head><body><div class="content">
+<div class="stage" id="stage-bitacora">
+  <div class="sec-h">
+    <div class="sec-n">B</div>
+    <div>
+      <div class="sec-t">Bitácora de Manejo</div>
+      <div class="sec-s" id="bit-subt">Seleccione una cuarentena activa</div>
+    </div>
+    <div class="sec-actions">
+      <button class="btn btn-gh btn-sm" onclick="cargarBitacora(true)">Actualizar</button>
+      <button class="btn btn-gd btn-sm" onclick="abrirDrawerBitacora()">+ Registrar Actividad</button>
+    </div>
+  </div>
+  <div class="tab-body" style="border-radius:0 0 var(--r) var(--r);padding:14px">
+
+    <div id="bit-stats" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px"></div>
+
+    <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap" id="bit-filtros">
+      <span class="bit-chip sel" data-tipo="" onclick="filtrarBitacora(this)">Todos</span>
+      <span class="bit-chip" data-tipo="Riego" onclick="filtrarBitacora(this)">Riego</span>
+      <span class="bit-chip" data-tipo="Pesticida" onclick="filtrarBitacora(this)">Pesticida</span>
+      <span class="bit-chip" data-tipo="Injertación" onclick="filtrarBitacora(this)">Injertación</span>
+      <span class="bit-chip" data-tipo="Muestreo" onclick="filtrarBitacora(this)">Muestreo</span>
+      <span class="bit-chip" data-tipo="Observación" onclick="filtrarBitacora(this)">Observación</span>
+      <span class="bit-chip" data-tipo="Traslado" onclick="filtrarBitacora(this)">Traslado</span>
+    </div>
+
+    <div id="bit-timeline"><div style="padding:20px;text-align:center;color:var(--g400)">Sin actividades registradas todavía.</div></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     PROPUESTAS DE VOZ (bitacora_voz.html)
+════════════════════════════════════ -->
+</div></body></html>
