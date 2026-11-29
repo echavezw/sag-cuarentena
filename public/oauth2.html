@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autenticación con Google — ECA</title>
+<style>
+  body{font-family:system-ui,"Segoe UI",sans-serif;color:#0F172A;margin:0;padding:28px;background:#f6f8fa;text-align:center}
+  p{font-size:14px;margin:10px 0}
+  .ok{color:#15803d;font-weight:600}
+  .err{color:#ef3f44;font-weight:600}
+</style>
+</head>
+<body>
+<p id="m">Procesando la respuesta de Google…</p>
+<script>
+(function(){
+  function parse(s){
+    var o = {};
+    String(s||'').replace(/^[#?]/,'').split('&').forEach(function(kv){
+      var i = kv.indexOf('=');
+      if(i > 0) { try { o[decodeURIComponent(kv.slice(0,i))] = decodeURIComponent(kv.slice(i+1).replace(/\+/g,' ')); } catch(e){} }
+    });
+    return o;
+  }
+  var h = parse(location.hash), q = parse(location.search);
+  var r = {
+    token:   h.access_token || '',
+    expires: parseInt(h.expires_in || '0', 10) || 0,
+    scope:   h.scope || '',
+    state:   h.state || q.state || '',
+    error:   h.error || q.error || '',
+    t:       Date.now()
+  };
+  // localStorage es la vía principal: no depende de window.opener ni de poder
+  // consultar si esta ventana sigue abierta, que es justo lo que falla con la
+  // biblioteca de Google en este entorno. postMessage queda como atajo.
+  try { localStorage.setItem('eca_oauth_resp', JSON.stringify(r)); } catch(e){}
+  try { if(window.opener) window.opener.postMessage({ eca_oauth: r }, location.origin); } catch(e){}
+  var m = document.getElementById('m');
+  if(r.token){
+    m.className = 'ok';
+    m.textContent = 'Autenticación correcta. Esta ventana se cierra sola.';
+  } else {
+    m.className = 'err';
+    m.textContent = 'No se pudo completar la autenticación' + (r.error ? ' (' + r.error + ')' : '') + '. Cierre esta ventana e intente de nuevo.';
+  }
+  setTimeout(function(){ try { window.close(); } catch(e){} }, r.token ? 400 : 6000);
+})();
+</script>
+</body>
+</html>

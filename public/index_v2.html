@@ -1,0 +1,2217 @@
+<!DOCTYPE html><!-- SAG-ECA v2.0 -->
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
+<meta http-equiv="Pragma" content="no-cache"/>
+<meta http-equiv="Expires" content="0"/>
+<title>SAG · Cuarentena Vegetal ECA</title>
+<meta name="author" content="Eduardo Chávez Weisser"/>
+<!-- Base de Datos ECA v2 · concepción, diseño y desarrollo: Eduardo Chávez Weisser · 2025 · ECW-BDECA-2025 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="css/base.css?v=20261118f">
+
+<link rel="stylesheet" href="css/ajustes-sidebar.css?v=2026111222">
+<!-- ═══ INICIO v3a ═══ -->
+<link rel="stylesheet" href="css/inicio.css?v=2026111222">
+<!-- ═══ TEMA INSTITUCIONAL (solo estético — borrar este bloque para volver al diseño anterior) ═══ -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tema-institucional.css?v=2026111222" id="tema-institucional">
+<link rel="stylesheet" href="css/resumen-estado.css?v=2026111222" id="eca-resumen-estado">
+<link rel="stylesheet" href="css/requisitos-presencia.css?v=2026111222">
+<link rel="stylesheet" href="css/historial-completo.css?v=20261117i">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L2 12V2h10l8.6 8.6a2 2 0 010 2.8zM7 7h.01"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol><symbol id="i-file-in" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8zM14 2v6h6M12 11v6M9 14l3 3 3-3"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 7v6h6M21 17a9 9 0 00-15-6.7L3 13"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></symbol><symbol id="i-clip" viewBox="0 0 24 24"><path d="M21.4 11.1l-9.2 9.2a6 6 0 01-8.5-8.5l9.2-9.2a4 4 0 015.7 5.7l-9.2 9.2a2 2 0 01-2.8-2.8l8.5-8.5"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M17.9 17.9A10 10 0 0112 19c-6.5 0-10-7-10-7a18 18 0 015-5.9M9.9 4.2A9 9 0 0112 4c6.5 0 10 7 10 7a18 18 0 01-2.2 3.2M14.1 14.1a3 3 0 01-4.2-4.2M1 1l22 22"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M17 3a2.8 2.8 0 014 4L7.5 20.5 2 22l1.5-5.5z"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8zM14 2v6h6M16 13H8M16 17H8"/></symbol><symbol id="i-thermo" viewBox="0 0 24 24"><path d="M14 14.8V4a2 2 0 00-4 0v10.8a4 4 0 104 0z"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-2.6-6.4M21 3v6h-6"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0zM12 9v4M12 17h.01"/></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2zM17 21v-8H7v8M7 3v5h8"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v2a7 7 0 01-14 0v-2M12 19v3"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 003.4 0"/></symbol><symbol id="i-unlock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 019.9-1"/></symbol><symbol id="i-chev-d" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol><symbol id="i-grip" viewBox="0 0 24 24"><path d="M9 5h.01M15 5h.01M9 12h.01M15 12h.01M9 19h.01M15 19h.01" stroke-width="3"/></symbol><symbol id="i-chev-u" viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></symbol><symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M9 10h12"/></symbol></svg>
+<!-- ════════════════════════════════════
+     MODAL GENÉRICO (ficha resumen, etc.)
+════════════════════════════════════ -->
+<div id="generic-modal-overlay" style="display:none;
+  position:fixed;inset:0;z-index:9998;background:rgba(10,22,40,.35);
+  font-family:var(--font);pointer-events:none">
+  <div id="generic-modal-window" style="position:absolute;background:#fff;border-radius:10px;
+    box-shadow:var(--sh2);display:flex;flex-direction:column;
+    pointer-events:auto;min-width:340px;min-height:200px">
+    <div id="generic-modal-titlebar" class="win-h">
+      <div><div class="win-t" id="generic-modal-title"></div><div class="win-s" id="generic-modal-sub" style="display:none"></div></div>
+      <button type="button" class="win-x" onclick="cerrarModal()" aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div id="generic-modal-content" class="win-b"></div>
+    <div id="generic-modal-foot" class="win-f" style="display:none"></div>
+    <div id="generic-modal-resize-handle" title="Arrastrar para redimensionar"
+      style="position:absolute;right:0;bottom:0;width:18px;height:18px;cursor:nwse-resize;
+        background:linear-gradient(135deg, transparent 50%, var(--g300) 50%);
+        border-radius:0 0 10px 0"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     LOGIN SCREEN
+════════════════════════════════════ -->
+<div id="login-screen" style="position:fixed;inset:0;z-index:9999;background:#005691;
+  display:flex;align-items:center;justify-content:center;font-family:var(--font)">
+  <div style="background:#fff;border-radius:10px;padding:36px 40px;width:340px;
+    box-shadow:var(--sh2)">
+    <div style="text-align:center;margin-bottom:24px">
+      <div style="width:64px;height:58px;border-radius:8px;overflow:hidden;
+        display:flex;align-items:center;justify-content:center;margin:0 auto 12px;background:#fff">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABtCAYAAABqf6X6AAAa1UlEQVR42u2deXQdxZ3vP1W93E3bvbIsyfIi27Il22AbbwwBDDZL2EMwhH1eEsg2geCEByFh8sKETDJ5IeElGQi8IQszQyALS8hmwKw2mxd5wQbvtixZtmStV3ftpWr+aNmWHUOAJAdj+nuOzj3dt6q7VJ+uX/1+v6p7WnDdIs37WoIXN/+cmbl2stJG8j7/d/7GkmEXhID/irEV/IU6igBLAaYUSCHQGrQGKULM75XMv+mIFaA8hSr6YEoiMROtwSl6YBnvweMrg0ZB8KQpdaChcvDZVir4bug/IYc890PrfVABG1IgBHiOYmQqxoJp1XRnXT510kjqyqP8yx+38MAruzAiBq6vkUKg9N/ZGRICPTAArhfME6aJiMcDeJ6HzuaCYtEIRCIBRMMAx0Hn8qBVMMFEbEQ0+sEG7Bc88BR2zOKFhXMYOyzO9u48YytjANx0+lgeWrkbd8DBSFj4bjDC/27SGjwP+4zTMKdPRzsO/trXcJuboVBEDBtG5JKLQAi8VWvwN2yEWAydzSFrq4mcMhdZNwLV3YO3YiX+lq0fHMBDR5/QILTmgpm11JVYlJXYjB0Wx/M1YytjwRyMpjRq8vOrj2VTR5bt3Xl29hZ4YXMPWor9XpgQAqX038Qs60yW2A3XEb3yMlTnXoRtwTlnkf7HT6K6urEvupDYF64DwH3mWTI334qQEnNyEyV3fhdRXo7atQtZXY0arHfUAxZicDpyfYQlkULgZ12+fN4EPjN3FA83dzAmFcX1NZYh8LVGIlAaymImV8weAcCDK3aTd33a+gps25tDASiN9jXYRnCfv8YJ8H1EIk7k4o/irVhJ+rKrEVVVyNpqdDYLUmKfOhfnj4vQhQL2GachShPoXIH4zTeCZZO+8n/hb96CHD4cUVYKvg+mefBcfbR50drTSAHTRpWhiz5CgDAEl82qwZCCumQEX2k8pXB8hSGCedmUgp6sS3/ew/U1Z00exuWzRjB+eBzVnefE8UkeumY6ZxxTRdQQaKV59063DkZwoYD/xgbMWTOJf+VmZG0NakcLKIVIJjGOmYLXvBpvzWuI0lJkbS0yWYHR1IjzxJP4a9chYjH8lp14r60fdNTenwmUvwhYEJjhkojBJVOrefyzM/in+fV4/UW04/Pkhm5GVUQZURbhnGOH4/qanT0FNnVmWd2WZumWXspjJlnHxzIEybjFG7szrNjSy4JTx/CTK49hztgKvndxE3HboNQ20Eq/u9EyWEVISe5f/w33+SVEr/k45Y/8ktjnP4fu78ec1ISwbdwlS/GWLQelMKdN3T9CdXcPoDGmTKbkzu+SuP3ryJEj0UUX3ofhnvmXrZ5A+4q68gh3LGjCMgRnNFZSGTf5TfMevvboRtp6C0yrK+XHz7Vw3vRqLppezQ+ebWHTnizTRpZyUkOSC+9tpj4ZZXhphO88tQ3TkHzpzHEkIgbbu3Js2Zsnbkluv6iRl7f389MXW/HfjbnWGiIR/G07yHzpZoz60cQWfoHoNR/H+dMijKZGAGILrwdDgpSYs2fiPPEUCIGsHo52PSgUECUl2KfPx33+BfzNWyAaed+ZafmXB4UGISh6mjue2s6WvTkmVCc4uSGFqzSuhh8+volrfrSch57ZwcJfv0HOUVw1ZwSpEovTm4axdGsv27vyNNWUMLEmQXnCpqe/wBk/WMZAwePkhhQ7unO4ChqrSzizqZLpo8vRro/xTkeNEOC6WCccj6wbgbtyFe6SF4Ovysowj5uO2tuFqChHlJWhOvdiTj0WCkW8deux5s/DPPYY3BeWkr/jzmD+Vep9m5Iz386AQAp29OX5wWMbqUhY3HZuA89t7GZsKs6Wln4uPmUMdRURNu/NsX5nmq//bjM/umwyVx9fR1/B5f6X2nhm4WwqEzY9WZeO3jz1w0u454op9OY82voKgECgSUQMZowu49jaElbs7Ee9kzEsBCgfbIv4128NAO5owWiciPvqMlR3D9aJJ1C49z/I3fH/QED85huJXvtJjCmTyH3z25Tedy9lv3ogcLLqRoA00IUiCHl0Aj4QfQjMqjj/d9FWThqf5OSGFKm4xYThcS6ZWcsjK9q5/uTRDCuL8MTre/nvV9uRwN6sw4IZtYBgza4BoqakpiTCSQ1J5jdWYsog7JoyooRLjqvBFILKEhtDQGWJTXfGQUjx9jDrwNrg+WSu/yLWKXMxRtRSfPz3OL/7AyKZJH/XPbjPL0GOqAUNztPPBgB9H3/TFgY+cS3W/HkYdSNwnn0e75Vl+Nu2IWLR92VGS7zd5UIhBBLw+wr86xVT+OpZ4wEYKHjcu6QVX2uEEJRFDHwNOdfHcxVFX5GwDZIJm71Zh2l1pZTHTMZVxqmIW0RNiUazoSPLhKoEliHoHHD46Yut/NeK3bzeNoC0jbfIfL3JcqHrovN5UBpMA1FSEjhRAwOIRCJwqmAwq5VFRGMQi0KhMFhPBaM2GkFEIgfHin8plny/jWApBcpV+Epx58ensnB+Pa4fhDM7ewv8af1ePjt3NLvTRXwNCiiJmsRLDQqeT94JQDuuouD4nDC2gmTcGoJIMLmmJOhvpRlealNXEcX4a5ZDTBORTB7INysFnhec2zcSPS+4fyoVzLW+D9HowanJobnoogO29abxN1ofcfGyfFtwiz7JqMHvr5vFwvn1gytEQYzbMDzBP/5DHZ4K5k9pCGxT0ryzH601/uB5T2milmTuhBTJuEXHgHNgjh+McJQGQwgKrqK5NU11WSQ4+S4SHiIaPeAgWRbYFnLUyAPnfB9RXoasrg7ADQLWmcz+h2HfA7C/L8aMCvLVQ021EEF8HY0iyssPPExHSEgl/5JZVgWPUckoz934D5x7TBDn+lqjNCx6vYsb/vs1mlvTnHtMFVpDe1+B6lKbVNxiZEWUaXWlZAoee/qLlEVMmlvTfP+JbTTv7A8G1yBhpYJEihBgm4Kvnj2eyoT1ztOUjoOsraHsof/CmNyEfd45lN1/HzKZxJwxAwoFiEbRxSKypgZjUhM6l0WUlSKqhmGffRa6UAhGomkGCw9KIRIJzNmzAyuwb3FCqSDO6E9jnXUm0UsvRvf0IEpKgmscAZDNt0pw4CtqyiM8uXAOTdUJfBWkIQHyruKmRzawbmM3JGyumFVLVYlNtujzqxXtHDeqnHTB46FlnVSV2YyqjCO1ZtH6vdz5+GZuvbiJMyYNQw72wcbOLGNSMVxfUxEzsQyJEOKdd5KvELEY2BGs6dMRNdWgwWhqRKaSRC77GMYxU9CdnfitbWAYxL9yM6q3DzIZIlddjs5ksE4+ERGN4ix+msgF5+GtXIVIJTGnTSWy4KOojk7yP74XDEn8n2/BGDsWb/UaIldfifWhE3D+9ATOU4uDuf89dM7km/kKKM0Vs2r51kcbaapO4Poax1fsSRd5ZXsfH/7Rcta1pjGTUcZUxXl+Sw9FTzGsxOb6efVkiz63PLqRmz88jhMbUlTGLboyDmc0DeOWi5q49sRR5B0fMRhgViZsvvrYJvaki8H06CvMd5ohFIDyEckKvFWrMWfPRNg2fstOcF2MMaMxp0wOvOiaGkRZGUb9GFRrG7K8DL+1Dfe5FxBSYoytR+1qxzp+Dqqvn+Ijj2GMG0fk8kspPv47ZGUKY9xYjIYGREmCwi8eQo4ehT3/VPzt2wNzrvSRaaIFAu0pmmpLmDm6PBjqhqA357E7XeSKn69hybq92HELL+8xb0KKEeVROjMOWcdnS2eW1t48p0xI8cuVuxkoePTkXKQhSBd95jemKI2alEbNwD9RmupSm9f3ZHhweTsAjq95V8+91gg7grd+PSKRQO3Zg+rsBClR3T2ovj7I5VDpNORy6EwGf9euIF3peUEqszKFzhfQxSL+hk3odBqUQqfTeC+/gn3eOWghULt3o9rbEdEY9tln4m/fjr9lG6KkBH/NawjLfM8Bv3mYpCFiSQzH5yefmMZls2pZ2ZrGEoLTfrScdM5FmpJCf5Hrzx7PZbNqWbq1l+rSCAXXxzLk/pBnRHmErOOzq7fAh8YnufW3m/jegkbqK+PkHJ+GqjhCwGNrOrnt95t56aYTyBR9PvOLdTy+eg/SNt9+mKRVsIBfKAQeXDSKsKwgASKN/V6x9n1wXUQshhxZh06n8VvbMCdOQHX3gOMgx45Fbd8OhoEuFBDxODqdxmiciOruHsxbg6waBokEqrUNpMRoGI9q343u7w+csvfQq5ZvZe4cT5FzfKQAX2s+c/9aNnVmWTC9GqcrT6HgQcTgD2s7qUrYTBgeJ+f6QV1fkSkEoDOOj+MrTm+qxBCwfHM3X3l8M3UVESYMjwPBHq5zj6miImayJ11EShgoegxmSt+ZozUwgDFhAvYZp0OxiO7tQ3XuRe3di+rvx9/Vjqyuxpw2FdXZifvKMvztOxCWhbduPbqQxzx+Nt7y5eh8HtXTE8TVvb2gNd7KZlRLK9px0PkCak9HkKse3GjgrV6D7usLct3vcchkMOeq2w7rfUmByrjcfMFETm1IseDulSzf0c/aXRmuPWkUMyckyTg+HTmX7r4iL27rZWxlHEsKUgmLRMQknXcZnYohtMZxFRs6stz48AaKvmZnXwGBoCRiMjIZZU+6SEXMwteQKXiMGxbn7hda6UwXEcZb7XYWXNOzmhHuAK4wEDLIRceu/ST2xRfiLlkKloU1fx4ymURYFub0aci6WsjlQCsi554NSiMiNiIWx2ycQOSC89GZLNHPfQa1NTC7RKLB3Dt6NEZTI0ZVFebkSUFue4hDKGz7iAmTDjtJ7ItxfaDo+vzwuRZeWdUB1Qk2dmS45D9WccO8MXz6pFFMrE7QWFPC+vYBVu7s598X70B5mgWzaqmvjPGHtZ08vLydOQ0pLj6umsU3zKEuGeXnL7XxzIYuassiCODcu1fQVF2CcBVXnjgS25S0p4uYlvH289GDCw2ypgatfNxnn8c89hhkXR1G4wR0egA8D7W3C1wX6uuxzz8Xb2Uz5uQmjPox+DtaggWJHS3IyhSyahhGfT3WCcfjrliJddKJiFQKd9GTaM8lcukliFSS4oO/QiQrDiQ8jtREhxBB1qrQX0RLwSs7+imPmVw4bwxPXzeLiXWl4AWB/CUzapg6spRn3+hi8RtdXDFrBD+5eio/vHwKj67u4LuLtrI7XeSXn5vB3ZdPZlJtCQ8372bVzn4WnlbP/Z+YhmUIjv+3l5g+qpwb5o1hd8ahK+Pw6vY+unvzeBkH5eu3t5ojBbpQwGxqxJwyGVk9HHPmDCBwvPI/vhcRi+EsegK/pQVZNwJRVoqz+GlUTy8ilQqyWoaBGFaJ6uhE7+3C39m6/zuRiKP7+nCXLcOaexKqbReypjoAewTqIBMthUAXPaaMKuPms8ezom2ArozDguk11FZEWb2zn0uOq+Ezp4xmdn0FA0Wf7z21nZUtaeoqopw5eRg/e7mNF7f0ctflk/nC/LFMGJ7gO4u2MbGmhKl1pSxat5elW/to7S0wKhXDMg0uOq6a0ckor7VnqElGuf/VXVimpD/vcdO5E3i1pR+n6CMM8dYmWpoI18EYNxb3+SU4v/1dMAJra9G5LGZDA96ataiODgQCv60N1dJKdMFH8datR1ZVIUsSuIufQaSS+DtaMMaODZwlpZDV1bgvv4Lu7kFt244xsg5dLOKtaA6uaVlHeC5aBxvkPnXCSMpjFjFb0tVfJBExGF+VIFPwgkUFKdjZk6foK26YX8/ejMuatjSr2tKMqYzx8sYetnflqYhZrG5NY6FJ2AZv7MkyYXiCT0+qpCvj8vruDABRU5J3fVIJi2PrSik4Pnc9vYM545OMq4zx8TkjuOeZFhQC/63M9WDGyXl+STAnWhaFn/yM6KevRQ6vwm9to/jwo4jyCtSu3WgVmFP3ycUgwFu9ZnCnvsRdtgJhmWSbVyNsC+e55w9+rGyb/L33HZh3Y7EjcrVpf5gkhUAVPW7/SCOXz6rlUw+uZ/mWHirLI3zrgomMTEZJxi1aewts7siyoycA2JVzqE/FmDWmnI4Bh5KIQSphsae/SCJikopbRC3Jrr4CEVOSLnis2NFPd86lPGqSLfpMG1lKbUWUhqo4O7pybO7IsvDhDZSYksuOr2Ph/DHc8tgmHlnRjhGz8A9KIBxmNWm/g6NBSHQ+H6QP0+lgJWlfrnjopvj9GZ7DLD/qw7jySh3YIK/1EbvT46A4WAARIWioinPrWeMZmYzg+ZrnN/Xw5MZuXt7cwxvfOIWC6/PE613MGlPOI6s7uOvpHQhLctnMWlxX0ZUpMrmujOvmjWHhr14nZki0DBYSHl3aSk1dKZ89eTTzJ6ZYvLGbG08fy6OrO/j4/29mwQkjmT26nHkTU2Qcn3XtGb71p630FT2Kh80MvY1fFw4uCPzZQsEHQOYhuQ0KSrNu1wCX372C+lFlXDy9mjv+uDXYqK40Dyxr5/OnjOa4UWXUV8b49kcmMrkmQSph43iK05oq+c2qPXSkHSZVJ5DAP5/bgNKalu4CH5k6HNOQXDqrlo0dWeY2pPB8zYMrdoNp8PCr7Sx6o4v+vMedz+ygkHUgYgau/buNPPaNwA8Y3DfNZMnBLa++G6yWGIO/K1K+xjAEDcPiOJ6ic6DIvIYUC2bU0Nya5j9fbqOi1MZ3FTXJKP9ydgNX/edaqssi7EkXKbck/3RqPZYheLh5DyvbBhg7LEbBVWzryiGkQA6uPvhFH0yBYUiU1m9hAcPfB7/rHR2HTlH75Q5uQjMEFPwgqS6AqHkgwb5v7grSYEFZpaHo78ukgC33h1zCkn/2GzD021lrCAG/6x0dhxs1AhC2Eey21CCHrNkqpRHG0P1Twb7XIBMVQJa2cXD5weNDp1cdcvr7A36TNQj0kN73DyFzODAHldc6BHlELDaECgGHCgGHCgGHCgGHCgGHCgGHgEOFgEOFgEOFgEOFgEOFgEOFgEOFgEPAoULAoULAoULAoULAoULAoULAIeBQIeBQIeBQIeBQIeBQIeBQIeAQcKgQcKgQcKgQcKgQcKgQcKgQcKgQcAg4VAg4VAg4VAg4VAg4VAg4VAg4BBwqBBwqBBwqBBwqBBwqBBwqBBwCDhUCDhUCDhUCDhUCDhUCDhUCDhUCDgGHCgEfyRIieOO3EMGr2IU4fJlDzwvx92vPW8mQB7f1zdr7DttoHrVwPQ+dy4Ftg+Mi4jEwzYNfiuy6wbFtgz/4XmPXDR6MfR2t9YE3iO87HtrJ+94qLuXBx/vBGUFbXBdhWUOuow56ObLuT4Npge8F5aQM6ppmcE2lwPNBCrTvB2X23XdfGz8QI3gQrigtJfGNr1N63z2U3PldZFUVuB56YACdz6MHMkSvuoLIxxag2tr2V4/feguyfvRgmQF0oRhcs+igs1l0oQCOgx7IoDOZ/cD0wMCB4yFwVftuzOlTid/0RXSxiHYcdH//4Eu1B8t6HrHPfprSn9xL6V0/wJjURPzmGzEaxqM696ILBYyJE4h98XqMSY0kbr0FPG//g6ELhTcd1ebRCFjn8yS+/U1EeRn5O+5E1o9BFwugFPZp89G5HM6Ti5GjRyEryvHPPANv82aEHcHf0YLu6UPEYlinzsXfth21eSuyfjQylUTn8uhMFllXC0rjrWwGwD71FLTj4C5bjohGB0ech33qXKy5J2NMmIDOZrFmz0KOHIm79EXwfXQmQ+RjFxP52AKyX/kaYvhwdC6HMakJq3MvIpHAW7M2+Fz/BrIiiXnsMYGlicWwzz8HtaMFb+MmRCz6Z2/aNo/G0SuTSYzJk8j+7y/jbdiITKfRvX3EbvoSxsg6RDKJKC1BdXRiNE4kcvFFREyT/N33Ern0YryXXyH6xS+gHYfoVZeT+873iH3hOlA+zmOPE73mE3jNq7DmnUL2/3wDc1Ij5pzZYJoYExso3P8AALEbPo85bSo6l0N392DNnkX8q1/G37IV+7R5ZL7yteChm3sSxd/+Hmfx04jKSoSvQGuMhvHYZ52J88ST6P409nnnkL/3PnS+gNaaktu+hk6nMa6+ktx3v4+3eg0iHj9omjgqnSyNRohgrpI1NZT+4PtELlmANWc22du+SeGBh7DPPw8RieC+9DIDN3wJ49hj0Lkselc7cvw4zOlT8bduQ2dzGOPGghDk77oH57kXEJEI2du/jffSK5gzpmPNO5Xcd+6gcO99RM47F9CIaAT79NPI3f4tig88CAKsk04Ez8PfuhVZW4usKA/mZwRIEczJSqGVD7ZN/r6fUvjFQxiTJ+E2rwLfRxgGFPLI4cMxZ84I2pjJYIwff8CnOGrnYK3BNNE9vXjrXyd+05dACFQmA7EYqr8fa+5JWDOmozo6wDAwGidin3EaFIuQyyGGVaLTA+hcHiIRig/9Gq95NbIyiYjHEbEYIh5DlJUiSksDQH39WCeegDlnFqqrG5RGuy46ncY68UOY06YhEglUezsilcTf3kLhZ/cHc6dl4S5ZSuQj52N/+HQil16Cedx0EAJRURHc0zSDz5IS0BpZWwOmgc4MIKIRCr/6Dd7K5gNTw1AfjzlX3fY+t8tc07OaEe4ArjAQgDAMvOUrMJsaiZx/LmrnToq/fgR/3XoiF16AMCT5u+4BNLKiAnPOLIr3/Qxv42bM8eNwX1iCt+517LknI+tq8VatQSTi+GtfQ/enkTU1uEtfQg4bht+yE+dPi4h85AJkaQn5f78bslkA/G3bsc85CwH4GzdRfOS3yKoqrJkz0MUi/qrViHgc//UNCNPEvvACZCqFt3wFIhLFe+01hNJox8F/YyMiWYHzxFMYx05B7enAWfwM9rxTMepG4K1ei+rvD0b4Qb1z3SL9fgf84uafMzPXTlbaSPThw6RYFO37wShXCmHboIPOY7BTRCyGzuUQ0Si6WNwfFgnTRHteUEdKdD4flC0WEYaBVgp8FZhmw4SIHRiUQiFwerQCaSAiNjqbCz49DxGLHTA+mUwQErku2JHgvrYVmOzBsEg7DsKy0U7xsG3Esv4sXDo64+BBUy0qyoMOHnQ89kEdGs+KSOTAOaUQiUTwGY8fVHZ/Xa0PlInFguOhcfGQmDQAqIEDMbMoKw3qRCIHmVNRXh4cD72vUmAYwb2HtElYh2/j4WLhoxPwvo72B//hfUmMfR0wtCMOPbev0/d9Hq7OoWUO/f7Qchym7qHl36yNQ8EdWvfNrhXmosNcdKijRP8DAp1m17YxdrQAAAAASUVORK5CYII=" alt="SAG" style="width:100%;height:100%;object-fit:contain">
+      </div>
+      <div style="font-size:15px;font-weight:600;color:#0F172A;line-height:1.4;text-align:center">Base de Datos<br>Estación de Cuarentena Agrícola<br>Servicio Agrícola y Ganadero</div>
+      <div style="font-size:12px;color:#888;margin-top:2px">Ingrese sus credenciales</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div>
+        <label style="font-size:12px;color:#888;font-weight:600;text-transform:uppercase;letter-spacing:.3px">Usuario</label>
+        <input id="login-user" autocomplete="username" style="width:100%;padding:9px 11px;border-radius:6px;
+          border:1px solid #ddd;font-size:13px;margin-top:3px;box-sizing:border-box"
+          onkeydown="if(event.key==='Enter')document.getElementById('login-pass').focus()">
+      </div>
+      <div>
+        <label style="font-size:12px;color:#888;font-weight:600;text-transform:uppercase;letter-spacing:.3px">Clave</label>
+        <input id="login-pass" type="password" autocomplete="current-password" style="width:100%;padding:9px 11px;
+          border-radius:6px;border:1px solid #ddd;font-size:13px;margin-top:3px;box-sizing:border-box"
+          onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <div id="login-error" style="display:none;font-size:12px;color:#dc2626;background:#fef2f2;
+        border:1px solid #fecaca;border-radius:6px;padding:6px 9px"></div>
+      <button onclick="doLogin()" style="width:100%;padding:10px 0;background:#006cb8;color:#fff;
+        border:none;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;margin-top:4px">Ingresar</button>
+      <div id="login-loading" style="display:none;text-align:center;font-size:12px;color:#888;margin-top:4px">Verificando...</div>
+    </div>
+  </div>
+</div>
+
+<div class="app">
+
+<!-- TOP BAR -->
+<div class="top">
+  <div class="top-logo"><img id="top-logo-img" alt="SAG"></div>
+  <div>
+    <div class="top-title">ECA · Base de Datos</div>
+  </div>
+  <div class="top-mid">
+    <div id="active-badge">
+      <span style="opacity:.5;font-size:12px">ACTIVO</span>
+      <span id="active-text" style="font-weight:700"></span>
+      <span id="mode-badge" class="ro">Solo lectura</span>
+    </div>
+    <div class="top-nav-btns" id="nav-btns">
+      <button onclick="navegarReg(-1)" id="btn-prev" title="Anterior">&#9664;</button>
+      <button onclick="navegarReg(1)"  id="btn-next" title="Siguiente">&#9654;</button>
+      <button onclick="toggleEdit()" id="btn-edit" style="font-size:12px;padding:3px 10px">Editar</button>
+    </div>
+  </div>
+  <div id="top-alert-bell" onclick="goStage('alerts')" title="Alertas activas"
+       style="position:relative;display:flex;align-items:center;justify-content:center;width:34px;height:34px;
+              border-radius:50%;background:rgba(255,255,255,.08);cursor:pointer;margin-right:6px;flex-shrink:0">
+    <svg class="ic" aria-hidden="true" style="width:18px;height:18px;color:#fff"><use href="#i-bell"/></svg>
+    <span id="top-alert-badge" class="hidden"
+          style="position:absolute;top:-3px;right:-3px;background:var(--err);color:#fff;font-size:12px;
+                 font-weight:700;min-width:16px;height:16px;border-radius:8px;display:flex;align-items:center;
+                 justify-content:center;padding:0 3px;line-height:1">0</span>
+  </div>
+  <div id="gs-badge"><span class="dot" id="gs-dot"></span><span id="gs-txt">Sin conexión</span></div>
+</div>
+
+<!-- BUSCADOR DE REGISTRO (se ubica en el encabezado de la etapa activa) -->
+<div class="ab-find" id="ab-find">
+  <span class="abf-lbl">Ingrese el N° de</span>
+  <label class="abf-f"><span>Resolución</span><input type="number" id="abf-res" onkeydown="if(event.key==='Enter')cargarDesdeBarra()"></label>
+  <span class="abf-o">o</span>
+  <label class="abf-f"><span>Solicitud</span><input type="number" id="abf-sol" onkeydown="if(event.key==='Enter')cargarDesdeBarra()"></label>
+  <label class="abf-f"><span>Año</span><input type="number" id="abf-anio" class="abf-y" min="2000" max="2099" step="1" onkeydown="if(event.key==='Enter')cargarDesdeBarra()"></label>
+  <button class="abf-go" onclick="cargarDesdeBarra()">Cargar</button>
+</div>
+
+<!-- BARRA DE ACCIONES (reemplaza panel lateral) -->
+<div id="action-bar">
+  <button class="ab-home" onclick="mostrarInicio()" title="Volver al inicio"><svg class="ic" aria-hidden="true"><use href="#i-chev-l"/></svg>Inicio</button>
+  <span class="ab-sec" id="ab-sec"></span>
+  <div class="ab-acts">
+    <div id="unsaved-banner"><span class="dot-w"></span><span id="unsaved-txt">Cambios sin guardar</span></div>
+    <div class="dd">
+      <button type="button" class="btn btn-gh btn-sm" aria-haspopup="menu" aria-expanded="false" onclick="ddToggle(this,event)">Más acciones<svg class="ic" aria-hidden="true"><use href="#i-chev-d"/></svg></button>
+      <div class="dd-menu" role="menu">
+        <button type="button" role="menuitem" onclick="ddClose();nuevaSolicitud()">Nueva solicitud</button>
+        <button type="button" role="menuitem" id="compact-btn" onclick="ddClose();toggleCompact()">Vista compacta</button>
+        <button type="button" role="menuitem" id="dd-limpiar" onclick="ddClose();_limpiarEtapaActual()">Limpiar esta etapa…</button>
+        <hr>
+        <button type="button" role="menuitem" class="danger" onclick="ddClose();abrirModalDestruccion()">Registrar destrucción o eliminación…</button>
+      </div>
+    </div>
+    <button class="sb-save" onclick="guardarTodo()" style="padding:8px 22px;background:linear-gradient(135deg,var(--nv),var(--nv2));color:#fff;border:1.5px solid #fff;border-radius:var(--rs);font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;font-family:var(--font)" ><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg> Guardar</button>
+  </div>
+  <nav id="etapas-bar" aria-label="Avance por etapa"></nav>
+</div>
+
+<div class="body-wrap">
+
+<!-- LEFT SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="sb-toggle-btn">
+    <button onclick="toggleSidebar()" id="sb-toggle-icon" title="Colapsar menú">⇤</button>
+  </div>
+  <div class="sb-item" id="nav-inicio" onclick="mostrarInicio()"><span class="sb-num">⌂</span>Inicio</div>
+  <div class="sb-sec">Consultar</div>
+  <div class="sb-item" id="nav-hist" onclick="goStage('hist')"><span class="sb-num">H</span><span class="sb-lbl">Búsqueda</span></div>
+  <div class="sb-item" id="nav-alerts" onclick="goStage('alerts');buildAlerts();renderAlertsStage()"><span class="sb-num">A</span>Alertas<span class="sb-dot empty" id="dot-alerts"></span></div>
+  <div class="sb-item" id="nav-capacidad" onclick="goStage('capacidad')"><span class="sb-num">K</span>Capacidad</div>
+  <div class="sb-item" id="nav-consultas" onclick="abrirConsultas()"><span class="sb-num">Q</span>Consultas rápidas</div>
+  <div class="sb-item" id="nav-tramites" onclick="goStage('tramites')"><span class="sb-num">T</span>Trámites</div>
+  <div class="sb-item" id="nav-requisitos" onclick="goStage('requisitos')"><span class="sb-num">R</span><span class="sb-lbl">Requisitos fitosanitarios</span></div>
+  <div class="sb-item" id="nav-pesticidas" onclick="goStage('pesticidas')"><span class="sb-num">P</span><span class="sb-lbl">Pesticidas</span></div>
+  <div class="sb-item" id="nav-seguimiento" onclick="goStage('seguimiento')"><span class="sb-num">S</span>Seguimiento de muestreo</div>
+  <div class="sb-item" id="nav-seggeneral" onclick="goStage('seggeneral')"><span class="sb-num">G</span><span class="sb-lbl">Seguimiento General</span></div>
+  <div class="sb-item" id="nav-bitacora" onclick="goStage('bitacora')"><span class="sb-num">B</span>Bitácora<span class="sb-dot empty" id="dot-bitacora"></span></div>
+  <div class="sb-item" id="nav-voz" onclick="goStage('voz')"><span class="sb-num">V</span>Propuestas de Voz<span class="sb-dot empty" id="dot-voz"></span></div>
+  <hr class="sb-divider">
+  <div class="sb-sec">Registro</div>
+  <div class="sb-item" id="nav-1" onclick="goStage(1)"><span class="sb-num">I</span>Solicitud<span class="sb-dot empty" id="dot-1"></span></div>
+  <div class="sb-item" id="nav-2" onclick="goStage(2)"><span class="sb-num">II</span>Resolución<span class="sb-dot empty" id="dot-2"></span></div>
+  <div class="sb-item" id="nav-3" onclick="goStage(3)"><span class="sb-num">III</span>Ingreso ECA<span class="sb-dot empty" id="dot-3"></span></div>
+  <div class="sb-item" id="nav-4" onclick="goStage(4)"><span class="sb-num">IV</span>Análisis<span class="sb-dot empty" id="dot-4"></span></div>
+  <div class="sb-item" id="nav-5" onclick="goStage(5)"><span class="sb-num">V</span>Cobro<span class="sb-dot empty" id="dot-5"></span></div>
+  <div class="sb-item" id="nav-6" onclick="goStage(6)"><span class="sb-num">VI</span>Recuento<span class="sb-dot empty" id="dot-6"></span></div>
+  <div class="sb-item" id="nav-7" onclick="goStage(7)"><span class="sb-num">VII</span>Término<span class="sb-dot empty" id="dot-7"></span></div>
+  <hr class="sb-divider">
+  <div class="sb-sec">Sistema</div>
+  <div class="sb-item" id="nav-config" onclick="goStage('config')"><span class="sb-num">C</span>Configuracion</div>
+  <div class="sb-item" id="nav-usuarios" onclick="goStage('usuarios')"><span class="sb-num">U</span><span class="sb-lbl">Gestionar Usuarios</span></div>
+  <div class="sb-item" id="nav-importadores" onclick="goStage('importadores')"><span class="sb-num">I</span><span class="sb-lbl">Importadores</span></div>
+
+
+  <!-- PANEL ALERTAS: chips y tarjetas trasladados al main stage-alerts -->
+  <div id="sb-alerts-section" style="padding:8px 12px 4px;border-top:1px solid var(--g200)">
+    <span id="sb-alerts-badge" class="hidden" style="display:none"></span>
+    <a href="#" onclick="goStage('alerts');return false;"
+       style="font-size:12px;color:var(--g400);text-decoration:none;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:5px">
+      ⚠ <span id="sb-alerts-count-label">Vigilancia</span>
+    </a>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="content">
+<div id="status-bar" class="status-bar" style="display:none"></div>
+
+
+<!-- ════════════════════════════════════
+     STAGE SEGUIMIENTO DE ACTIVIDADES
+════════════════════════════════════ -->
+<div class="stage" id="stage-seguimiento">
+  <div class="sec-h">
+    <div class="sec-n">S</div>
+    <div>
+      <div class="sec-t">Seguimiento de muestreo</div>
+      <div class="sec-s">Muestreos, cambios de condición ambiental y programación de las cuarentenas activas</div>
+    </div>
+    <div class="sec-actions">
+      <button class="btn btn-nv btn-sm" onclick="_progHoja()" title="Imprimir la hoja de terreno de la semana"><svg class="ic" aria-hidden="true"><use href="#i-printer"/></svg>Hoja de terreno</button>
+      <button class="btn btn-gh btn-sm" onclick="renderSeguimientoTabla()"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Actualizar</button>
+      <span style="position:relative;display:inline-block">
+        <button class="btn btn-gh btn-sm" id="seg-colpick-btn" onclick="event.stopPropagation();toggleSegColPicker()" title="Elegir qué columnas mostrar y agregar columnas de la hoja Detalle. La selección queda guardada en este navegador."><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg>Columnas</button>
+        <div class="seg-colpick" id="seg-colpick" style="display:none" onclick="event.stopPropagation()"></div>
+      </span>
+      <div class="dd">
+        <button type="button" class="btn btn-gh btn-sm" aria-haspopup="menu" aria-expanded="false" onclick="ddToggle(this,event)"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Exportar<svg class="ic" aria-hidden="true"><use href="#i-chev-d"/></svg></button>
+        <div class="dd-menu right" role="menu">
+          <button type="button" role="menuitem" onclick="ddClose();descargarExcelSeguimiento()">Excel de la tabla</button>
+          <button type="button" role="menuitem" onclick="ddClose();abrirPlanMuestreo()">Plan de muestreo…</button>
+        </div>
+      </div>
+      <button class="btn btn-gh btn-sm" onclick="subirDocSeguimientoCCAA()" title="Sube o pega el correo de confirmación (PDF, imagen, Word o texto) y marca las filas que coincidan"><svg class="ic" aria-hidden="true"><use href="#i-file-in"/></svg>Extraer confirmación CCAA</button>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" id="seg-tab-act" onclick="_segTab('act')">Muestreo y condiciones</button>
+    <button class="tab" id="seg-tab-pend" onclick="_segTab('pend')">Pendientes de registro</button>
+    <button class="tab" id="seg-tab-prog" onclick="_segTab('prog')">Programación de muestreo</button>
+  </div>
+  <div class="tab-body" id="seg-panel-act" style="border-radius:0 0 var(--r) var(--r);padding:14px">
+    <div class="seg-rapido" role="group" aria-label="Atajos">
+      <button type="button" class="chip-f" data-r="venc" onclick="_segRapido(this)">Vencidos</button>
+      <button type="button" class="chip-f" data-r="prox7" onclick="_segRapido(this)">Próximos 7 días</button>
+      <button type="button" class="chip-f" data-r="mes" onclick="_segRapido(this)">Este mes</button>
+      <button type="button" class="chip-f" data-r="compl" onclick="_segRapido(this)" title="Análisis complementarios: variedades que quedaron sin muestrear">Complementarios</button>
+      <button type="button" class="chip-f on" data-r="" onclick="_segRapido(this)">Todos</button>
+    </div>
+    <div id="seg-sel-bar" class="sel-bar">
+      <span id="seg-sel-n">0 filas marcadas</span>
+      <button class="btn btn-nv btn-sm" onclick="confirmarSeguimientoBulk('muestreo')"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Marcar muestra tomada</button>
+      <button class="btn btn-gh btn-sm" onclick="confirmarSeguimientoBulk('ccaa')"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Marcar cambio efectuado</button>
+      <button class="btn btn-gh btn-sm" onclick="enviarCambioCondicionesSeguimiento()"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Solicitar cambio de condiciones</button>
+      <button class="btn btn-gh btn-sm" onclick="abrirEtiquetasMuestreoSeguimiento()"><svg class="ic" aria-hidden="true"><use href="#i-printer"/></svg>Etiquetas</button>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center">
+      <input id="seg-buscar" placeholder="Buscar Res., Solicitud, importador, especie" style="flex:1;min-width:220px;padding:7px 10px;border-radius:6px;border:1.5px solid var(--bd)" oninput="renderSeguimientoTabla()">
+      <select id="seg-anio" style="padding:7px 10px;border-radius:6px;border:1.5px solid var(--bd)" onchange="renderSeguimientoTabla()">
+        <option value="2023" selected>Desde 2023</option>
+        <option value="0">Todos los años</option>
+      </select>
+      <select id="seg-analisis" style="padding:7px 10px;border-radius:6px;border:1.5px solid var(--bd)" onchange="renderSeguimientoTabla()">
+        <option value="">Todos los análisis</option>
+        <option value="Virus">Virus</option>
+        <option value="Hongo">Hongo</option>
+        <option value="Bacteria">Bacteria</option>
+        <option value="Normal">Normal (Fitopl./Entom./Nemat.)</option>
+      </select>
+      <label style="font-size:12px;color:var(--g600);display:flex;gap:5px;align-items:center;cursor:pointer">
+        <input type="checkbox" id="seg-ocultar-cerradas" checked onchange="renderSeguimientoTabla()">Ocultar cerradas
+      </label>
+    </div>
+    <div style="border:1px solid var(--g100);border-radius:8px;overflow:auto;max-height:60vh">
+      <table class="tbl" id="seg-tabla">
+        <thead>
+          <tr id="seg-thead-row">
+            <th data-segcol="chk" style="width:30px"><input type="checkbox" id="seg-chk-all" title="Marcar/desmarcar todas las filas visibles" onchange="toggleSegChkAll(this)"><span class="cobro-col-resize" data-col="chk"></span></th>
+            <th data-segcol="res">Res./Sol.<span class="cobro-col-resize" data-col="res"></span></th>
+            <th data-segcol="imp">Importador<span class="cobro-col-resize" data-col="imp"></span></th>
+            <th data-segcol="cub" style="text-align:center">Cubículo<span class="cobro-col-resize" data-col="cub"></span></th>
+            <th data-segcol="esp">Especie<span class="cobro-col-resize" data-col="esp"></span></th>
+            <th data-segcol="an" style="text-align:center">Análisis<span class="cobro-col-resize" data-col="an"></span></th>
+            <th data-segcol="ccaaest" style="text-align:center">
+              CCAA est.<span class="cobro-col-resize" data-col="ccaaest"></span><br>
+              <input type="date" id="seg-f-ccaa-desde" onchange="renderSeguimientoTabla()" onclick="event.stopPropagation()" style="width:78px;font-size:12px;padding:1px" title="Desde">
+              <input type="date" id="seg-f-ccaa-hasta" onchange="renderSeguimientoTabla()" onclick="event.stopPropagation()" style="width:78px;font-size:12px;padding:1px" title="Hasta">
+            </th>
+            <th data-segcol="estccaa" style="text-align:center">
+              Estado CCAA<span class="cobro-col-resize" data-col="estccaa"></span><br>
+              <select id="seg-f-estado-ccaa" onchange="renderSeguimientoTabla()" onclick="event.stopPropagation()" style="font-size:12px;padding:1px">
+                <option value="">Todos</option>
+                <option value="vencida">Vencida</option>
+                <option value="proxima">Próxima</option>
+                <option value="pendiente">Pendiente</option>
+                <option value="solicitada">Solicitada</option>
+                <option value="confirmada">Confirmada</option>
+                <option value="sinfecha">Sin fecha</option>
+              </select>
+            </th>
+            <th data-segcol="muestreoest" style="text-align:center">
+              Muestreo est.<span class="cobro-col-resize" data-col="muestreoest"></span><br>
+              <input type="date" id="seg-f-muestreo-desde" onchange="renderSeguimientoTabla()" onclick="event.stopPropagation()" style="width:78px;font-size:12px;padding:1px" title="Desde">
+              <input type="date" id="seg-f-muestreo-hasta" onchange="renderSeguimientoTabla()" onclick="event.stopPropagation()" style="width:78px;font-size:12px;padding:1px" title="Hasta">
+            </th>
+            <th data-segcol="estmuestreo" style="text-align:center">
+              Estado muestreo<span class="cobro-col-resize" data-col="estmuestreo"></span><br>
+              <select id="seg-f-estado-muestreo" onchange="renderSeguimientoTabla()" onclick="event.stopPropagation()" style="font-size:12px;padding:1px">
+                <option value="">Todos</option>
+                <option value="vencido">Vencido</option>
+                <option value="pendiente">Pendiente</option>
+                <option value="realizado">Realizado</option>
+                <option value="sinfecha">Sin fecha</option>
+              </select>
+            </th>
+          </tr>
+        </thead>
+        <tbody id="seg-tbody"></tbody>
+      </table>
+    </div>
+    <div id="seg-count" style="font-size:12px;color:var(--g400);margin-top:8px"></div>
+  </div>
+  <div class="tab-body" id="seg-panel-prog" style="border-radius:0 0 var(--r) var(--r);padding:14px;display:none">
+    <div class="prog-bar">
+      <div class="prog-f"><span class="prog-l">Ver por</span>
+        <div class="prog-seg" role="group" aria-label="Agrupar por"><button type="button" id="prog-v-sem" class="on" onclick="_progVer('semana')">Semana</button><button type="button" id="prog-v-inv" onclick="_progVer('inv')">Invernadero</button></div></div>
+      <div class="prog-f"><span class="prog-l">Período</span>
+        <label>Desde <input type="date" id="prog-desde" onchange="progRender()"></label>
+        <label>Hasta <input type="date" id="prog-hasta" onchange="progRender()"></label></div>
+      <label class="prog-chkl"><input type="checkbox" id="prog-venc" checked onchange="progRender()"> Incluir vencidos sin muestrear</label>
+      <label class="prog-chkl" title="Muestra también los muestreos con fecha real registrada (TDM real o fecha de envío), en la fecha en que se tomaron"><input type="checkbox" id="prog-hechos" onchange="_progHechosToggle()"> Incluir ya muestreados</label>
+      <div class="prog-acc">
+        <button type="button" class="btn btn-nv btn-sm" onclick="_progHoja()"><svg class="ic" aria-hidden="true"><use href="#i-printer"/></svg>Hoja de terreno</button>
+        <button type="button" class="btn btn-gh btn-sm" onclick="_progExcel()"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Excel</button>
+      </div>
+    </div>
+    <div id="prog-sel-bar" class="sel-bar">
+      <span id="prog-sel-n">0 filas marcadas</span>
+      <button class="btn btn-nv btn-sm" onclick="_progMarcar()"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Marcar muestra tomada</button>
+    </div>
+    <div class="prog-kpis" id="prog-kpis"></div>
+    <div class="prog-leg"><b>Análisis:</b>
+      <span><i class="prog-an prog-VIR">VIR</i>Virológico</span><span><i class="prog-an prog-MIC">MIC</i>Micológico</span><span><i class="prog-an prog-BAC">BAC</i>Bacteriológico</span><span><i class="prog-an prog-FIT">FIT</i>Fitoplasma</span><span><i class="prog-an prog-ENT">ENT</i>Entomológico</span><span><i class="prog-an prog-NEM">NEM</i>Nematológico</span>
+      <span class="prog-leg-r">Orden: fecha programada; a igual fecha, levantamiento más próximo y mayor N° de análisis.</span>
+      <span style="flex-basis:100%;color:#475569">Muestras: 1 por variedad a muestrear y por tipo de análisis (Material: vale R2; si no hay R2, R1). Las variedades que no brotaron no se cuentan; las sin brotación registrada se cuentan con aviso.</span></div>
+    <div id="prog-grupos"></div>
+    <div id="prog-mas" class="prog-mas"></div>
+  </div>
+  <div class="tab-body" id="seg-panel-pend" style="border-radius:0 0 var(--r) var(--r);padding:18px;display:none">
+
+    <div class="info-box" style="margin-bottom:12px">Variedades ingresadas a las que les falta registrar la fecha de injertación, la Brotación 1 (30–45 días desde la injertación) o la Brotación 2 (desde 7 días antes de la primera fecha estimada de muestreo). Una fila por variedad, con cubículo.</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center">
+      <button class="btn btn-p btn-sm" id="pend-btn-inj" onclick="pendVista('inj')">Sin fecha de injertación</button>
+      <button class="btn btn-gh btn-sm" id="pend-btn-r1" onclick="pendVista('r1')">Sin Brotación 1 (R1)</button>
+      <button class="btn btn-gh btn-sm" id="pend-btn-r2" onclick="pendVista('r2')">Sin Brotación 2 (R2)</button>
+      <select id="pend-imp" onchange="pendRender()" style="min-width:200px"><option value="">Todos los importadores</option></select>
+      <label style="font-size:12px"><input type="checkbox" id="pend-term" onchange="initPendientes()"> Incluir terminadas</label>
+      <label style="font-size:12px"><input type="checkbox" id="pend-noexig" onchange="initPendientes()"> Incluir aún no exigibles</label>
+      <label style="font-size:12px"><input type="checkbox" id="pend-hist" onchange="initPendientes()"> Incluir injertadas hace más de 12 meses</label>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+      <button class="btn btn-gh btn-sm" onclick="pendExcel()"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Excel (3 hojas)</button>
+      <button class="btn btn-gh btn-sm" onclick="pendExcelRes(false)" title="Brotación pendiente (R1 y R2): una hoja por resolución"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Excel por resolución</button>
+      <button class="btn btn-gh btn-sm" onclick="pendExcelRes(true)" title="Descarga el Excel por resolución y abre el correo para adjuntarlo"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Correo con Excel por resolución</button>
+      <button class="btn btn-gh btn-sm" onclick="pendCopiar()"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Copiar cuadro</button>
+      <button class="btn btn-gh btn-sm" onclick="pendCorreo()"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Correo a E. Ferrada</button>
+      <button class="btn btn-gh btn-sm" onclick="pendCambiarCorreo()" title="Cambiar correo de destino" aria-label="Cambiar correo de destino"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button>
+    </div>
+    <div style="overflow:auto;max-height:65vh">
+      <table class="tbl"><thead id="pend-thead"></thead><tbody id="pend-tbody"></tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     STAGE SEGUIMIENTO GENERAL — espejo del portal de importadores
+════════════════════════════════════ -->
+<div class="stage" id="stage-seggeneral">
+  <div class="sec-h">
+    <div class="sec-n">G</div>
+    <div>
+      <div class="sec-t">Seguimiento General</div>
+      <div class="sec-s">Misma vista que ven los importadores en el portal, para todos los importadores</div>
+    </div>
+    <div class="sec-actions">
+      <button class="btn btn-gh btn-sm" onclick="sggCargar(true)">Actualizar</button>
+    </div>
+  </div>
+  <div class="sgg-root">
+    <div class="sgg-filtros">
+      <div style="flex:1 1 280px"><label for="sgg-q">Buscar</label><input id="sgg-q" type="search" placeholder="Res., Sol., importador o especie" autocomplete="off" oninput="_sggBuscarDiferido()" style="width:100%;padding:7px 10px;border-radius:6px;border:1.5px solid var(--bd,#CBD5E1);font:400 13px var(--font);background:#fff"></div>
+      <div><label for="sgg-desde">Desde</label><select id="sgg-desde" onchange="sggRender()"></select></div>
+      <div><label for="sgg-hasta">Hasta</label><select id="sgg-hasta" onchange="sggRender()"></select></div>
+      <div><label for="sgg-imp">Importador</label><select id="sgg-imp" onchange="sggRender()" style="min-width:260px;max-width:360px"><option value="">Todos los importadores</option></select></div>
+    </div>
+    <div id="sggContenido"><div class="sgg-vacio">Cargando seguimiento…</div></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     STAGE ALERTAS — Vigilancia Activa
+════════════════════════════════════ -->
+<div class="stage" id="stage-alerts">
+  <div class="sec-h">
+    <div class="sec-n">A</div>
+    <div>
+      <div class="sec-t">Alertas</div>
+      <div class="sec-s">Plazos vencidos y próximos de las cuarentenas en curso, y material por ingresar</div>
+    </div>
+    <div class="sec-actions">
+      <button class="btn btn-gh btn-sm" onclick="buildAlerts();renderAlertsStage()"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Actualizar</button>
+      <button class="btn btn-gh btn-sm" onclick="goStage('capacidad')" title="Disponibilidad y proyección de cubículos, para decidir si cerrar la recepción">Capacidad</button>
+      <button class="btn btn-gh btn-sm" onclick="abrirDescartadas()" title="Ver y restaurar las alertas descartadas"><svg class="ic" aria-hidden="true"><use href="#i-undo"/></svg>Descartadas</button>
+    </div>
+  </div>
+  <div class="tab-body" style="border-radius:0 0 var(--r) var(--r);padding:14px">
+
+    <!-- Filtro año -->
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap">
+      <label style="font-size:12px;color:var(--g600);display:flex;align-items:center;gap:6px">
+        Mostrar desde año:
+        <input type="number" id="al-year-filter" value="2023" min="2000" max="2099"
+          style="width:72px;font-family:var(--mono);font-size:12px;text-align:center;padding:4px 6px"
+          oninput="applyYearFilter()">
+      </label>
+      <span style="font-size:12px;color:var(--g400);font-style:italic">Solo cuarentenas no entregadas · no liberadas · no terminadas</span>
+    </div>
+
+    <!-- Actividades pendientes — lista con checkbox para envío de correo CCAA -->
+    <div id="cond-pendientes-container" style="margin-bottom:18px"></div>
+
+    <!-- Resumen de disponibilidad de cubículos -->
+    <details class="al-cub"><summary>Ver por cubículo e invernadero <span>(disponibilidad, alertas por cubículo, aviso CORE)</span></summary>
+    <div id="al-disponibilidad-container" style="margin:12px 0 16px"></div>
+
+    <!-- Tarjetas agrupadas por severidad -->
+    <div id="al-cards-container"></div>
+    </details>
+    <div id="al-incoming-container" style="margin-top:16px"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     BITÁCORA DE MANEJO
+════════════════════════════════════ -->
+<div class="stage" id="stage-bitacora">
+  <div class="sec-h">
+    <div class="sec-n">B</div>
+    <div>
+      <div class="sec-t">Bitácora de Manejo</div>
+      <div class="sec-s" id="bit-subt">Seleccione una cuarentena activa</div>
+    </div>
+    <div class="sec-actions">
+      <button class="btn btn-gh btn-sm" onclick="cargarBitacora(true)">Actualizar</button>
+      <button class="btn btn-gd btn-sm" onclick="abrirDrawerBitacora()">+ Registrar Actividad</button>
+      <button class="btn btn-nv btn-sm" onclick="abrirBitMulti()" title="Registrar la misma actividad en varias cuarentenas o cubículos">+ Actividad en varias</button>
+    </div>
+  </div>
+  <div class="tab-body" style="border-radius:0 0 var(--r) var(--r);padding:14px">
+
+    <!-- Vista por expediente: al cargar una Res./Sol. con el buscador de la etapa, solo ese expediente -->
+    <div class="bit-q-row" id="bit-q"><span id="bit-q-tag"></span></div>
+    <div id="bit-exp" class="bit-exp" style="display:none"></div>
+
+    <!-- Vista: labores de manejo (pestaña Bitacora) vs muestreos (derivado de Detalle) -->
+    <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap" id="bit-vista">
+      <span class="bit-chip sel" data-vista="manejo" onclick="bitSetVista(this)">Manejo</span>
+      <span class="bit-chip" data-vista="muestreos" onclick="bitSetVista(this)">Muestreos</span>
+    </div>
+
+    <div id="bit-stats" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px"></div>
+
+    <!-- Alcance: una cuarentena (la activa) o todas las registradas en la pestaña Bitacora -->
+    <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center" id="bit-alcance">
+      <span style="flex:1"></span>
+      <span style="font-size:12px;color:var(--g400)" id="bit-conteo"></span>
+    </div>
+
+    <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:flex-end" id="bit-filtros-av">
+      <div><label class="lbl">Desde</label>
+        <input type="date" id="bit-f-desde" style="width:150px" onchange="renderBitacoraVista()"></div>
+      <div><label class="lbl">Hasta</label>
+        <input type="date" id="bit-f-hasta" style="width:150px" onchange="renderBitacoraVista()"></div>
+      <div style="flex:1;min-width:200px"><label class="lbl">Buscar</label>
+        <input type="text" id="bit-f-texto" style="width:100%" placeholder="Resolución, importador, cubículo, responsable o texto" oninput="renderBitacoraVista()"></div>
+      <div><label class="lbl">Origen</label>
+        <select id="bit-f-origen" style="width:150px" onchange="renderBitacoraVista()">
+          <option value="">Todos</option>
+          <option value="voz">Solo por voz</option>
+          <option value="panel">Solo desde el panel</option>
+        </select></div>
+      <button class="btn btn-gh btn-sm" onclick="bitLimpiarFiltros()">Limpiar</button>
+    </div>
+
+    <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap" id="bit-filtros"></div>
+
+    <div id="bit-timeline"><div style="padding:20px;text-align:center;color:var(--g400)">Sin actividades registradas todavía.</div></div>
+
+    <!-- ── Vista Muestreos: solo lectura, derivada de Detalle ── -->
+    <div id="bit-ms-wrap" style="display:none">
+      <div id="ms-stats" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px"></div>
+
+      <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;align-items:flex-end">
+        <div><label class="lbl">Desde el año</label>
+          <select id="ms-f-anio" style="width:110px" onchange="renderMuestreosVista()"></select></div>
+        <div><label class="lbl">Desde (TDM)</label>
+          <input type="date" id="ms-f-desde" style="width:150px" onchange="renderMuestreosVista()"></div>
+        <div><label class="lbl">Hasta (TDM)</label>
+          <input type="date" id="ms-f-hasta" style="width:150px" onchange="renderMuestreosVista()"></div>
+        <div style="flex:1;min-width:200px"><label class="lbl">Buscar</label>
+          <input type="text" id="ms-f-texto" style="width:100%" placeholder="Resolución, importador, folio, SPS, CORE o especie" oninput="renderMuestreosVista()"></div>
+        <button class="btn btn-gh btn-sm" onclick="msLimpiarFiltros()">Limpiar</button>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center" id="ms-estado">
+        <span class="bit-chip sel" data-estado="pend" onclick="msSetEstado(this)">Pendientes</span>
+        <span class="bit-chip" data-estado="mes" onclick="msSetEstado(this)">Mes en curso</span>
+        <span class="bit-chip" data-estado="sps" onclick="msSetEstado(this)">SPS sin CORE</span>
+        <span class="bit-chip" data-estado="aviso" onclick="msSetEstado(this)" title="SPS emitida sin aviso al importador (cupón por enviar)">SPS sin aviso&nbsp;<span id="ms-aviso-n" class="mono"></span></span>
+        <span class="bit-chip" data-estado="sinpago" onclick="msSetEstado(this)" title="SPS avisada al importador hace más de 15 días y sin CORE">SPS +15 días sin pago&nbsp;<span id="ms-sinpago-n" class="mono"></span></span>
+        <span class="bit-chip" data-estado="todo" onclick="msSetEstado(this)">Todo</span>
+        <span style="flex:1"></span>
+        <span style="font-size:12px;color:var(--g400)" id="ms-conteo"></span>
+        <span class="bit-chip" id="ms-orden" onclick="msToggleOrden()">↓ Recientes primero</span>
+      </div>
+
+      <div id="ms-lista"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     PROPUESTAS DE VOZ (bitacora_voz.html)
+════════════════════════════════════ -->
+<div class="stage" id="stage-voz">
+  <div class="sec-h">
+    <div class="sec-n">V</div>
+    <div>
+      <div class="sec-t">Propuestas de Voz</div>
+      <div class="sec-s" id="voz-subt">Cambios dictados desde el teléfono, pendientes de aprobación</div>
+    </div>
+    <div class="sec-actions">
+      <button class="btn btn-gh btn-sm" onclick="cargarPropuestasVoz(true)">Actualizar</button>
+    </div>
+  </div>
+  <div class="tab-body" style="border-radius:0 0 var(--r) var(--r);padding:14px">
+    <div id="voz-lista"><div style="padding:20px;text-align:center;color:var(--g400)">Sin propuestas pendientes.</div></div>
+  </div>
+</div>
+
+<div id="bit-drawer-overlay">
+  <div id="bit-drawer">
+    <div id="bit-drawer-handle" onmousedown="_bitDragStart(event)">
+      <span style="font-family:var(--serif);font-size:17px;font-weight:600;color:var(--gd)" id="bit-drawer-title">Registrar Actividad</span>
+      <span id="bit-drawer-close" onclick="cerrarDrawerBitacora()" title="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></span>
+    </div>
+    <div id="bit-drawer-body">
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 22px;margin-bottom:14px" id="bit-tipo-grid">
+      <div class="bit-tipo-btn sel" data-tipo="Riego" onclick="selectBitTipo(this)">Riego</div>
+      <div class="bit-tipo-btn" data-tipo="Pesticida" onclick="selectBitTipo(this)">Pesticida</div>
+      <div class="bit-tipo-btn" data-tipo="Injertación" onclick="selectBitTipo(this)">Injertación</div>
+      <div class="bit-tipo-btn" data-tipo="Muestreo" onclick="selectBitTipo(this)">Muestreo</div>
+      <div class="bit-tipo-btn" data-tipo="Observación" onclick="selectBitTipo(this)">Observación</div>
+      <div class="bit-tipo-btn" data-tipo="Traslado" onclick="selectBitTipo(this)">Traslado</div>
+      <div class="bit-tipo-btn" data-tipo="Presencia" onclick="selectBitTipo(this)">Presencia de plaga</div>
+    </div>
+
+    <!-- Presencia / Pesticida (js/76-recomendacion-pesticidas.js) -->
+    <div id="bit-pres-box" class="bit-pres-box" hidden>
+      <div class="bit-pres-full"><span class="lbl">Hospedero (especies de esta cuarentena)</span><div class="pt-chips" id="bit-esp-chips"></div>
+        <select id="bit-esp" hidden aria-hidden="true" tabindex="-1"></select></div>
+      <div class="bit-pres-full"><span class="lbl" id="bit-lbl-pl">Plaga observada</span><div id="bit-pl-sel"></div><input type="hidden" id="bit-pl"></div>
+      <div class="bit-solo-pres bit-pres-full"><span class="lbl">Variedades afectadas</span><div class="pt-chips" id="bit-vars-chips"></div><input type="hidden" id="bit-vars"></div>
+      <div class="bit-solo-pres bit-pres-2 bit-pres-full"><div><label class="lbl" for="bit-plantas">Plantas afectadas</label><input type="number" id="bit-plantas" min="0" placeholder="ej. 3"></div>
+        <div><label class="lbl" for="bit-sev">Severidad</label><select id="bit-sev"><option value="">—</option><option>Leve</option><option>Moderada</option><option>Severa</option></select></div></div>
+      <div class="bit-solo-pest"><label class="lbl" for="bit-prod">Producto</label><input type="text" id="bit-prod" placeholder="Nombre comercial o ingrediente activo" autocomplete="off"></div>
+      <div class="bit-solo-pest"><label class="lbl" for="bit-dosis">Dosis</label><input type="text" id="bit-dosis" placeholder="ej. 0,5 mL / L agua"></div>
+      <div class="bit-solo-pest bit-pres-full pt-prod-info" id="bit-prod-info"></div>
+      <div class="bit-solo-pres bit-pres-acc bit-pres-full"><label class="bit-chk"><input type="checkbox" id="bit-solo-eca" checked onchange="if($('bit-pl').value)bitPresRecomendar()"> Solo productos en stock ECA</label>
+        <button class="btn btn-nv btn-sm" type="button" onclick="bitPresRecomendar()">Ver recomendación</button></div>
+      <div class="bit-solo-pres bit-pres-full" id="bit-rec"></div>
+      <div class="bit-pres-full" id="bit-apl-hist"></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 22px">
+      <div><label class="lbl">Fecha</label><input type="date" id="bit-fecha" style="width:100%"></div>
+      <div><label class="lbl">Hora</label><input type="time" id="bit-hora" style="width:100%"></div>
+      <div><label class="lbl">Responsable</label><input type="text" id="bit-resp" style="width:100%" placeholder="Nombre del técnico/profesional"></div>
+      <div><label class="lbl">Duración (min)</label><input type="number" id="bit-dur" style="width:100%" placeholder="ej. 15"></div>
+      <div style="grid-column:1/-1"><label class="lbl">Descripción</label><textarea id="bit-desc" style="width:100%;min-height:70px" placeholder="Detalle de la actividad realizada…"></textarea></div>
+      <div style="grid-column:1/-1"><label class="lbl">Etiquetas adicionales (opcional)</label><input type="text" id="bit-tags" style="width:100%" placeholder="ej. Babygold, clorosis, 3 plantas…"></div>
+    </div>
+
+    <div style="display:flex;justify-content:flex-end;gap:10px;padding:18px 22px 0">
+      <button class="btn btn-gh btn-sm" onclick="cerrarDrawerBitacora()">Cancelar</button>
+      <button class="btn btn-gd btn-sm" id="bit-btn-guardar" onclick="guardarActividadBitacora()">Guardar actividad</button>
+    </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- BITÁCORA: ACTIVIDAD EN VARIAS CUARENTENAS -->
+<div id="bm-overlay" onclick="if(event.target===this)cerrarBitMulti()">
+  <div id="bm-box">
+    <div class="bm-head"><span>Registrar actividad en varias cuarentenas</span><button onclick="cerrarBitMulti()" title="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="bm-body">
+      <div class="bm-col">
+        <div class="bm-step">1 · Seleccione cuarentenas activas</div>
+        <input id="bm-q" placeholder="Filtrar por Res., solicitud, importador, especie…" oninput="renderBitMultiList()">
+        <div class="bm-sub">Por cubículo</div>
+        <div id="bm-cubs" class="bm-chips"></div>
+        <div class="bm-bar"><span id="bm-count">0 seleccionadas</span><span style="margin-left:auto;display:flex;gap:6px"><button class="btn btn-gh btn-sm" onclick="bitMultiTodas(true)">Todas</button><button class="btn btn-gh btn-sm" onclick="bitMultiTodas(false)">Ninguna</button></span></div>
+        <div id="bm-list"></div>
+      </div>
+      <div class="bm-col">
+        <div class="bm-step">2 · Actividad</div>
+        <div class="bm-tipos" id="bm-tipos">
+          <div class="bit-tipo-btn sel" data-tipo="Riego" onclick="bmTipo(this)">Riego</div>
+          <div class="bit-tipo-btn" data-tipo="Pesticida" onclick="bmTipo(this)">Pesticida</div>
+          <div class="bit-tipo-btn" data-tipo="Injertación" onclick="bmTipo(this)">Injertación</div>
+          <div class="bit-tipo-btn" data-tipo="Muestreo" onclick="bmTipo(this)">Muestreo</div>
+          <div class="bit-tipo-btn" data-tipo="Observación" onclick="bmTipo(this)">Observación</div>
+          <div class="bit-tipo-btn" data-tipo="Traslado" onclick="bmTipo(this)">Traslado</div>
+        </div>
+        <div class="bm-grid">
+          <div><label class="lbl">Fecha</label><input type="date" id="bm-fecha"></div>
+          <div><label class="lbl">Hora</label><input type="time" id="bm-hora"></div>
+          <div><label class="lbl">Responsable</label><input type="text" id="bm-resp" placeholder="Nombre del técnico/profesional"></div>
+          <div><label class="lbl">Duración (min)</label><input type="number" id="bm-dur" placeholder="ej. 15"></div>
+          <div style="grid-column:1/-1"><label class="lbl">Descripción</label><textarea id="bm-desc" placeholder="Detalle de la actividad realizada…"></textarea></div>
+          <div style="grid-column:1/-1"><label class="lbl">Etiquetas adicionales (opcional)</label><input type="text" id="bm-tags" placeholder="ej. clorosis, 3 plantas…"></div>
+        </div>
+        <div class="bm-foot"><button class="btn btn-gh btn-sm" onclick="cerrarBitMulti()">Cancelar</button><button class="btn btn-gd btn-sm" id="bm-save" onclick="guardarBitMulti()">Guardar en 0 cuarentenas</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ════════════════════════════════════
+     ETAPA I — SOLICITUD
+════════════════════════════════════ -->
+<div class="stage" id="stage-1">
+  <div class="sec-h">
+    <div class="sec-n">I</div>
+    <div>
+      <div class="sec-t">Solicitud de Ingreso</div>
+      <div class="sec-s">Información, importador, contrapartes, origen y material</div>
+    </div>
+    <div class="sec-actions">
+      <button class="btn btn-nv btn-sm" onclick="subirDoc(1)">Subir doc</button>
+      <button class="btn btn-gh btn-sm" onclick="mostrarPegarJSON(1)">Pegar JSON</button>
+    </div>
+  </div>
+  <div class="tabs" id="tabs-1">
+    <button class="tab active" onclick="showTab(1,0)">Solicitud</button>
+    <button class="tab" onclick="showTab(1,1)">Material</button>
+  </div>
+
+  <!-- Tab 1.0: Solicitud (Info ECA + Importador + Origen/Uso fusionados) -->
+  <div class="tab-panel active" id="t1-0">
+  <div class="tab-body cards">
+
+    <div class="card">
+    <!-- ── Info ECA ── -->
+    <div style="font-family:var(--serif);font-size:14px;font-weight:700;color:var(--inkv);margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--gd)">Info ECA</div>
+    <div class="fg" style="grid-template-columns:repeat(12,1fr);gap:10px 14px;align-items:start">
+      <div class="ff ff-primary" style="grid-column:span 2;align-self:start"><label class="lbl"><span class="req">*</span> N° Solicitud</label>
+        <div style="display:flex;gap:6px;align-items:center">
+          <input id="f1-nsol" readonly style="font-size:17px;font-weight:700;font-family:var(--mono)" placeholder="ej. 253 o 253.1">
+          <button id="nsol-lock" onclick="toggleSolLock()" title="Desbloquear"
+            style="background:none;border:none;cursor:pointer;font-size:13px;color:var(--g400);padding:0 3px"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></button>
+        </div>
+        <div id="nsol-warn" style="display:none;font-size:12px;color:var(--warn);margin-top:2px">
+          Modo manual — ingrese el número histórico correcto
+        </div>
+        <div style="display:flex;gap:6px;margin-top:8px;align-items:center">
+          <input type="file" id="f1-doc-input" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png" style="display:none">
+          <button class="btn btn-gh btn-sm" id="f1-doc-btn" onclick="adjuntarSolicitudPDF()" style="font-size:12px"><svg class="ic" aria-hidden="true"><use href="#i-clip"/></svg>Adjuntar Solicitud</button>
+          <button class="btn btn-gh btn-sm" id="f1-doc-view" onclick="" style="font-size:12px;display:none"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>Ver Solicitud</button>
+          <button class="btn btn-gh btn-sm" id="f1-timbre-view" onclick="" style="font-size:12px;display:none" title="Abrir el comprobante de recepción (PDF anexo generado por el sistema)"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg>Ver Timbre</button>
+          <input type="hidden" id="f1-doc-link-hidden">
+        </div>
+        <div style="margin-top:6px">
+          <input type="file" id="f1-extract-input" accept=".pdf,.jpg,.jpeg,.png,.docx" style="display:none">
+          <button class="btn btn-gh btn-sm" onclick="extraerDatosDocumento('f1')" style="font-size:12px;color:var(--gd)" title="Acepta PDF, imagen o Word (.docx) — si es el formulario oficial de solicitud, también rellena la tabla de Material"><svg class="ic" aria-hidden="true"><use href="#i-file-in"/></svg>Extraer datos del documento</button>
+          <div id="f1-extract-result" style="margin-top:6px"></div>
+        </div>
+
+      </div>
+      <div class="ff" style="grid-column:span 2"><label class="lbl">Fecha Recepción</label><input type="date" id="f1-fech-rec"></div>
+      <div class="ff ff-secondary" style="grid-column:span 3"><label class="lbl">Oficina <span class="auto">FIJO</span></label><input id="f1-oficina" readonly value="Red Laboratorios SAG - ECA"></div>
+      <div class="ff ff-secondary" style="grid-column:span 2"><label class="lbl">Region</label><input id="f1-region" value="Metropolitana"></div>
+      <div class="ff" style="grid-column:span 3;justify-content:flex-start;align-items:flex-end"><label class="lbl" style="visibility:hidden">.</label><span class="timbre-wrap" id="f1-timbre-wrap" style="display:none;margin:0"><span id="f1-timbre" class="timbre-aprob timbre-alto"></span></span></div>
+      <div class="ff" id="f1-fito-wrap" style="grid-column:span 12;justify-content:flex-start;display:none">
+        <span class="badge badge-nv" id="f1-fito-badge" title="Cruce Especie + País de Origen contra RequisitosFitosanitarios"></span>
+      </div>
+    </div>
+
+    </div>
+
+    <div class="card">
+    <!-- ── Importador ── -->
+    <div style="font-family:var(--serif);font-size:14px;font-weight:700;color:var(--inkv);margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--gd)">Importador</div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
+      <div class="ff ff-primary" style="flex:1">
+        <label class="lbl"><span class="req">*</span> Nombre Importador</label>
+        <div style="display:flex;gap:6px">
+          <select id="f1-imp" onchange="onImp()" style="flex:1"><option value="">— Seleccionar —</option></select>
+          <button class="btn btn-gh btn-sm" onclick="agregarNuevo('importador')" title="Agregar nuevo importador">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="fg" style="grid-template-columns:repeat(14,1fr);gap:10px 14px">
+      <div class="ff ff-secondary" style="grid-column:span 2"><label class="lbl">RUT <span class="auto">AUTO</span></label><input id="f1-rut"></div>
+      <div class="ff ff-secondary" style="grid-column:span 3"><label class="lbl">Dirección <span class="auto">AUTO</span></label><input id="f1-dir" placeholder="Calle y número"></div>
+      <div class="ff ff-secondary" style="grid-column:span 2"><label class="lbl">Comuna <span class="auto">AUTO</span></label><input id="f1-comuna"></div>
+      <div class="ff ff-secondary" style="grid-column:span 2"><label class="lbl">Región <span class="auto">AUTO</span></label><input id="f1-reg-imp"></div>
+      <div class="ff ff-secondary" style="grid-column:span 2"><label class="lbl">Teléfono <span class="auto">AUTO</span></label><input id="f1-tel" type="tel" placeholder="+56 9 XXXX XXXX"></div>
+      <div class="ff ff-secondary" style="grid-column:span 3"><label class="lbl">Correo Electrónico <span class="auto">AUTO</span></label><input id="f1-email" type="email"></div>
+    </div>
+    <hr class="divider">
+    <p style="font-size:12px;font-weight:600;color:var(--g600);margin-bottom:12px">Contrapartes</p>
+    <div class="fg" style="grid-template-columns:repeat(6,1fr);gap:10px 14px">
+      <div class="ff c3"><label class="lbl">Contraparte Importación</label><input id="f1-cp1-nombre" list="cp-dl"></div>
+      <div class="ff c1 ff-secondary"><label class="lbl">Teléfono</label><input id="f1-cp1-tel"></div>
+      <div class="ff c2 ff-secondary"><label class="lbl">Email</label><input id="f1-cp1-email" type="email"></div>
+      <div class="ff c3"><label class="lbl">Contraparte Cuarentena</label><input id="f1-cp2-nombre" list="cp-dl"></div>
+      <div class="ff c1 ff-secondary"><label class="lbl">Teléfono</label><input id="f1-cp2-tel"></div>
+      <div class="ff c2 ff-secondary"><label class="lbl">Email</label><input id="f1-cp2-email" type="email"></div>
+    </div>
+    <datalist id="cp-dl"></datalist>
+
+    </div>
+
+    <div class="card">
+    <!-- ── Origen / Uso ── -->
+    <div style="font-family:var(--serif);font-size:14px;font-weight:700;color:var(--inkv);margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--gd)">Origen / Uso</div>
+    <div class="fg">
+      <div class="ff c2"><label class="lbl">Nombre Proveedor</label>
+        <div style="display:flex;gap:6px">
+        <input id="f1-prov" oninput="cacheField('f1-prov')" list="prov-dl" placeholder="Ingrese o seleccione" style="flex:1" oninput="onProv()">
+        <button class="btn btn-gh btn-sm" onclick="agregarNuevo('proveedor')" title="Agregar nuevo proveedor">+</button>
+      </div>
+        <datalist id="prov-dl"></datalist></div>
+      <div class="ff c1 ff-secondary"><label class="lbl">Ciudad</label><input id="f1-prov-ciudad"></div>
+      <div class="ff c1 ff-primary"><label class="lbl"><span class="req">*</span> Pais Origen</label>
+        <select id="f1-pais" onchange="onPais()"><option value="">— Seleccionar —</option></select></div>
+      <div class="ff c1 ff-secondary"><label class="lbl">Zona CE <span class="auto">AUTO</span></label><input id="f1-zona-ce" readonly></div>
+      <div class="ff c1"><label class="lbl">Uso Propuesto</label>
+        <select id="f1-uso"><option value="">—</option><option>Investigación</option><option>Otro</option><option>Propagación</option></select></div>
+      <div class="ff c1 ff-secondary"><label class="lbl">N° Reg. Vivero</label><input id="f1-vivero"></div>
+      <div class="ff c1"><label class="lbl">N° CDA</label><input id="f1-cda" style="font-family:var(--mono)" oninput="cacheField('f1-cda')" placeholder="ej. 1234/2025"></div>
+      <div class="ff c1"><label class="lbl">N° Cert. Fitosanitario</label><input id="f1-cert-fito" style="font-family:var(--mono)" oninput="cacheField('f1-cert-fito')" placeholder="ej. 5678/2025"></div>
+      <div class="ff c1"><label class="lbl">Pto. Ingreso</label>
+        <select id="f1-pto"><option value="">—</option><option>Aeropuerto Internacional CAMB</option><option>AMB</option><option>Maritimo</option><option>Otro</option><option>Terrestre</option></select></div>
+      <div class="ff c1"><label class="lbl">Fecha Est. Ingreso</label><input type="date" id="f1-fing" oninput="autoFillFingAsig(this.value)"></div>
+      <div class="ff c1"><label class="lbl">Req. Frio</label>
+        <select id="f1-frio"><option value="">—</option><option>Si</option><option>No</option></select></div>
+      <div class="ff c1 ff-secondary"><label class="lbl">N° Horas Frio</label><input type="number" id="f1-horas-frio" min="0" placeholder="0"></div>
+    </div>
+  </div>
+
+  </div>
+  </div>
+
+  <!-- Tab 1.1: Material (tabla) -->
+  <div class="tab-panel" id="t1-1">
+  <div class="tab-body">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+      <p style="font-size:12px;color:var(--g600)">Identificacion del material a ingresar. Hasta 40 registros.</p>
+      <button class="btn btn-gh btn-sm" onclick="addEspRow()">+ Agregar fila</button>
+    </div>
+    <div class="tbl-wrap">
+    <table class="tbl" id="esp-tbl">
+      <thead><tr>
+        <th style="width:160px;text-align:center">Especie / Hibrido</th>
+        <th style="width:130px;text-align:center">Variedad(es)</th>
+        <th style="width:110px;text-align:center">Tipo Material</th>
+        <th style="width:70px;text-align:center">Cantidad</th>
+        <th style="width:110px;text-align:center">Portainjerto</th>
+        <th style="width:80px;text-align:center">N° Plantas Estab.</th>
+        <th style="width:110px;text-align:center">Fitosanitario</th>
+        <th style="width:30px;text-align:center;cursor:pointer"
+          onclick="toggleAllAnChecks('${key}')" title="Marcar/desmarcar todos">
+          <span style="font-family:var(--serif);font-size:13px;color:var(--gd)">✓</span>
+        </th>
+      </tr></thead>
+      <tbody id="esp-body"></tbody>
+    </table>
+    </div>
+  </div>
+  </div>
+
+  <div class="aprob-actions" id="f1-aprob-actions" style="display:none">
+    <button type="button" class="btn-aprobar" onclick="aprobarSolicitud()">&#10003; Aprobar solicitud</button>
+    <button type="button" class="btn-rechazar" onclick="rechazarSolicitud()">&#10007; Rechazar solicitud</button>
+  </div>
+  <div class="anular-actions" id="f1-anular-wrap" style="display:none">
+    <button type="button" class="btn-anular" onclick="anularSolicitud()">&#8855; Anular solicitud</button>
+  </div>
+  <div style="margin-top:8px;padding:0 2px">
+    <button type="button" class="btn btn-gh btn-sm" onclick="anularSolicitudDirecto()" title="Marca como Anulada en el registro (solo cambia el Status, sin correo al importador)">⊗ Anular registro</button>
+  </div>
+  <div id="f1-anul-motivo-wrap" class="anul-motivo-box" style="display:none">
+    <div class="anul-motivo-lbl">Motivo de anulación</div>
+    <div id="f1-anul-motivo-txt" class="anul-motivo-txt"></div>
+    <button type="button" class="btn btn-gh btn-sm" onclick="editarMotivoAnulacion()" title="Registrar o corregir el motivo de anulación"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Editar motivo</button>
+  </div>
+  <div style="margin-top:10px;padding:0 2px">
+    <button type="button" class="btn btn-gh btn-sm" onclick="generarBorradorResolucion()" title="Genera borrador Word de Resolución de Internación"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>Generar Borrador Res.</button>
+    <button type="button" class="btn btn-gh btn-sm" onclick="generarTimbreRecepcion()" title="Genera un PDF de timbre de recepción con la fecha de recepción, anexo a la solicitud"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg>Generar Timbre Recepción</button>
+  </div>
+  <div style="margin-top:8px;padding:0 2px">
+    <button type="button" class="btn btn-gd btn-sm" onclick="abrirEnvioResolucionIngreso()" title="Envía por correo al importador la Resolución de Ingreso firmada, adjuntando el documento"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Enviar Resolución al Importador</button>
+  </div>
+  <div class="stage-nav">
+    <span></span>
+    <span class="stage-pg">1 / 7</span>
+    <button class="btn btn-nv btn-sm" onclick="goStage(2)">II. Resolución &#8594;</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     ETAPA II — RESOLUCION
+════════════════════════════════════ -->
+<div class="stage" id="stage-2">
+  <div class="sec-h">
+    <div class="sec-n">II</div>
+    <div>
+      <div class="sec-t">Resolución de Internación</div>
+      <div class="sec-s">Datos de la resolución, vigencia y estado</div>
+    </div>
+    <div class="sec-actions">
+      <button class="btn btn-nv btn-sm" onclick="subirDoc(2)">Subir doc</button>
+      <button class="btn btn-gh btn-sm" onclick="mostrarPegarJSON(2)">Pegar JSON</button>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="showTab(2,0)">Resolución</button>
+    <button class="tab" onclick="showTab(2,1)">Especies (traslado)</button>
+  </div>
+
+  <!-- Tab 2.0: Resolución (Datos Resolución + Solicitud Asociada fusionados) -->
+  <div class="tab-panel active" id="t2-0">
+  <div class="tab-body cards">
+
+    <div class="card">
+    <!-- ── Datos Resolución ── -->
+    <div style="font-family:var(--serif);font-size:14px;font-weight:700;color:var(--inkv);margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--gd)">Datos Resolución</div>
+    <div class="info-box">Al ingresar el N° de resolución y el año, se cargarán automáticamente todos los datos desde Google Sheets.</div>
+    <div class="fg" style="grid-template-columns:repeat(6,1fr);gap:10px 14px">
+      <!-- Fila 1: N° Res · Año · Fecha Emisión · Vigencia Desde · Vigencia Hasta -->
+      <div class="ff c1 ff-primary"><label class="lbl"><span class="req">*</span> N° Resolución</label>
+        <input type="number" id="f2-nres" onchange="onRes();autoEstadoRes()" onkeydown="if(event.key==='Enter'){event.preventDefault();onRes();autoEstadoRes();}" style="font-size:16px;font-weight:700;font-family:var(--mono)"></div>
+        <div style="display:flex;gap:6px;margin-top:8px;align-items:center">
+          <input type="file" id="f2-doc-input" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png" style="display:none">
+          <button class="btn btn-gh btn-sm" id="f2-doc-btn" onclick="adjuntarResolucionPDF()" style="font-size:12px"><svg class="ic" aria-hidden="true"><use href="#i-clip"/></svg>Adjuntar Resolución</button>
+          <button class="btn btn-gh btn-sm" id="f2-doc-view" onclick="" style="font-size:12px;display:none"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>Ver Resolución</button>
+          <input type="hidden" id="f2-doc-link-hidden">
+        </div>
+        <div style="margin-top:6px">
+          <input type="file" id="f2-extract-input" accept=".pdf,.jpg,.jpeg,.png" style="display:none">
+          <button class="btn btn-gh btn-sm" onclick="extraerDatosDocumento('f2')" style="font-size:12px;color:var(--gd)"><svg class="ic" aria-hidden="true"><use href="#i-file-in"/></svg>Extraer datos del documento</button>
+          <div id="f2-extract-result" style="margin-top:6px"></div>
+        </div>
+
+      <div class="ff c1"><label class="lbl">Año Emisión</label>
+        <input type="number" id="f2-anio-res" placeholder="ej. 2025" oninput="onRes()" style="font-family:var(--mono)"></div>
+      <div class="ff c2"><label class="lbl">Fecha Emisión</label><input type="date" id="f2-fres" oninput="onFRes();autoSetVigDesde()"></div>
+      <div class="ff c2"><label class="lbl">Vigencia Desde</label><input type="date" id="f2-vigdesde" oninput="this.dataset.autoSet='0';calcVigencia()"></div>
+      <!-- Fila 2: Vigencia Hasta · Prórroga · Res. Mod · Fec. Mod -->
+      <div class="ff c2"><label class="lbl">Vigencia Hasta <span class="auto">CALC</span></label><input type="date" id="f2-vighasta" readonly></div>
+      <div class="ff c2"><label class="lbl">Prórroga / Nueva Vigencia</label><input type="date" id="f2-prorroga" oninput="onProrroga()">
+        <div style="display:flex;gap:4px;margin-top:4px">
+          <button type="button" class="btn btn-gh btn-sm" style="font-size:12px;padding:2px 7px" onclick="aplicarProrroga(30)" title="Extiende la vigencia 30 días desde la fecha vigente más reciente">+30d</button>
+          <button type="button" class="btn btn-gh btn-sm" style="font-size:12px;padding:2px 7px" onclick="aplicarProrroga(15)" title="Extiende la vigencia 15 días desde la fecha vigente más reciente">+15d</button>
+        </div>
+      </div>
+      <div class="ff c1"><label class="lbl">N° Res. Modificación</label><input id="f2-res-mod" style="font-family:var(--mono)"></div>
+      <div class="ff c1"><label class="lbl">Fec. Modificación</label><input type="date" id="f2-fres-mod"></div>
+      <!-- Fila 3: Vigencia Final Desde · Hasta · Estado · Recibida · Proceso -->
+      <div class="ff c2"><label class="lbl">Vigencia Final Desde</label><input type="date" id="f2-vfin-desde"></div>
+      <div class="ff c2"><label class="lbl">Vigencia Final Hasta</label><input type="date" id="f2-vfin-hasta" oninput="onVfinHasta()"></div>
+      <div class="ff c1"><label class="lbl">Estado Resolución</label>
+        <select id="f2-estado"><option value="">—</option><option>Sin Firma</option><option>Enviada a Firma Res. Ingreso</option><option>Vencida</option><option>Vigente</option></select></div>
+      <div class="ff c1 ff-secondary"><label class="lbl">Recibida</label>
+        <select id="f2-recibida"><option value="">—</option><option>Si</option><option>No</option></select></div>
+      <div class="ff c2 ff-secondary"><label class="lbl">Proceso <span class="auto">AUTO</span></label>
+        <select id="f2-proceso"><option value="Sin Res.">Sin Res.</option><option value="Con Res.">Con Res.</option></select></div>
+    </div>
+
+    </div>
+
+    <div class="card">
+    <!-- ── Solicitud Asociada ── -->
+    <div style="font-family:var(--serif);font-size:14px;font-weight:700;color:var(--inkv);margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--gd)">Solicitud Asociada</div>
+    <div class="fg" style="grid-template-columns:repeat(6,1fr);gap:10px 14px">
+      <div class="ff c1"><label class="lbl"><span class="ro">REF</span> N° Solicitud</label><input id="r-nsol" readonly></div>
+      <div class="ff c1"><label class="lbl"><span class="ro">REF</span> Fecha Solicitud</label><input id="r-fsol" readonly></div>
+      <div class="ff c1"><label class="lbl"><span class="ro">REF</span> Tránsito</label><input id="r-transito" readonly></div>
+      <div class="ff c3"><label class="lbl"><span class="ro">REF</span> Importador</label><input id="r-imp" readonly></div>
+      <div class="ff c1"><label class="lbl"><span class="ro">REF</span> RUT</label><input id="r-rut" readonly></div>
+      <div class="ff c2"><label class="lbl"><span class="ro">REF</span> País Origen</label><input id="r-pais" readonly></div>
+      <div class="ff c2"><label class="lbl"><span class="ro">REF</span> Proveedor
+        <button type="button" onclick="habilitarEdicionProveedor()" title="Modificar Proveedor (registrar N° Res. Modificación y Fecha)" style="background:none;border:none;cursor:pointer;font-size:12px;padding:0 0 0 4px"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button>
+      </label><input id="r-prov" readonly oninput="sv('f1-prov', this.value); cacheField('f1-prov')">
+      <div id="prov-edit-hint" style="display:none;font-size:12px;color:var(--gd);margin-top:3px">Editando — registre N° Res. Modificación y Fecha</div>
+      </div>
+      <div class="ff c1"><label class="lbl"><span class="ro">REF</span> Uso</label><input id="r-uso" readonly></div>
+      <div class="ff c1"><label class="lbl"><span class="ro">REF</span> Cod. Vivero</label><input id="r-vivero" readonly></div>
+    </div>
+  </div>
+
+  </div>
+  </div>
+
+  <!-- Tab 2.1: Especies -->
+  <div class="tab-panel" id="t2-1">
+  <div class="tab-body">
+    <div class="info-box">Datos trasladados automáticamente desde la Etapa I. Edite solo si difieren de la resolución.</div>
+    <div class="tbl-wrap">
+    <table class="tbl" id="res-esp-tbl">
+      <thead><tr>
+        <th style="text-align:center">Especie / Hibrido</th><th style="text-align:center">Variedad(es)</th><th style="text-align:center">Tipo Material</th><th style="text-align:center">Cantidad</th><th style="text-align:center">Uso</th>
+      </tr></thead>
+      <tbody id="res-esp-body"></tbody>
+    </table>
+    </div>
+  </div>
+  </div>
+
+  <div class="stage-nav">
+    <button class="btn btn-gh btn-sm" onclick="goStage(1)">&#8592; I. Solicitud</button>
+    <span class="stage-pg">2 / 7</span>
+    <button class="btn btn-nv btn-sm" onclick="goStage(3)">III. Ingreso ECA &#8594;</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     ETAPA III — INGRESO ECA
+════════════════════════════════════ -->
+<div class="stage" id="stage-3">
+  <div class="sec-h">
+    <div class="sec-n">III</div>
+    <div>
+      <div class="sec-t">Ingreso y Establecimiento ECA</div>
+      <div class="sec-s">Recepción, establecimiento y verificación del material ingresado</div>
+    </div>
+    <div class="sec-actions">
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="showTab(3,0)">Verificación y Establecimiento del Material</button>
+    <button class="tab" onclick="showTab(3,1);renderConsolidadoEspecies()">Consolidado por Especie</button>
+  </div>
+
+  <!-- Tab 3.1: Verificación y Establecimiento (merged) -->
+  <div class="tab-panel active" id="t3-0">
+  <div class="tab-body">
+    <div id="res-bar-3" class="res-bar" style="display:none">
+      <div><div class="rb-lbl">Resolución</div><div class="rb-val" id="rb3-res">—</div></div>
+      <div class="rb-sep"></div>
+      <div><div class="rb-lbl">Importador</div><div class="rb-txt" id="rb3-imp">—</div></div>
+      <div class="rb-sep"></div>
+      <div><div class="rb-lbl">Solicitud</div><div class="rb-txt" id="rb3-sol">—</div></div>
+    </div>
+    <div class="fg" style="grid-template-columns:repeat(6,1fr);gap:10px 14px">
+      <!-- Fila 1: Fecha ingreso · Año · Cubículo · Cubículo 2 -->
+      <div class="ff c2 ff-primary"><label class="lbl">Fecha Ingreso ECA</label><input type="date" id="f3-fing" oninput="calcAnioIng()"></div>
+      <div class="ff c1"><label class="lbl">Año Ingreso <span class="auto">AUTO</span></label><input id="f3-anio" readonly style="font-family:var(--mono)"></div>
+      <div class="ff c2 ff-primary"><label class="lbl">Cubículo</label>
+        <select id="f3-cub"><option value="">— Seleccionar —</option></select></div>
+      <div class="ff c1"><label class="lbl">Cubículo 2 <span style="font-size:12px;color:var(--g400);font-weight:300">(opcional)</span></label>
+        <select id="f3-cub2"><option value="">—</option></select></div>
+      <!-- Fila 2: Fecha injertación · Fecha levantamiento · N° Plantas · N° Variedades · Estado -->
+      <div class="ff c2"><label class="lbl">Fecha Injertación / Plantación</label><input type="date" id="f3-finj" oninput="calcLev()"></div>
+      <div class="ff c2"><label class="lbl">Fecha Levantamiento Est. <span class="auto">CALC</span></label><input type="date" id="f3-flev" readonly></div>
+      <div class="ff c2"><label class="lbl">Fecha Brotación 1 <span class="auto">día 30–45</span></label><input type="date" id="f3-frc1" oninput="evaluarRecuento();markDirty()"></div>
+      <div class="ff c2"><label class="lbl">Fecha Brotación 2 <span class="auto">antes del muestreo</span></label><input type="date" id="f3-frc2" oninput="evaluarRecuento();markDirty()"></div>
+      <input type="hidden" id="f3-aviso">
+      <div class="ff c1"><label class="lbl">N° Plantas Estab.</label><input type="number" id="f3-nplan" min="0"></div>
+      <div class="ff c1"><label class="lbl">N° Variedades</label><input type="number" id="f3-nvar" min="0"></div>
+      <div class="ff c2"><label class="lbl">Estado</label>
+        <select id="f3-estado" onchange="onS3Estado()">
+          <option value="">—</option>
+          <option>Injertada</option><option>No Recibida</option>
+          <option>No Recibida/Destruida en Punto de Ingreso</option>
+          <option>Plantada</option><option>Recibida</option>
+        </select></div>
+      <div class="ff c2"><label class="lbl">N° Res. Destrucción/Eliminación</label><input id="f3-resdestr" oninput="cacheField('f3-resdestr')" placeholder="ej. 300/2026"></div>
+      <div class="ff c2"><label class="lbl">Fecha Res. Destrucción/Eliminación</label><input type="date" id="f3-fresdestr" oninput="cacheField('f3-fresdestr')"></div>
+    </div>
+
+    <div id="recuento-estado" style="margin-top:14px"></div>
+
+    <!-- Tabla fusionada: Verificación + Establecimiento -->
+    <div style="margin-top:18px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+        <div style="font-size:12px;color:var(--g600)">Verifique el material recibido y registre las plantas establecidas.</div>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-gh btn-sm" onclick="addVerifRow()">+ Agregar fila</button>
+        </div>
+      </div>
+      <div class="vb-tb" id="vb-tb">
+        <label class="vb-srch" for="vb-q"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="vb-q" type="search" autocomplete="off" placeholder="Buscar variedad o especie…" oninput="_vbFiltrar()" onkeydown="if(event.key==='Escape'){this.value='';_vbFiltrar();}else if(event.key==='Enter'){event.preventDefault();_vbIrPrimera();}"><kbd>Esc</kbd></label>
+        <span class="vb-cnt" id="vb-cnt"></span>
+        <span class="vb-lbl">Orden</span>
+        <span class="vb-seg" id="vb-seg"><button type="button" data-o="m" onclick="_vbOrdenar('m')" title="Mismo orden que la hoja de terreno, la ficha TDM y las etiquetas">Hoja de terreno / TDM (M)</button><button type="button" data-o="alfa" onclick="_vbOrdenar('alfa')">Alfabético</button><button type="button" data-o="orig" onclick="_vbOrdenar('orig')">Original</button></span>
+        <span style="flex:1"></span>
+        <button type="button" class="btn btn-gh btn-sm" onclick="_vbPegarAyuda()" title="Pegar varios valores desde Excel en una columna">Pegar columna</button>
+        <button type="button" class="btn btn-gh btn-sm" onclick="_vbAtajos()" title="Atajos de teclado de la tabla">Atajos</button>
+      </div>
+      <div id="vmue-resumen" class="vmue-res" hidden></div>
+      <div class="tbl-wrap">
+      <table class="tbl" id="verif-tbl">
+        <thead>
+          <!-- Row 1: section headers -->
+          <tr>
+            <th rowspan="2" style="width:44px;text-align:center;padding:7px 5px;cursor:pointer;user-select:none"
+              onclick="toggleAllVerifChecks()" title="Marcar/desmarcar todos">
+              <span id="ok-all-icon" style="font-size:15px;font-weight:300;font-family:var(--serif);color:var(--gd)">✓</span>
+              <div style="font-size:12px;color:rgba(255,255,255,.5);margin-top:1px">todos</div>
+            </th>
+            <th rowspan="2" style="width:52px;text-align:center" title="N° de muestra (M) de la etiqueta, asignado en Etapa IV">M</th>
+            <th rowspan="2" style="width:160px;text-align:center">Especie / Híbrido</th>
+            <th rowspan="2" style="width:110px;text-align:center">Variedad(es)</th>
+            <th rowspan="2" style="width:100px;text-align:center">Tipo Material</th>
+            <th colspan="2" style="text-align:center;border-bottom:1px solid var(--g200);background:var(--g50);font-size:12px;letter-spacing:.3px;text-transform:uppercase;color:var(--g600)">Verificación del Material Recibido</th>
+            <th colspan="4" style="text-align:center;border-bottom:1px solid var(--g200);background:var(--gold-bg);font-size:12px;letter-spacing:.3px;text-transform:uppercase;color:var(--g700)">Establecimiento del Material</th>
+            <th rowspan="2" style="width:150px;text-align:center" title="Calculado: vale R2; si no hay R2, R1. Con 0 plantas no se muestrea.">Muestreo</th>
+            <th rowspan="2" style="text-align:left">Observaciones</th>
+            <th rowspan="2" style="width:28px"></th>
+          </tr>
+          <!-- Row 2: sub-headers -->
+          <tr>
+            <th style="width:75px;text-align:center;font-size:12px">Cant. Decl.</th>
+            <th style="width:75px;text-align:center;font-size:12px">Cant. Real</th>
+            <th style="width:95px;text-align:center;font-size:12px;background:var(--gold-bg);color:#000">
+              N° Plantas Establ.
+              <div style="margin-top:3px;visibility:hidden">
+                <button style="background:transparent;border:none;padding:1px 6px;font-size:12px">↓ Llenar</button>
+              </div>
+            </th>
+            <th style="width:92px;text-align:center;font-size:12px;background:var(--gold-bg);color:#000" title="Brotación 1: entre los 30 y 45 días después de la injertación">
+              Brotadas R1
+              <div style="font-size:12px;font-weight:400;color:var(--g600);margin-top:2px">día 30–45</div>
+              <div class="vb-hb"><button type="button" class="o" onclick="_vbIgualEstab('vbr1')" title="Copia N° Plantas Establ. a las celdas vacías de R1 (filas visibles)">= Establ.</button><button type="button" onclick="_vbLlenarAbrir('vbr1',this)" title="Llenar R1 con un valor">↓ Llenar</button></div>
+            </th>
+            <th style="width:92px;text-align:center;font-size:12px;background:var(--gold-bg);color:#000" title="Brotación 2: antes de la primera toma de muestra">
+              Brotadas R2
+              <div style="font-size:12px;font-weight:400;color:var(--g600);margin-top:2px">antes del muestreo</div>
+              <div class="vb-hb"><button type="button" class="o" onclick="_vbIgualCol('vbr2','vbr1')" title="Copia Brotadas R1 a las celdas vacías de R2 (filas visibles)">= R1</button><button type="button" onclick="_vbLlenarAbrir('vbr2',this)" title="Llenar R2 con un valor">↓ Llenar</button></div>
+            </th>
+            <th style="width:110px;text-align:center;font-size:12px;background:var(--gold-bg);color:#000" title="Valor vigente: R2 si existe; si no, R1. Si no hay brotaciones registradas, se ingresa a mano.">
+              N° Plantas Brotadas (vigente)
+              <div style="margin-top:3px">
+                <button onclick="_vbLlenarAbrir('vbrot',this)" title="Llenar con un valor (solo filas sin R1/R2)"
+                  style="background:var(--nv);color:#fff;border:none;border-radius:6px;padding:1px 6px;
+                  font-size:12px;cursor:pointer;font-weight:600">↓ Llenar</button>
+              </div>
+            </th>
+          </tr>
+        </thead>
+        <tbody id="verif-body"></tbody>
+      </table>
+      </div>
+    </div>
+
+  </div>
+  </div>
+
+  <!-- Tab 3.2: Consolidado por Especie -->
+  <div class="tab-panel" id="t3-1">
+  <div class="tab-body">
+    <div id="esp-consolidado"></div>
+  </div>
+  </div>
+
+  <div class="stage-nav" style="flex-wrap:wrap;gap:6px">
+    <button class="btn btn-gh btn-sm" onclick="goStage(2)">&#8592; II. Resolución</button>
+    <span class="stage-pg">3 / 7</span>
+    <div style="display:flex;gap:5px">
+      <button class="btn btn-gh btn-sm" onclick="generarActaRecepcion()" title="PDF"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>Acta Recepción</button>
+      <button class="btn btn-gh btn-sm" onclick="generarActaInjertacion()" title="PDF"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>Acta Injertación</button>
+      <button class="btn btn-gh btn-sm" onclick="generarFichaCPE()" title="PDF"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>Ficha CPE</button>
+    </div>
+    <button class="btn btn-nv btn-sm" onclick="goStage(4)">IV. Análisis &#8594;</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     ETAPA IV — ANALISIS
+════════════════════════════════════ -->
+<div class="stage" id="stage-4">
+  <div class="sec-h">
+    <div class="sec-n">IV</div>
+    <div>
+      <div class="sec-t">Análisis Fitosanitarios</div>
+      <div class="sec-s">Virus · Hongos · Bacterias · Fitoplasmas · Entomológico · Nematológico</div>
+    </div>
+    <div class="sec-actions">
+      <button class="btn btn-gh btn-sm" onclick="autoCargarAnalisis()">Auto-cargar plagas</button>
+      <div class="dd">
+        <button type="button" class="btn btn-gh btn-sm" aria-haspopup="menu" aria-expanded="false" onclick="ddToggle(this,event)">Muestreo<svg class="ic" aria-hidden="true"><use href="#i-chev-d"/></svg></button>
+        <div class="dd-menu" role="menu">
+          <button type="button" role="menuitem" onclick="ddClose();sugerirFechasMuestreo()" title="Calcula y completa fechas estimadas de muestreo vacías según lógica estacional">Sugerir fechas de muestreo</button>
+          <button type="button" role="menuitem" onclick="ddClose();abrirHojaTerrenoRegistro()" title="Hoja de terreno solo de esta resolución: tabla de variedades por N° M y resumen SISVEG / SPS de cada fecha de muestreo"><svg class="ic" aria-hidden="true"><use href="#i-printer"/></svg>Hoja de terreno de esta resolución</button>
+          <button type="button" role="menuitem" onclick="ddClose();abrirEtiquetasMuestreoEtapa4()" title="Etiquetas para las bolsas de muestra, antes de tener folio y correlativo">Etiquetas de muestreo</button>
+          <button type="button" role="menuitem" onclick="ddClose();abrirMuestrasTomadas()" title="Marcar qué muestras (N° M) se tomaron">Marcar muestras tomadas</button>
+          <button type="button" role="menuitem" onclick="ddClose();abrirPostergarMuestreo()" title="Reprogramar un muestreo (p.ej. brotación insuficiente); corre en cascada FEM y CCAA de los análisis siguientes">Postergar muestreo</button>
+          <button type="button" role="menuitem" onclick="ddClose();abrirComplementario()" title="Registrar variedades que quedaron sin muestrear: crea análisis complementarios con sus propias fechas de cambio de condiciones (CCAA) y muestreo (TDM)">Registrar variedades sin muestrear</button>
+          <button type="button" role="menuitem" onclick="ddClose();abrirResumenSisveg()" title="Muestras, plagas y análisis por tipo y especie, con totales, para SISVEG y la SPS">Resumen SISVEG / SPS</button>
+          <button type="button" role="menuitem" onclick="ddClose();abrirPlagasPorVariedad()" title="Cuadro de qué plagas se analizan en cada variedad, según brotación; filtro por análisis, impresión y Excel">Plagas por variedad</button>
+          <hr>
+          <button type="button" role="menuitem" onclick="ddClose();abrirFichaTdm()" title="Ficha para archivo en papel: plagas a analizar, muestreos con folio y correlativos SISVEG, fechas de ingreso e injertación"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>Ficha bitácora TDM (Word / PDF)</button>
+        </div>
+      </div>
+      <button class="btn btn-gh btn-sm" onclick="abrirModalCondiciones(document.getElementById('f1-nsol')?.value||'')" title="Solicitar cambio de condiciones ambientales para esta solicitud"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Cambio Condiciones</button>
+      <span id="cond-badge-ficha" class="badge badge-gd" style="display:none;font-size:12px"></span>
+    </div>
+  </div>
+  <div id="cond-bitacora-wrap" style="margin-bottom:14px">
+    <div style="display:flex;align-items:center;gap:8px;cursor:pointer" onclick="_toggleBitacoraCondiciones()">
+      <span id="cond-bit-toggle-icon" style="font-size:12px;transition:transform .15s">▶</span>
+      <span style="font-size:12px;font-weight:600;color:var(--g600)"><svg class="ic" aria-hidden="true"><use href="#i-thermo"/></svg>Bitácora Condiciones Ambientales</span>
+      <span id="cond-bit-count" style="font-size:12px;color:var(--g400)"></span>
+    </div>
+    <div id="cond-bitacora-body" style="display:none;margin-top:8px;border:1px solid var(--g200);border-radius:var(--rs);overflow:auto;max-height:260px">
+      <table class="tbl" style="width:100%">
+        <thead><tr>
+          <th>Fecha Envío</th><th>Cambio</th><th>Enviado a</th><th>Fecha Real del Cambio</th><th>Confirmado por</th><th></th>
+        </tr></thead>
+        <tbody id="cond-bitacora-tbody"><tr><td colspan="6" style="text-align:center;padding:10px;color:var(--g400)">Sin registros.</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="tabs" id="tabs-4">
+    <button class="tab active" onclick="showTab(4,0)">Virológico</button>
+    <button class="tab" onclick="showTab(4,1)">Micológico</button>
+    <button class="tab" onclick="showTab(4,2)">Bacteriológico</button>
+    <button class="tab" onclick="showTab(4,3)">Fitoplasma</button>
+    <button class="tab" onclick="showTab(4,4)">Entomológico</button>
+    <button class="tab" onclick="showTab(4,5)">Nematológico</button>
+  </div>
+
+  <div id="res-bar-4" class="res-bar" style="display:none;border-radius:0">
+    <div><div class="rb-lbl">Resolución</div><div class="rb-val" id="rb4-res">—</div></div>
+    <div class="rb-sep"></div>
+    <div><div class="rb-lbl">Importador</div><div class="rb-txt" id="rb4-imp">—</div></div>
+  </div>
+
+  <div id="compl-banner" style="display:none;margin:10px 0 0"></div>
+
+  <!-- Analysis tabs - one per type -->
+  <div id="an-tabs-wrap">
+    <div class="tab-panel active" id="t4-0"><div class="tab-body" id="an-body-0"></div></div>
+    <div class="tab-panel" id="t4-1"><div class="tab-body" id="an-body-1"></div></div>
+    <div class="tab-panel" id="t4-2"><div class="tab-body" id="an-body-2"></div></div>
+    <div class="tab-panel" id="t4-3"><div class="tab-body" id="an-body-3"></div></div>
+    <div class="tab-panel" id="t4-4"><div class="tab-body" id="an-body-4"></div></div>
+    <div class="tab-panel" id="t4-5"><div class="tab-body" id="an-body-5"></div></div>
+  </div>
+
+  <div class="stage-nav">
+    <button class="btn btn-gh btn-sm" onclick="goStage(3)">&#8592; III. ECA</button>
+    <span class="stage-pg">4 / 7</span>
+    <button class="btn btn-nv btn-sm" onclick="goStage(5)">V. Cobro &#8594;</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     ETAPA V — COBRO
+════════════════════════════════════ -->
+<div class="stage" id="stage-5">
+  <div class="sec-h">
+    <div class="sec-n">V</div>
+    <div>
+      <div class="sec-t">Cobro SPS / CORE</div>
+      <div class="sec-s">Cobro por análisis y por estadía en ECA</div>
+    </div>
+    <div class="sec-actions">
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="showTab(5,0)">Cobro Análisis</button>
+    <button class="tab" onclick="showTab(5,1);renderEstimacionCobro()">Estimación Análisis</button>
+  </div>
+
+  <!-- Tab 5.1: Cobro analisis -->
+  <div class="tab-panel active" id="t5-0">
+  <div class="tab-body">
+    <div class="info-box">Datos trasladados desde la Etapa IV. Complete SPS y CORE por cada análisis.</div>
+    <div class="tbl-wrap">
+    <table class="tbl" id="cobro-tbl" style="table-layout:fixed;width:100%">
+      <thead><tr id="cobro-thead-row">
+        <th data-cobro-col="chk"     style="width:32px;position:relative"></th>
+        <th data-cobro-col="mu"      style="width:11%;text-align:center;position:relative">Muestreo<span class="cobro-col-resize" data-col="mu"></span></th>
+        <th data-cobro-col="plaga"   style="width:33%;text-align:left;padding-left:8px;position:relative">Patógeno / plaga<span class="cobro-col-resize" data-col="plaga"></span></th>
+        <th data-cobro-col="nan"     style="width:7%;text-align:center;position:relative">N° An.<span class="cobro-col-resize" data-col="nan"></span></th>
+        <th data-cobro-col="sps"     style="width:14%;text-align:center;position:relative">N° SPS<span class="cobro-col-resize" data-col="sps"></span></th>
+        <th data-cobro-col="aviso"   style="width:7%;text-align:center;position:relative">Aviso<span class="cobro-col-resize" data-col="aviso"></span></th>
+        <th data-cobro-col="core"    style="width:14%;text-align:center;position:relative">N° CORE<span class="cobro-col-resize" data-col="core"></span></th>
+        <th data-cobro-col="estado"  style="width:11%;text-align:center;position:relative">Estado<span class="cobro-col-resize" data-col="estado"></span></th>
+      </tr></thead>
+      <tbody id="cobro-body"></tbody>
+    </table>
+    </div>
+    <div id="cobro-total" style="margin-top:12px;padding:10px 14px;background:var(--gold-bg);border-radius:var(--rs);font-size:12px;color:var(--g700)">
+      Complete los análisis en la Etapa IV para ver el cálculo.
+    </div>
+  </div>
+  </div>
+
+  <!-- Tab 5.2: Estimación de Análisis -->
+  <div class="tab-panel" id="t5-1">
+  <div class="tab-body">
+    <div class="info-box">Estimación basada en variedades establecidas (Cant. Real) × plagas por especie y zona de origen. Solo referencia — el cobro real se registra en "Cobro Análisis".</div>
+    <div id="estimacion-cobro-body"></div>
+  </div>
+  </div>
+
+  <div class="stage-nav">
+    <button class="btn btn-gh btn-sm" onclick="goStage(4)">&#8592; IV. Análisis</button>
+    <span class="stage-pg">5 / 7</span>
+    <button class="btn btn-nv btn-sm" onclick="goStage(6)">VI. Recuento &#8594;</button>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     ETAPA VI — CIERRE
+════════════════════════════════════ -->
+<div class="stage" id="stage-6">
+  <div class="sec-h">
+    <div class="sec-n">VI</div>
+    <div>
+      <div class="sec-t">Recuento Final</div>
+      <div class="sec-s">Plantas finales con cobro estadía</div>
+    </div>
+    <div class="sec-actions">
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="showTab(6,0)">Plantas Finales</button>
+  </div>
+
+  <!-- Tab 6.1: Plantas finales -->
+  <div class="tab-panel active" id="t6-0">
+  <div class="tab-body">
+    <div class="info-box">Confirme o corrija la cantidad de plantas obtenidas al final del proceso. Datos pre-cargados desde Etapa III. Desmarque "Entregar" en las variedades que <b>no</b> se entregarán en esta acta (análisis pendiente, resultado positivo, etc.): quedarán fuera del conteo final y del Acta de Entrega.</div>
+    <div class="tbl-wrap">
+    <table class="tbl" id="plantas-tbl">
+      <thead><tr>
+        <th>Especie / Híbrido</th>
+        <th style="text-align:center">Variedad</th>
+        <th style="text-align:center">N° Plantas Estab.</th>
+        <th style="text-align:center">N° Plantas Finales</th>
+        <th style="width:60px;text-align:center">Entregar</th>
+        <th style="text-align:center">N° SPS Estadía</th>
+        <th style="width:80px;text-align:center">Aviso</th>
+        <th style="text-align:center">N° CORE Estadía</th>
+        <th style="text-align:center">Observaciones</th>
+      </tr></thead>
+      <tbody id="plantas-body"></tbody>
+    </table>
+    </div>
+    <div id="pend-entrega-box" style="margin-top:14px;padding:12px 14px;border:1px solid var(--gold-bd);background:var(--gold-bg);border-radius:var(--rs)">
+      <div style="font-family:var(--serif);font-weight:700;font-size:13px;color:var(--inkv);margin-bottom:6px">Entrega Parcial — Registro de Variedades Pendientes</div>
+      <div id="pend-var-list" style="font-size:12px;font-family:var(--mono);margin-bottom:8px;color:var(--inkv)">Sin variedades pendientes.</div>
+      <label class="lbl">Observaciones / Motivo (se guarda con el registro, para gestionar resolución complementaria)</label>
+      <textarea id="f6-var-pend" oninput="cacheField('f6-var-pend')" rows="2" placeholder="Ej: Variedad X queda pendiente por análisis de Xylella fastidiosa; se tramitará resolución complementaria una vez recibido el resultado."></textarea>
+    </div>
+  </div>
+  </div>
+
+
+  <div class="stage-nav" style="flex-wrap:wrap;gap:6px">
+    <button class="btn btn-gh btn-sm" onclick="goStage(5)">&#8592; V. Cobro</button>
+    <span class="stage-pg">6 / 7</span>
+    <button class="btn btn-gh btn-sm" onclick="generarRecuentoPlantas()" title="PDF"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>Recuento Plantas</button>
+    <button class="btn btn-nv btn-sm" onclick="goStage(7)">VII. Término &#8594;</button>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     ETAPA VII — RESOLUCIÓN DE TÉRMINO
+════════════════════════════════════ -->
+<div class="stage" id="stage-7">
+  <div class="sec-h">
+    <div class="sec-n">VII</div>
+    <div>
+      <div class="sec-t">Resolución de Término</div>
+      <div class="sec-s">Cierre del proceso, firma y entrega</div>
+    </div>
+    <div class="sec-actions">
+      <button class="btn btn-gh btn-sm" onclick="abrirFichaTdm(null,{resultados:true})" title="Versión final de la ficha bitácora TDM para el archivo del expediente, con resultados"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>Ficha bitácora TDM</button>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="showTab(7,0)">Resolución Término</button>
+  </div>
+
+<!-- Tab 7.1: Resolucion de Termino -->
+  <div class="tab-panel" id="t7-0">
+  <div class="tab-body">
+    <div class="info-box">Complete los datos de la resolución de término y el estado de cierre del proceso.</div>
+    <div class="fg" style="grid-template-columns:repeat(6,1fr);gap:10px 14px">
+      <div class="ff c1 ff-primary"><label class="lbl">N° Res. Término <span class="req">*</span></label><input id="f6-nrest" oninput="cacheField('f6-nrest')" style="font-family:var(--mono)" placeholder="Ej: 1234"></div>
+      <div class="ff c2"><label class="lbl">Fecha Res. Término</label><input type="date" id="f6-frterm" oninput="cacheField('f6-frterm')"></div>
+      <div class="ff c2"><label class="lbl">Estado A Firma</label>
+        <select id="f6-afirma" onchange="cacheField('f6-afirma')"><option value="">—</option><option>Pendiente Envío a Firma</option><option>Enviado a Firma</option><option>Firmada</option></select></div>
+      <div class="ff c1"><label class="lbl">Terminada</label>
+        <select id="f6-term" onchange="cacheField('f6-term');_complAvisoLiberacion(this)"><option value="">—</option><option>SI</option><option>NO</option></select></div>
+    </div>
+    <hr class="divider">
+    <div class="fg" style="grid-template-columns:repeat(6,1fr);gap:10px 14px">
+      <div class="ff c1"><label class="lbl">Liberada</label>
+        <select id="f6-lib" onchange="cacheField('f6-lib');_complAvisoLiberacion(this)"><option value="">—</option><option>SI</option><option>NO</option></select></div>
+      <div class="ff c2"><label class="lbl">Fecha Entrega</label><input type="date" id="f6-fent" oninput="cacheField('f6-fent');autoStatusPorEntrega()"></div>
+      <div class="ff c2"><label class="lbl">Status Final</label>
+        <select id="f6-stat" onchange="updateStatusBadge();cacheField('f6-stat')" onchange="updateStatusBadge()">
+          <option value="">—</option><option>A destruir</option><option>Destruida</option>
+          <option>Eliminada</option><option>Desistida</option>
+          <option>Entregada</option><option>Liberada</option><option>No Recibida</option>
+          <option>No Prosperó</option><option>Terminada</option>
+        </select></div>
+      <div class="ff c2"><label class="lbl">N° Res. Destrucción/Eliminación</label><input id="f6-resdestr" oninput="cacheField('f6-resdestr')" placeholder="ej. 300/2026"></div>
+      <div class="ff c2"><label class="lbl">Fecha Res. Destrucción/Eliminación</label><input type="date" id="f6-fresdestr" oninput="cacheField('f6-fresdestr')"></div>
+      <div class="ff c1">
+        <label class="lbl">Status</label>
+        <div id="f6-stat-badge" style="padding:6px 8px;min-height:34px;display:flex;align-items:center">
+          <span id="status-badge-display" class="badge badge-nv" style="display:none"></span>
+        </div>
+      </div>
+      <div class="ff c4"><label class="lbl">Observaciones</label><textarea id="f6-obs" oninput="cacheField('f6-obs')" rows="3" placeholder="Observaciones generales del cierre..."></textarea></div>
+    </div>
+    <hr class="divider">
+    <!-- Firma section -->
+    <div style="background:var(--gold-bg);border:1px solid var(--gold-bd);border-radius:var(--rs);padding:14px;margin-top:4px">
+      <div style="font-family:var(--serif);font-size:14px;font-weight:700;color:var(--inkv);margin-bottom:12px">Datos de Firma</div>
+      <div class="fg" style="grid-template-columns:repeat(6,1fr);gap:10px 14px">
+        <div class="ff c3"><label class="lbl">Responsable SAG</label><input id="f6-firma-resp" placeholder="Nombre del funcionario..."></div>
+        <div class="ff c2"><label class="lbl">Cargo</label><input id="f6-firma-cargo" placeholder="Inspector, Profesional..."></div>
+        <div class="ff c1"><label class="lbl">Teléfono</label><input id="f6-firma-tel" placeholder="+56 2 ..."></div>
+        <div class="ff c3"><label class="lbl">Email</label><input type="email" id="f6-firma-email" placeholder="correo@sag.gob.cl"></div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <div class="stage-nav" style="flex-wrap:wrap;gap:6px">
+    <button class="btn btn-gh btn-sm" onclick="goStage(6)">&#8592; VI. Recuento Final</button>
+    <span class="stage-pg">7 / 7</span>
+    <div style="display:flex;gap:5px">
+      <button type="button" class="btn btn-gh btn-sm" onclick="subirDoc(3)" style="font-size:12px;color:var(--gd)" title="Acepta PDF, imagen o Word — resolución de término firmada o informe de término (F-IIT-IMP-PA-016)"><svg class="ic" aria-hidden="true"><use href="#i-file-in"/></svg>Extraer datos del documento</button>
+      <button type="button" class="btn btn-gh btn-sm" onclick="generarBorradorTerminoCPE()" title="Genera borrador Word de Resolución de Término CPE"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>Borrador Res. Término</button>
+      <button class="btn btn-gh btn-sm" onclick="generarInformeTermino()" title="PDF"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>Informe Término</button>
+      <button class="btn btn-gh btn-sm" onclick="generarActaEntrega()" title="PDF"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>Acta Entrega</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     HISTORIAL Y BUSQUEDA
+════════════════════════════════════ -->
+<div class="stage" id="stage-hist">
+  <div class="sec-h">
+    <div class="sec-n">H</div>
+    <div><div class="sec-t">Búsqueda</div><div class="sec-s">Expedientes, filas de análisis, informes y calidad de datos</div></div>
+    <div class="sec-actions">
+      <button class="btn btn-gh btn-sm" onclick="recargar()"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Actualizar</button>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" id="panel-tab-1" onclick="showPanelTab(1)">Expedientes</button>
+    <button class="tab" id="panel-tab-0" onclick="showPanelTab(0)">Filas de análisis</button>
+    <button class="tab" id="panel-tab-2" onclick="showPanelTab(window._infSub||2)">Informes</button>
+    <button class="tab" id="panel-tab-6" onclick="showPanelTab(6)">Calidad de datos</button>
+  </div>
+  <div id="panel-content-6" class="tab-panel">
+  <div class="tab-body" style="border-radius:0 0 var(--r) var(--r);padding:14px">
+    <div style="font-size:12.5px;color:#475569;margin:0 0 12px">Expedientes con fechas incoherentes, muestras sin folio SISVEG, campos obligatorios vacíos o cierre incompleto. «Corregir» abre la etapa donde se completa el dato.</div>
+    <div id="cq-box"></div>
+  </div>
+  </div>
+  <div id="panel-content-0" class="tab-panel">
+  <div class="tab-body" style="border-radius:0 0 var(--r) var(--r);padding:14px">
+    <!-- Filtros globales -->
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+      <input id="hq" placeholder="Búsqueda libre..." style="flex:1;min-width:160px" oninput="filterHist()">
+      <select id="hest" onchange="filterHist()" style="min-width:130px"><option value="">Estado analisis</option><option>Analizada</option><option>En analisis</option><option>No Analizada</option><option>Sin sintomas</option></select>
+      <select id="hres" onchange="filterHist()" style="min-width:100px"><option value="">Resultado</option><option>N/A</option><option>Negativo</option><option>Positivo</option></select>
+      <select id="hstat" onchange="filterHist()" style="min-width:120px"><option value="">Status</option><option>A destruir</option><option>Entregada</option><option>Liberada</option><option>No Recibida</option></select>
+      <button class="btn btn-gh btn-sm" onclick="limpiarFiltrosHist()">Limpiar filtros</button>
+      <button class="btn btn-gh btn-sm" onclick="descargarExcelHistorial()" title="Exporta todas las filas filtradas, no solo la página visible"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Excel</button>
+    </div>
+    <!-- Info + toggle cols -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:6px">
+      <div id="h-info" style="font-size:12px;color:var(--g400);font-family:var(--mono)"></div>
+      <details style="font-size:12px">
+        <summary style="cursor:pointer;color:var(--g400);font-size:12px;font-weight:600;padding:3px 8px;border:1px solid var(--g200);border-radius:6px">Columnas</summary>
+        <div id="col-toggle-wrap" style="position:absolute;z-index:20;background:var(--wh);border:1px solid var(--g200);border-radius:var(--r);padding:10px;margin-top:4px;box-shadow:var(--sh2);display:flex;flex-wrap:wrap;gap:5px;max-width:400px"></div>
+      </details>
+    </div>
+    <!-- Tabla historial -->
+    <div id="hist-table-wrap" style="overflow:auto;height:750px;min-height:220px;max-height:85vh;resize:vertical;border:1px solid var(--g200);border-radius:var(--rs)">
+      <table class="tbl" id="hist-table-main" style="table-layout:auto">
+        <thead id="hist-thead"></thead>
+        <tbody id="ht-body">
+          <tr><td colspan="17" style="text-align:center;padding:30px;color:var(--g400)">Conecte Google Sheets para ver el historial</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="pager" id="h-pager"></div>
+  </div>
+  </div><!-- /panel-content-0 -->
+
+  <!-- Tab: Búsqueda Rápida -->
+  <div id="panel-content-1" class="tab-panel active">
+  <div class="tab-body" style="border-radius:0 0 var(--r) var(--r);padding:14px">
+    <div class="exp-bar">
+      <input id="pb-q" type="search" placeholder="Buscar por Res., Sol., importador, especie, variedad o cubículo" oninput="_pbBuscarDiferido()" onkeydown="if(event.key==='Enter')_pbBuscarYa()" autocomplete="off">
+      <select id="pb-desde" onchange="_pbDesde(this.value)" title="Años que se listan cuando no hay texto de búsqueda"></select>
+      <button type="button" class="btn btn-gh btn-sm" id="pb-av-btn" onclick="_pbAvToggle()" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg>Búsqueda avanzada</button>
+      <button type="button" class="btn btn-gh btn-sm" onclick="limpiarBusqueda()">Limpiar</button>
+    </div>
+    <div id="pb-av" class="pb-av" hidden>
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:10px">
+      <div class="ff c1"><label class="lbl">N° Resolución</label><input type="number" id="pb-res" placeholder="ej. 1590" onkeydown="if(event.key==='Enter')buscarPanel()" style="font-family:var(--mono)"></div>
+      <div class="ff c1"><label class="lbl">Año Res.</label><input type="number" id="pb-anio-res" placeholder="2025" onkeydown="if(event.key==='Enter')buscarPanel()" style="font-family:var(--mono)"></div>
+      <div class="ff c1"><label class="lbl">N° Solicitud</label><input type="number" id="pb-sol" placeholder="ej. 263" onkeydown="if(event.key==='Enter')buscarPanel()" style="font-family:var(--mono)"></div>
+      <div class="ff c1"><label class="lbl">Año Ingreso ECA</label><input type="number" id="pb-anio-ing" placeholder="2025" onkeydown="if(event.key==='Enter')buscarPanel()" style="font-family:var(--mono)"></div>
+      <div class="ff c1"><label class="lbl">Año Solicitud</label><input type="number" id="pb-anio-sol" placeholder="2025" onkeydown="if(event.key==='Enter')buscarPanel()" style="font-family:var(--mono)"></div>
+      <div class="ff c1"><label class="lbl">Texto libre</label><input id="pb-texto" placeholder="Importador, especie..." onkeydown="if(event.key==='Enter')buscarPanel()"></div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <button class="btn btn-nv btn-sm" onclick="buscarPanel()">Buscar y ubicar</button>
+      <span style="font-size:12px;color:var(--g400)">Con N° de Res. o Sol. la fila se marca dentro de la lista.</span>
+    </div>
+    </div>
+    <div class="exp-tools">
+      <div id="pb-info" class="exp-info"></div>
+      <details style="font-size:12px">
+        <summary style="cursor:pointer;color:var(--g400);font-size:12px;font-weight:600;padding:3px 8px;border:1px solid var(--g200);border-radius:6px">Columnas</summary>
+        <div id="panel-col-toggle-wrap" style="position:absolute;right:0;z-index:20;background:var(--wh);border:1px solid var(--g200);border-radius:var(--r);padding:10px;margin-top:4px;box-shadow:var(--sh2);display:flex;flex-wrap:wrap;gap:5px;width:460px;max-height:320px;overflow:auto"></div>
+      </details>
+      <button class="btn btn-gh btn-sm" onclick="exportarCSVBusqueda()" title="Exporta los expedientes listados"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Excel</button>
+      <div class="dd">
+        <button type="button" class="btn btn-gh btn-sm" aria-haspopup="menu" aria-expanded="false" onclick="ddToggle(this,event)">Más<svg class="ic" aria-hidden="true"><use href="#i-chev-d"/></svg></button>
+        <div class="dd-menu right" role="menu">
+          <button type="button" role="menuitem" onclick="ddClose();resumenSisvegMarcados()" title="Muestras, plagas y análisis por tipo y especie de los expedientes marcados, para SISVEG y la SPS"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Resumen SISVEG / SPS de los marcados</button>
+          <button type="button" role="menuitem" onclick="ddClose();fichasTdmMarcadas()"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>Fichas TDM de los marcados (Word / PDF)</button>
+          <hr>
+          <button type="button" role="menuitem" class="dd-danger" onclick="ddClose();confirmarEliminarSeleccionadosPanel()"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg>Eliminar expedientes marcados…</button>
+        </div>
+      </div>
+    </div>
+    <div id="panel-results" style="overflow:auto;height:650px;min-height:200px;max-height:none;resize:vertical;border:1px solid var(--g200);border-radius:var(--rs)">
+      <table class="tbl" id="panel-table" style="table-layout:auto"><thead id="panel-thead" class="panel-thead-sticky"></thead><tbody id="panel-tbody"></tbody></table>
+    </div>
+  </div>
+  </div><!-- /panel-content-1 -->
+
+  <div id="inf-subnav" class="inf-subnav" style="display:none" role="group" aria-label="Tipo de informe">
+    <button type="button" class="chip-f on" data-i="2" onclick="showPanelTab(2)">Reportes PMG</button>
+    <button type="button" class="chip-f" data-i="3" onclick="showPanelTab(3)">Informe mensual</button>
+    <button type="button" class="chip-f" data-i="4" onclick="showPanelTab(4)">Por período</button>
+  </div>
+  <!-- Tab: Reportes PMG -->
+  <div id="panel-content-2" class="tab-panel">
+  <div class="tab-body" style="border-radius:0 0 var(--r) var(--r);padding:18px">
+    <div class="info-box" style="margin-bottom:14px">Medios de verificación PMG Calidad de Servicio: solicitudes recibidas, resoluciones de importación y resoluciones de término emitidas dentro del período. Un registro único por Solicitud (no se repite por plaga/análisis).</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:14px">
+      <div class="ff c1"><label class="lbl">Desde</label><input type="date" id="rpt-desde" onchange="generarReportePMG()"></div>
+      <div class="ff c1"><label class="lbl">Hasta</label><input type="date" id="rpt-hasta" onchange="generarReportePMG()"></div>
+      <button class="btn btn-nv btn-sm" onclick="generarReportePMG()">Generar</button>
+      <button class="btn btn-gh btn-sm" onclick="limpiarReportePMG()">Limpiar</button>
+      <button class="btn btn-gh btn-sm" onclick="descargarExcelReportePMG()"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Excel</button>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:6px">
+      <div id="rpt-info" style="font-size:12px;color:var(--g400);font-family:var(--mono)"></div>
+      <details style="font-size:12px">
+        <summary style="cursor:pointer;color:var(--g400);font-size:12px;font-weight:600;padding:3px 8px;border:1px solid var(--g200);border-radius:6px">Columnas</summary>
+        <div id="rpt-col-toggle-wrap" style="position:absolute;z-index:20;background:var(--wh);border:1px solid var(--g200);border-radius:var(--r);padding:10px;margin-top:4px;box-shadow:var(--sh2);display:flex;flex-wrap:wrap;gap:5px;max-width:460px;max-height:320px;overflow:auto"></div>
+      </details>
+    </div>
+    <div id="rpt-table-wrap" style="overflow:auto;height:600px;min-height:220px;max-height:85vh;resize:vertical;border:1px solid var(--g200);border-radius:var(--rs)">
+      <table class="tbl" id="rpt-table"><thead id="rpt-thead"></thead><tbody id="rpt-tbody">
+        <tr><td style="text-align:center;padding:30px;color:var(--g400)">Presione "Generar" para construir el reporte.</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+  </div><!-- /panel-content-2 -->
+
+  <!-- Tab: Informe Mensual -->
+  <div id="panel-content-3" class="tab-panel">
+  <div class="tab-body" style="border-radius:0 0 var(--r) var(--r);padding:18px">
+    <div class="info-box" style="margin-bottom:14px">Informe Mensual Cuarentena Posentrada (F-IIT-IMP-PA-018) para nivel central SAG. Muestra cuarentenas con resolución emitida en los últimos 24 meses hasta el fin del mes/año seleccionado (vigentes/pendientes) más las que se cerraron (Terminada/Caducada/Destruida/Desistida/Eliminada) durante este período. Una vez reportada como cerrada, deja de aparecer en informes siguientes.</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:14px">
+      <div class="ff c1"><label class="lbl">Mes</label>
+        <select id="inf-mes">
+          <option value="1">Enero</option><option value="2">Febrero</option><option value="3">Marzo</option>
+          <option value="4">Abril</option><option value="5">Mayo</option><option value="6">Junio</option>
+          <option value="7">Julio</option><option value="8">Agosto</option><option value="9">Septiembre</option>
+          <option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option>
+        </select></div>
+      <div class="ff c1"><label class="lbl">Año</label><input type="number" id="inf-anio" style="font-family:var(--mono)"></div>
+      <button class="btn btn-nv btn-sm" onclick="generarInformeMensual()">Generar</button>
+      <button class="btn btn-gh btn-sm" onclick="descargarExcelInformeMensual()"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Excel</button>
+      <button class="btn btn-gh btn-sm" onclick="descargarPdfInformePrevia()"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>PDF</button>
+      <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--g600);margin-left:8px">
+        <input type="checkbox" id="inf-incluir-cerradas" style="width:14px;height:14px">
+        Incluir cerradas de meses anteriores (auditoría)
+      </label>
+    </div>
+    <div id="inf-resumen" style="margin-bottom:12px"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:6px">
+      <div id="inf-info" style="font-size:12px;color:var(--g400);font-family:var(--mono)"></div>
+    </div>
+    <div id="inf-table-wrap" style="overflow:auto;height:440px;min-height:220px;max-height:70vh;resize:vertical;border:1px solid var(--g200);border-radius:var(--rs)">
+      <table class="tbl" id="inf-table"><thead id="inf-thead"></thead><tbody id="inf-tbody">
+        <tr><td style="text-align:center;padding:30px;color:var(--g400)">Seleccione mes/año y presione "Generar".</td></tr>
+      </tbody></table>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--g200);margin-top:14px;padding-top:14px;flex-wrap:wrap;gap:10px">
+      <label style="display:flex;align-items:center;gap:8px;font-size:12px">
+        <input type="checkbox" id="inf-enviar-check" style="width:15px;height:15px">
+        Enviar por correo a nivel central al guardar
+      </label>
+      <button class="btn btn-nv btn-sm" onclick="guardarInformeMensual()">Guardar informe</button>
+    </div>
+    <div style="margin-top:20px;border-top:1px solid var(--g200);padding-top:12px">
+      <div style="font-size:12px;color:var(--g400);font-family:var(--mono);margin-bottom:8px">Informes guardados</div>
+      <div style="overflow:auto;border:1px solid var(--g200);border-radius:var(--rs)">
+        <table class="tbl" id="inf-guardados-table">
+          <thead><tr><th>Mes/Año</th><th>Fecha Generación</th><th>Registros</th><th>Enviado</th><th>Acciones</th></tr></thead>
+          <tbody id="inf-guardados-tbody"><tr><td colspan="5" style="text-align:center;padding:14px;color:var(--g400)">Cargando...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  </div><!-- /panel-content-3 -->
+
+  <!-- Tab: Informes por Período (Levantadas / Recibidas / Resoluciones Emitidas) -->
+  <div id="panel-content-4" class="tab-panel">
+  <div class="tab-body" style="border-radius:0 0 var(--r) var(--r);padding:18px">
+    <div class="info-box" id="lev-info-box" style="margin-bottom:14px"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:14px">
+      <div class="ff c1"><label class="lbl">Tipo de Informe</label>
+        <select id="lev-tipo" onchange="_onCambioTipoInforme()" style="min-width:220px">
+          <option value="levantadas">Cuarentenas Levantadas</option>
+          <option value="recibidas">Cuarentenas Recibidas</option>
+          <option value="resoluciones">Resoluciones de Ingreso Emitidas</option>
+        </select></div>
+      <div class="ff c1"><label class="lbl">Mes Desde</label>
+        <select id="lev-mes-desde">
+          <option value="1">Enero</option><option value="2">Febrero</option><option value="3">Marzo</option>
+          <option value="4">Abril</option><option value="5">Mayo</option><option value="6">Junio</option>
+          <option value="7">Julio</option><option value="8">Agosto</option><option value="9">Septiembre</option>
+          <option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option>
+        </select></div>
+      <div class="ff c1"><label class="lbl">Año Desde</label><input type="number" id="lev-anio-desde" style="font-family:var(--mono)"></div>
+      <div class="ff c1"><label class="lbl">Mes Hasta</label>
+        <select id="lev-mes-hasta">
+          <option value="1">Enero</option><option value="2">Febrero</option><option value="3">Marzo</option>
+          <option value="4">Abril</option><option value="5">Mayo</option><option value="6">Junio</option>
+          <option value="7">Julio</option><option value="8">Agosto</option><option value="9">Septiembre</option>
+          <option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option>
+        </select></div>
+      <div class="ff c1"><label class="lbl">Año Hasta</label><input type="number" id="lev-anio-hasta" style="font-family:var(--mono)"></div>
+      <button class="btn btn-nv btn-sm" onclick="generarInformeLevantadas()">Generar</button>
+      <button class="btn btn-gh btn-sm" onclick="guardarInformeLevantadas()">Guardar informe</button>
+    </div>
+    <div id="lev-resultado" style="margin:20px 0;padding:20px;border:1px solid var(--g200);border-radius:var(--rs);background:var(--g50,#f8f8f6);text-align:center;color:var(--g400);font-size:12px">Seleccione el período y presione "Generar".</div>
+    <div style="margin-top:20px;border-top:1px solid var(--g200);padding-top:12px">
+      <div style="font-size:12px;color:var(--g400);font-family:var(--mono);margin-bottom:8px">Informes guardados de este tipo</div>
+      <div style="overflow:auto;border:1px solid var(--g200);border-radius:var(--rs)">
+        <table class="tbl" id="lev-guardados-table">
+          <thead><tr><th style="text-align:center">Período</th><th style="text-align:center">Fecha Generación</th><th style="text-align:center">Cantidad</th><th style="text-align:center">Acciones</th></tr></thead>
+          <tbody id="lev-guardados-tbody"><tr><td colspan="4" style="text-align:center;padding:14px;color:var(--g400)">Cargando...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  </div><!-- /panel-content-4 -->
+</div>
+
+
+<!-- ════════════════════════════════════
+     GESTIONAR USUARIOS (solo admin)
+════════════════════════════════════ -->
+<div class="stage" id="stage-usuarios">
+  <div class="sec-h">
+    <div class="sec-n">U</div>
+    <div><div class="sec-t">Gestionar Usuarios</div><div class="sec-s">Crear, editar y desactivar cuentas de acceso</div></div>
+    <div class="sec-actions">
+      <button class="btn btn-gh btn-sm" onclick="recargarUsuarios()">Actualizar</button>
+    </div>
+  </div>
+  <div class="tab-body" style="padding:18px">
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:14px;align-items:end">
+      <div class="ff c2"><label class="lbl">Usuario</label><input id="nu-user" placeholder="ej. jperez"></div>
+      <div class="ff c2"><label class="lbl">Clave</label><input id="nu-pass" type="password" placeholder="Mínimo 6 caracteres"></div>
+      <div class="ff c1"><label class="lbl">Rol</label>
+        <select id="nu-rol"><option value="usuario_basico">usuario_basico</option><option value="consulta">consulta</option><option value="admin">admin</option></select></div>
+      <div class="ff c1"><button class="btn btn-nv btn-sm" onclick="crearUsuario()" style="width:100%;justify-content:center">+ Crear</button></div>
+    </div>
+    <div id="usuarios-result" style="font-size:12px;margin-bottom:10px"></div>
+    <div style="overflow:auto;border:1px solid var(--g200);border-radius:var(--rs)">
+      <table class="tbl" id="usuarios-table">
+        <thead><tr><th>Usuario</th><th>Rol</th><th>Activo</th><th>Acciones</th></tr></thead>
+        <tbody id="usuarios-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     ACCESO IMPORTADORES
+════════════════════════════════════ -->
+<div class="stage" id="stage-importadores">
+  <div class="sec-h">
+    <div class="sec-n">I</div>
+    <div><div class="sec-t">Importadores</div><div class="sec-s">Directorio de importadores, cuarentenas activas y acceso al portal público</div></div>
+    <div class="sec-actions">
+      <button class="btn btn-gh btn-sm" id="imp-btn-act-acc" style="display:none" onclick="cargarImportadoresAcceso();habCargar()"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Actualizar</button>
+      <button class="btn btn-gh btn-sm" id="imp-btn-excel" onclick="impdExcel()"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Excel</button>
+      <button class="btn btn-nv btn-sm" id="imp-btn-nuevo" onclick="impdNuevo()">Nuevo importador</button>
+    </div>
+  </div>
+  <div class="tabs" id="imp-tabs" role="tablist">
+    <button class="tab active" data-k="dir" onclick="impTab('dir')">Directorio</button>
+    <button class="tab" data-k="acc" id="imp-tab-acc" onclick="impTab('acc')">Acceso al portal</button>
+  </div>
+  <div class="tab-body" style="border-radius:0 0 var(--r) var(--r);padding:14px">
+    <div id="imp-p-dir"><div class="al-vacio">Cargando…</div></div>
+    <div id="imp-p-acc" hidden>
+
+    <!-- Habilitación puntual (trasladada desde Capacidad) -->
+    <div class="cap-card" style="margin-bottom:14px"><h3>Habilitación puntual de envío</h3>
+      <div class="cap-sub">Con la recepción cerrada, permite a un importador enviar <b>una</b> solicitud (p. ej. renovación de una resolución vencida). Expira en los días indicados y se consume al enviar.</div>
+      <div class="cap-filtros" style="margin-bottom:10px">
+        <label>RUT importador<input type="text" id="hab-rut" placeholder="76.123.456-7" style="font-size:12px;padding:5px 7px;border:1.5px solid var(--bd);border-radius:6px;width:140px"></label>
+        <label>Días<input type="number" id="hab-dias" min="1" max="60" value="7" style="width:64px"></label>
+        <label style="flex:1;min-width:220px">Motivo<input type="text" id="hab-motivo" placeholder="Renovación Res. 9377 vencida" style="font-size:12px;padding:5px 7px;border:1.5px solid var(--bd);border-radius:6px;width:100%"></label>
+        <button class="btn btn-nv btn-sm" onclick="habGuardar()">Habilitar</button>
+      </div>
+      <div id="hab-lista"><div class="cap-note">—</div></div>
+    </div>
+
+    <!-- Crear / Regenerar acceso -->
+    <div style="background:var(--g50,#f8f8f8);border:1px solid var(--g200,#e0e0e0);border-radius:var(--rs,4px);padding:16px;margin-bottom:18px">
+      <div style="font-family:var(--serif);font-size:14px;font-weight:700;color:var(--inkv);margin-bottom:12px">Crear / Regenerar Acceso</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px;align-items:end">
+        <div class="ff">
+          <label class="lbl">RUT Importador <span style="color:var(--err,#c0392b)">*</span></label>
+          <input id="imp-rut" placeholder="ej. 77.115.370-4" style="width:100%">
+        </div>
+        <div class="ff">
+          <label class="lbl">Correo <span style="font-size:12px;color:#888">(requerido si es nuevo)</span></label>
+          <input id="imp-correo" type="email" placeholder="correo@empresa.cl" style="width:100%">
+        </div>
+        <div class="ff">
+          <label class="lbl">Creado por</label>
+          <input id="imp-creadopor" placeholder="ej. Eduardo" style="width:100%">
+        </div>
+        <button class="btn btn-nv btn-sm" onclick="crearAccesoImportador()" style="white-space:nowrap">+ Crear / Regenerar</button>
+      </div>
+      <div id="imp-result" style="margin-top:12px;font-size:13px"></div>
+    </div>
+
+    <!-- Listado de importadores con acceso -->
+    <div style="overflow:auto;border:1px solid var(--g200,#e0e0e0);border-radius:var(--rs,4px)">
+      <table class="tbl" id="imp-table">
+        <thead>
+          <tr>
+            <th>RUT</th>
+            <th>Nombre</th>
+            <th>Fecha Creación</th>
+            <th>Creado Por</th>
+            <th>Activo</th>
+            <th>Cambio Clave</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="imp-tbody">
+          <tr><td colspan="7" style="text-align:center;color:#999;padding:20px">Cargando...</td></tr>
+        </tbody>
+      </table>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     CONFIGURACION
+════════════════════════════════════ -->
+<!-- ════════════════════════════════════
+     STAGE CAPACIDAD — Disponibilidad y proyección de cubículos
+════════════════════════════════════ -->
+<div class="stage" id="stage-capacidad">
+  <div class="sec-h">
+    <div class="sec-n">K</div>
+    <div>
+      <div class="sec-t">Capacidad de Cubículos</div>
+      <div class="sec-s">Disponibilidad actual, liberaciones proyectadas y demanda comprometida</div>
+    </div>
+    <div class="sec-actions">
+      <button class="btn btn-gh btn-sm" onclick="capRender();capCargarRecepcion()"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Actualizar</button>
+      <button class="btn btn-gh btn-sm" onclick="capExportarExcel()"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Excel</button>
+    </div>
+  </div>
+  <div class="tabs" id="cap-tabs" role="tablist">
+    <button class="tab active" data-k="ocup" onclick="capTab('ocup')">Ocupación y proyección</button>
+    <button class="tab" data-k="cond" onclick="capTab('cond')">Condición ambiental</button>
+  </div>
+  <div class="tab-body" style="border-radius:0 0 var(--r) var(--r);padding:14px">
+    <div id="cap-p-ocup">
+    <details class="cap-param"><summary>Parámetros de cálculo</summary>
+    <div class="cap-filtros">
+      <label>Horizonte<select id="cap-hor" onchange="capRender()"><option value="6">6 meses</option><option value="12" selected>12 meses</option><option value="18">18 meses</option></select></label>
+      <label>Invernaderos activos<div class="cap-chips" id="cap-inv"></div></label>
+      <label>Mínimo libres (umbral)<input type="number" id="cap-umb" min="0" max="70" value="5" style="width:64px" oninput="capRender()"></label>
+      <label>Permanencia mínima<select id="cap-perm" onchange="capRender()"><option value="12" selected>12 meses</option><option value="15">15 meses</option><option value="18">18 meses</option></select></label>
+      <label>Registros desde año<input type="number" id="cap-anio" min="2000" max="2099" value="2023" style="width:72px" oninput="capRender()"></label>
+      <label class="cap-chk"><input type="checkbox" id="cap-sinres" checked onchange="capRender()"> Incluir solicitudes sin resolución</label>
+      <label class="cap-chk" title="Agrupa solicitudes por llegar del mismo origen (Europa CE, EEUU, Sudáfrica…) en un mismo cubículo mientras el total de plantas no supere el máximo"><input type="checkbox" id="cap-comp" onchange="capRender()"> Compartir cubículo (mismo origen, ≤ <input type="number" id="cap-maxpl" min="10" max="500" value="80" style="width:58px" oninput="capRender()"> plantas)</label>
+    </div>
+    </details>
+    <div id="cap-verdict"></div>
+    <div class="cap-top"><div class="cap-card cap-anillo" id="cap-anillo"></div><div class="cap-kpis" id="cap-kpis"></div></div>
+    <div class="cap-grid2 cap-linea">
+      <div class="cap-card"><h3>Proyección mensual de cubículos</h3><div class="cap-sub">Ocupados por cuarentenas actuales · comprometidos por solicitudes por llegar · libres</div><div id="cap-chart"></div>
+        <div class="cap-legend"><span><i style="background:#ef3f44"></i>Ocupados (actuales)</span><span><i style="background:#F4A3AD"></i>Comprometidos (por llegar)</span><span><i style="background:#CFE2F5;border:1px solid #006cb8"></i>Libres</span><span><i style="border-top:2px dashed #005691;height:0;width:16px;border-radius:0"></i>Umbral mínimo</span></div></div>
+      <div class="cap-card"><h3>Mapa de cubículos</h3><div class="cap-sub">Hoy, en orden físico (invernaderos en U: 7-6 a la izquierda, 2-3 a la derecha; impares arriba, pares abajo) · pase el mouse para el detalle, clic para abrir el registro</div><div class="cap-map" id="cap-map"></div>
+        <div class="cap-legend"><span><i class="lg-ocup"></i>Ocupado</span><span><i class="lg-pronto"></i>Se libera ≤ 90 días</span><span><i class="lg-venc"></i>Levantamiento vencido</span><span><i class="lg-term"></i>Terminada, por liberar/entregar</span><span><i class="lg-libre"></i>Libre</span><span id="cap-inact" style="margin-left:auto"></span></div></div>
+    </div>
+    <div class="cap-grid2" style="grid-template-columns:1fr 1fr">
+      <div class="cap-card"><h3>Próximas liberaciones</h3><div class="cap-sub">Cubículos ordenados por fecha de levantamiento estimada</div><div class="cap-scroll"><table class="cap-tbl" id="cap-t-lib"></table></div></div>
+      <div class="cap-card"><h3>Solicitudes por llegar</h3><div class="cap-sub">Demanda comprometida que ocupará cubículos</div><div class="cap-scroll"><table class="cap-tbl" id="cap-t-pend"></table></div></div>
+    </div>
+    <div class="cap-note">Criterio: un cubículo se libera en el mes de su <b>Fecha aprox. Levant.</b> (la mayor entre sus ocupantes). Si esa fecha ya pasó y la cuarentena no está entregada, el cubículo sigue ocupado este mes y se proyecta libre desde el siguiente. Cada solicitud por llegar ocupa 1 cubículo (o comparte, si se activa la opción) desde su Fecha de Ingreso Solicitada/Asignada —o desde hoy si ya pasó— durante la permanencia mínima. Excluye cuarentenas Filtro, cerradas (entregada, liberada, terminada, destruida, anulada, no recibida…), resoluciones vencidas sin ingreso y registros anteriores al año indicado.</div>
+    </div>
+    <div id="cap-p-cond" hidden></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     STAGE TRÁMITES — correcciones, modificaciones y extensiones del portal
+════════════════════════════════════ -->
+<!-- ════════════════════════════════════
+     PESTICIDAS — js/78-pesticidas.js
+════════════════════════════════════ -->
+<div class="stage" id="stage-pesticidas">
+  <div class="sec-h">
+    <div class="sec-n">P</div>
+    <div>
+      <div class="sec-t">Pesticidas</div>
+      <div class="sec-s">Productos por plaga y hospedero, programas de rotación y calendario de aplicaciones de la ECA.</div>
+    </div>
+  </div>
+  <div class="tab-body" style="border-radius:0 0 var(--r) var(--r);padding:14px">
+    <div class="pt-tabs" id="pt-tabs" role="tablist">
+      <button type="button" class="pt-tab sel" data-t="buscar" onclick="ptTab('buscar')">Buscar</button>
+      <button type="button" class="pt-tab" data-t="registro" onclick="ptTab('registro')">Registro de aplicaciones</button>
+      <button type="button" class="pt-tab" data-t="rotacion" onclick="ptTab('rotacion')">Programa de rotación</button>
+      <button type="button" class="pt-tab" data-t="calendario" onclick="ptTab('calendario')">Calendario ECA</button>
+    </div>
+    <div id="pt-body"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     REQUISITOS FITOSANITARIOS (solo lectura) — js/75-requisitos-fito.js
+════════════════════════════════════ -->
+<div class="stage" id="stage-requisitos">
+  <div class="sec-h">
+    <div class="sec-n">R</div>
+    <div>
+      <div class="sec-t">Requisitos fitosanitarios</div>
+      <div class="sec-s">Plagas exigidas por hospedero y origen. Los países de la UE usan los requisitos de CE.</div>
+    </div>
+    <div class="sec-actions">
+      <button class="btn btn-gh btn-sm" onclick="rqImprimir()">Imprimir</button>
+      <button class="btn btn-nv btn-sm" onclick="rqExcel()">Excel</button>
+    </div>
+  </div>
+  <div class="tab-body" style="border-radius:0 0 var(--r) var(--r);padding:14px">
+    <div class="rq-filtros">
+      <div><label class="lbl">Origen</label><select id="rq-origen" onchange="rqFiltro()"></select></div>
+      <div><label class="lbl">Hospedero</label><select id="rq-hosp" onchange="rqFiltro()"></select></div>
+      <div><label class="lbl">Análisis</label><select id="rq-tipo" onchange="rqFiltro()"></select></div>
+      <div class="rq-q"><label class="lbl">Buscar</label><input type="text" id="rq-q" placeholder="Plaga, hospedero o tipo de plaga" oninput="rqFiltro()"></div>
+      <button class="btn btn-gh btn-sm" onclick="rqLimpiar()">Limpiar</button>
+      <span class="rq-conteo" id="rq-conteo"></span>
+    </div>
+    <div id="rq-avisos"></div>
+    <div id="rq-tabla" class="rq-wrap"></div>
+  </div>
+</div>
+
+<div class="stage" id="stage-consultas"></div>
+
+<div class="stage" id="stage-tramites">
+  <div class="sec-h">
+    <div class="sec-n">T</div>
+    <div>
+      <div class="sec-t">Trámites de Importadores</div>
+      <div class="sec-s">Correcciones, modificaciones y extensiones de plazo enviadas desde el portal</div>
+    </div>
+    <div class="sec-actions">
+      <button class="btn btn-gh btn-sm" onclick="tramCargar()"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Actualizar</button>
+    </div>
+  </div>
+  <div class="tab-body" style="border-radius:0 0 var(--r) var(--r);padding:14px">
+    <div class="cap-filtros">
+      <label>Mostrar<select id="tram-f-est" onchange="tramRender()">
+        <option value="abiertos" selected>Por resolver (pendientes y por Res. modificatoria)</option>
+        <option value="Pendiente">Solo pendientes</option>
+        <option value="Pendiente Res. Modificatoria">Pendiente Res. modificatoria</option>
+        <option value="">Todos</option></select></label>
+      <label>Tipo<select id="tram-f-tipo" onchange="tramRender()"><option value="">Todos</option><option>Corrección</option><option>Modificación</option><option>Extensión de plazo</option></select></label>
+      <label>Buscar<input type="text" id="tram-f-q" placeholder="Sol., Res., importador…" oninput="tramRender()" style="font-size:12px;padding:5px 7px;border:1.5px solid var(--bd);border-radius:6px;min-width:220px"></label>
+    </div>
+    <div id="tram-aplicando"></div>
+    <div class="cap-grid2" style="grid-template-columns:1.1fr 1fr;align-items:start">
+      <div class="cap-card"><h3>Trámites</h3><div class="cap-sub" id="tram-sub">—</div><div class="cap-scroll" style="max-height:560px"><table class="cap-tbl" id="tram-tabla"></table></div></div>
+      <div class="cap-card" id="tram-detalle"><div class="cap-note">Seleccione un trámite para ver el detalle.</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="stage" id="stage-config">
+  <div class="sec-h">
+    <div class="sec-n">C</div>
+    <div><div class="sec-t">Configuración</div><div class="sec-s">Conexión a Google Sheets, preferencias y claves</div></div>
+  </div>
+  <div class="tab-body" style="border-radius:0 0 var(--r) var(--r)">
+    <!-- ── Año por defecto de los filtros ── -->
+    <div class="cfg-step">
+      <div class="cfg-step-title"><span><span class="cfg-num">A</span>Vista: mostrar registros desde el año</span></div>
+      <div style="font-size:12px;color:var(--g600);margin-bottom:10px">Año inicial de los filtros de Seguimiento, Alertas, Capacidad y Búsqueda Rápida. Se guarda en este navegador.</div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <input type="number" id="cfg-anio-desde" min="2000" max="2099" style="width:110px">
+        <button class="btn btn-nv btn-sm" onclick="guardarAnioDesde()">Guardar</button>
+      </div>
+    </div>
+    <!-- ── Toggle recepción de solicitudes ── -->
+    <div class="cfg-step" style="border:2px solid var(--nv);border-radius:var(--rs)">
+      <div class="cfg-step-title" style="display:flex;align-items:center;justify-content:space-between">
+        <span><span class="cfg-num">R</span>Recepción de Solicitudes</span>
+        <span id="recepcion-badge" style="font-size:12px;padding:3px 10px;border-radius:10px;font-weight:600"></span>
+      </div>
+      <div style="font-size:12px;color:var(--g400);margin-bottom:12px">
+        Controla si el portal público acepta nuevas solicitudes. Al cerrar, el importador verá un aviso de que no hay espacios disponibles.
+      </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <button class="btn btn-nv btn-sm" onclick="setRecepcionSolicitudes(true)">Abrir recepción</button>
+        <button class="btn btn-gh btn-sm" onclick="setRecepcionSolicitudes(false)" style="border-color:var(--err,#c0392b);color:var(--err,#c0392b)">Cerrar recepción</button>
+        <span id="recepcion-result" style="font-size:12px;color:#777"></span>
+      </div>
+    </div>
+
+    <!-- ── Correos internos SAG ── -->
+    <div class="cfg-step" id="cmail-card">
+      <div class="cfg-step-title" style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+        <span><span class="cfg-num">E</span>Correos internos SAG</span>
+        <span id="cmail-estado" style="font-size:12px;font-weight:400;color:var(--g400)"></span>
+      </div>
+      <div style="font-size:12px;color:var(--g400);margin-bottom:12px">
+        Direcciones a las que el sistema envía avisos internos. Varias direcciones se separan con coma. Si una fila queda vacía se usan las direcciones originales.
+        El correo de aviso y pago de SPS de cada importador se edita en Importadores › Directorio.
+      </div>
+      <div id="cmail-filas"></div>
+      <div style="display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap">
+        <button class="btn btn-gh btn-sm" onclick="cmailRestablecer()">Restablecer originales</button>
+        <button class="btn btn-nv btn-sm" id="cmail-guardar" onclick="cmailGuardar()">Guardar correos</button>
+        <span id="cmail-msg" style="font-size:12px"></span>
+      </div>
+    </div>
+
+    <div class="cfg-step">
+      <div class="cfg-step-title"><span class="cfg-num">1</span>Google Sheets</div>
+      <div class="fg" style="grid-template-columns:repeat(6,1fr);gap:10px 14px">
+        <div class="ff c6"><label class="lbl">Sheet ID</label><input id="cfg-sheet-id" placeholder="1_L7hz3..."></div>
+        <div class="ff c6"><label class="lbl">Anthropic API Key (documentos, opcional)</label><input id="cfg-anthropic-key" type="password" placeholder="sk-ant-..."></div>
+      </div>
+      <div style="font-size:12px;color:var(--g400);margin-top:6px">API Key y OAuth Client ID son fijos por la aplicación y no requieren configuración manual.</div>
+      <!-- Hidden legacy fields kept for guardarConfig() compatibility -->
+      <input type="hidden" id="cfg-api-key">
+      <input type="hidden" id="cfg-oauth-id">
+
+      <!-- ── DIAGNÓSTICO DE CUBÍCULO (debug visual) ── -->
+      <div style="margin-top:24px;border-top:1px solid var(--g100);padding-top:18px">
+        <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:4px">Diagnóstico de Cubículo</div>
+        <div style="font-size:12px;color:var(--g400);margin-bottom:10px">
+          Muestra el estado interno real del cubículo: qué registros lo ocupan, cuántas filas
+          tiene cada uno, y qué valores de Entregada/Terminada/Liberada se están leyendo.
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:10px">
+          <input id="diag-cub" placeholder="ej. 7.5" style="font-family:var(--mono);width:120px">
+          <button class="btn btn-nv btn-sm" onclick="diagnosticarCubiculo()">Diagnosticar</button>
+        </div>
+        <pre id="diag-cub-result" style="font-size:12px;background:var(--g50);padding:10px;border-radius:6px;overflow:auto;max-height:400px;white-space:pre-wrap"></pre>
+      </div>
+
+      <!-- ── LIMPIEZA DE FILAS DUPLICADAS POR RESOLUCIÓN ── -->
+      <div style="margin-top:24px;border-top:1px solid var(--g100);padding-top:18px">
+        <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:4px">Limpieza de Filas Duplicadas por Resolución</div>
+        <div style="font-size:12px;color:var(--g400);margin-bottom:10px">
+          Para una Resolución específica, detecta filas con combinación idéntica de
+          Especie + Patógeno + Análisis y conserva solo UNA copia de cada una (la más reciente),
+          eliminando el resto.
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:end;margin-bottom:10px">
+          <div class="ff c1"><label class="lbl">N° Resolución</label><input id="dup-res" placeholder="ej. 942" style="font-family:var(--mono)"></div>
+          <div class="ff c1"><label class="lbl">Año</label><input id="dup-anio" placeholder="ej. 2026" style="font-family:var(--mono)"></div>
+          <div class="ff c2"><button class="btn btn-nv btn-sm" onclick="escanearDuplicadosResolucion()" style="width:100%;justify-content:center">Escanear</button></div>
+        </div>
+        <div id="dup-scan-result" style="font-size:12px"></div>
+      </div>
+
+      <!-- ── LIMPIEZA DE FECHAS CORRUPTAS (Date.toString() en el Sheet) ── -->
+      <div style="margin-top:24px;border-top:1px solid var(--g100);padding-top:18px">
+        <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:4px">Limpieza de Fechas Corruptas</div>
+        <div style="font-size:12px;color:var(--g400);margin-bottom:10px">
+          Detecta y corrige celdas de fecha guardadas en formato texto JavaScript
+          (ej. "Sat Aug 15 2020 00:00:45 GMT-0400...") convirtiéndolas a DD-MM-YYYY,
+          en cualquier columna de fecha de la pestaña Detalle. No borra información, solo reformatea.
+        </div>
+        <button class="btn btn-nv btn-sm" onclick="escanearFechasCorruptas()">Escanear Fechas Corruptas</button>
+        <div id="fechas-scan-result" style="margin-top:10px;font-size:12px"></div>
+      </div>
+
+      <!-- ── GENERADOR DE HASH PARA RECUPERACIÓN DE CLAVES ── -->
+      <div style="margin-top:24px;border-top:1px solid var(--g100);padding-top:18px">
+        <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:4px">Generador de Hash de Clave</div>
+        <div style="font-size:12px;color:var(--g400);margin-bottom:10px">
+          Use esto para crear o recuperar la clave de cualquier usuario. Escriba la clave nueva,
+          copie el hash generado, y péguelo en la columna <strong>Hash_Clave</strong> de la pestaña
+          <strong>Usuarios</strong> del Google Sheet, en la fila del usuario correspondiente.
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:end">
+          <div class="ff c3"><label class="lbl">Nueva clave</label>
+            <input id="hashgen-pass" type="password" placeholder="Mínimo 6 caracteres" oninput="genHashLive()"></div>
+          <div class="ff c1"><button class="btn btn-gh btn-sm" onclick="toggleHashVis()" id="hashgen-toggle" style="width:100%;justify-content:center"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>Ver</button></div>
+          <div class="ff c2"><button class="btn btn-nv btn-sm" onclick="copyHashResult()" style="width:100%;justify-content:center">Copiar Hash</button></div>
+        </div>
+        <div style="margin-top:10px">
+          <label class="lbl">Hash SHA-256 resultante</label>
+          <input id="hashgen-result" readonly style="font-family:var(--mono);font-size:12px;width:100%;
+            background:var(--g50);color:var(--g600);padding:8px 10px;border-radius:6px;border:1px solid var(--g200)">
+        </div>
+        <div id="hashgen-copied" style="display:none;font-size:12px;color:var(--ok);margin-top:4px">✓ Copiado al portapapeles</div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button class="btn btn-nv btn-sm" onclick="guardarConfig()">Guardar configuracion</button>
+        <button class="btn btn-gh btn-sm" onclick="testConexion()">Probar conexión</button>
+        <button class="btn btn-gh btn-sm" onclick="conectarGSheets()">Conectar con Google</button>
+      </div>
+      <div id="cfg-result" style="margin-top:10px;font-size:12px"></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<!-- RIGHT TIMELINE -->
+<div class="timeline" id="timeline">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--g100)">
+  <div class="tl-title" style="margin:0;border:none;padding:0">Seguimiento</div>
+  <button onclick="toggleTimeline()" id="tl-collapse-btn" title="Colapsar/expandir"
+    style="background:none;border:1px solid var(--g200);border-radius:6px;cursor:pointer;
+    font-size:12px;color:var(--g400);padding:2px 7px;transition:all .12s">&rsaquo;&rsaquo;</button>
+</div>
+  <div id="tl-body"></div>
+</div>
+
+</div><!-- /body-wrap -->
+</div><!-- /app -->
+<datalist id="pi-dl"></datalist>
+
+<datalist id="esp-dl">
+  <option value="Actinidia arguta">
+  <option value="Actinidia chinensis">
+  <option value="Actinidia deliciosa">
+  <option value="Actinidia spp.">
+  <option value="Castanea crenata">
+  <option value="Castanea sativa">
+  <option value="Citrus reticulata">
+  <option value="Citrus sinensis">
+  <option value="Citrus spp.">
+  <option value="Corylus avellana">
+  <option value="Cydonia oblonga">
+  <option value="Diospyros kaki">
+  <option value="Ficus carica">
+  <option value="Fortunella spp.">
+  <option value="Fragaria x ananassa">
+  <option value="Juglans hindsii">
+  <option value="Juglans major">
+  <option value="Juglans nigra">
+  <option value="Juglans regia">
+  <option value="Juglans spp.">
+  <option value="Litchi cinensis">
+  <option value="Malus domestica">
+  <option value="Malus spp.">
+  <option value="Olea europaea subsp. europaea">
+  <option value="Opuntia ficus-indica">
+  <option value="Persea americana">
+  <option value="Pistacia spp.">
+  <option value="Poncirus trifoliata">
+  <option value="Prunus armeniaca">
+  <option value="Prunus avium">
+  <option value="Prunus cerasifera">
+  <option value="Prunus cerasus">
+  <option value="Prunus davidiana">
+  <option value="Prunus domestica">
+  <option value="Prunus dulcis">
+  <option value="Prunus fruticosa">
+  <option value="Prunus insititia">
+  <option value="Prunus mahaleb">
+  <option value="Prunus persica">
+  <option value="Prunus persica var. nucipersica">
+  <option value="Prunus spp.">
+  <option value="Prunus salicina">
+  <option value="Prunus serotina">
+  <option value="Prunus serrulata">
+  <option value="Prunus spinosa">
+  <option value="Punica granatum">
+  <option value="Pyrus communis">
+  <option value="Pyrus spp.">
+  <option value="Ribes spp.">
+  <option value="Rubus fruticosus">
+  <option value="Rubus idaeus">
+  <option value="Rubus occidentalis">
+  <option value="Vaccinium corymbosum">
+  <option value="Vaccinium spp.">
+  <option value="Vitis spp.">
+</datalist>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-title" id="m-t">Confirmar</div>
+    <div class="modal-body" id="m-b"></div>
+    <div class="modal-actions">
+      <button class="btn btn-gh btn-sm" onclick="closeModal()">Cancelar</button>
+      <button class="btn btn-nv btn-sm" id="m-ok">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<!-- JSON PASTE MODAL -->
+<div class="modal-overlay" id="json-modal">
+  <div class="modal" id="json-modal" style="max-width:520px">
+    <div class="modal-title">Pegar JSON desde Claude.ai</div>
+    <div class="modal-body">Copie el JSON que le entrego Claude.ai y peguelo aqui:</div>
+    <textarea id="json-paste-area" rows="10" style="width:100%;font-family:var(--mono);font-size:12px;border:1.5px solid var(--g100);border-radius:var(--rs);padding:10px;resize:vertical;outline:none;margin-bottom:10px"></textarea>
+    <div id="json-paste-error" style="display:none;color:var(--err);font-size:12px;margin-bottom:8px"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn btn-gh btn-sm" onclick="cerrarJsonModal()">Cancelar</button>
+      <button class="btn btn-nv btn-sm" onclick="aplicarJSON()">Aplicar al formulario</button>
+    </div>
+  </div>
+</div>
+
+<!-- CAMBIO DE CONDICIONES AMBIENTALES — modal independiente, no reutiliza #modal -->
+<div class="modal-overlay" id="modal-cond">
+  <div class="modal" style="max-width:760px">
+    <div class="modal-title">Solicitar Cambio de Condiciones Ambientales</div>
+    <div class="modal-body" style="margin-bottom:10px">
+      Se enviará a: <b>eduardo.ferrada@sag.gob.cl</b> (cc: eduardo.chavez@sag.gob.cl)
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">
+      <label style="font-size:12px;display:flex;gap:6px;align-items:center;cursor:pointer">
+        <input type="checkbox" id="cond-sel-all" onchange="_condToggleAll(this.checked)" style="appearance:auto;-webkit-appearance:auto;width:14px;height:14px;cursor:pointer"> Seleccionar todos los elegibles
+      </label>
+      <span id="cond-count" style="font-size:12px;color:var(--g400)"></span>
+    </div>
+    <div style="max-height:360px;overflow:auto;border:1.5px solid var(--g100);border-radius:var(--rs)">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th style="width:36px">&nbsp;</th>
+            <th>Resolución / Solicitud</th>
+            <th>Cubículo</th>
+            <th>Especie</th>
+            <th>Condición actual</th>
+            <th>Condición a solicitar</th>
+          </tr>
+        </thead>
+        <tbody id="cond-tbody"></tbody>
+      </table>
+    </div>
+    <div class="modal-actions" style="margin-top:12px">
+      <button class="btn btn-gh btn-sm" onclick="cerrarModalCondiciones()">Cancelar</button>
+      <button class="btn btn-nv btn-sm" id="cond-enviar-btn" onclick="previsualizarCambioCondiciones()"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Ver borrador y enviar</button>
+    </div>
+  </div>
+</div>
+
+<!-- CAMBIAR CLAVE MODAL -->
+<div class="modal-overlay" id="chpass-modal">
+  <div class="modal" style="max-width:380px">
+    <div class="modal-title">Cambiar mi clave</div>
+    <div class="modal-body" style="margin-bottom:10px">Usuario: <b id="chpass-user" style="font-family:var(--mono)"></b></div>
+    <div class="ff" style="margin-bottom:10px">
+      <label class="lbl">Clave actual</label>
+      <input id="chpass-actual" type="password" style="width:100%;padding:9px 11px;border-radius:6px;border:1.5px solid var(--g100)" autocomplete="current-password">
+    </div>
+    <div class="ff" style="margin-bottom:10px">
+      <label class="lbl">Clave nueva</label>
+      <input id="chpass-nueva" type="password" placeholder="Mínimo 6 caracteres" style="width:100%;padding:9px 11px;border-radius:6px;border:1.5px solid var(--g100)" autocomplete="new-password">
+    </div>
+    <div class="ff" style="margin-bottom:10px">
+      <label class="lbl">Confirmar clave nueva</label>
+      <input id="chpass-confirmar" type="password" style="width:100%;padding:9px 11px;border-radius:6px;border:1.5px solid var(--g100)" autocomplete="new-password"
+        onkeydown="if(event.key==='Enter')guardarCambioClave()">
+    </div>
+    <div id="chpass-error" style="display:none;font-size:12px;color:#dc2626;background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:7px 10px;margin-bottom:10px"></div>
+    <div id="chpass-ok" style="display:none;font-size:12px;color:var(--ok);background:#f0fdf4;border:1px solid #bbf7d0;border-radius:6px;padding:7px 10px;margin-bottom:10px"></div>
+    <div id="chpass-loading" style="display:none;text-align:center;font-size:12px;color:#888;margin-bottom:8px">Guardando...</div>
+    <div class="modal-actions">
+      <button class="btn btn-gh btn-sm" onclick="cerrarCambiarClave()">Cancelar</button>
+      <button class="btn btn-nv btn-sm" onclick="guardarCambioClave()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://apis.google.com/js/api.js" onload="gapiLoaded()" defer></script>
+<script src="https://accounts.google.com/gsi/client" onload="onGISLoad()" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js" defer></script>
+
+<script src="js/00-config-seguridad.js?v=2026111222"></script>
+<script src="js/01-auth-roles.js?v=2026111222"></script>
+<script src="js/02-drive.js?v=2026111222"></script>
+<script src="js/03-extraccion.js?v=2026111222"></script>
+<script src="js/04-estado-flujo.js?v=20261117f"></script>
+<script src="js/05-datos-catalogos.js?v=2026111222"></script>
+<script src="js/10-core.js?v=2026111222"></script>
+<script src="js/11-aprobacion-anulacion.js?v=20261118b"></script>
+<script src="js/20-brotacion.js?v=2026111222"></script>
+<script src="js/21-etapa3-variedades.js?v=2026111222"></script>
+<script src="js/22-muestreo-fechas.js?v=2026111222"></script>
+<script src="js/30-sisveg.js?v=20261118b"></script>
+<script src="js/40-calendar.js?v=20261118b"></script>
+<script src="js/41-informes.js?v=2026111222"></script>
+<script src="js/42-destruccion.js?v=20261118j"></script>
+<script src="js/43-cond-ambiental.js?v=2026111612"></script>
+<script src="js/44-alertas.js?v=2026111222"></script>
+<script src="js/45-bitacora.js?v=20261119c"></script>
+<script src="js/46-seguimiento-actividades.js?v=2026111222"></script>
+<script src="js/47-etiquetas.js?v=2026111222"></script>
+<script src="js/48-capacidad.js?v=20261117b"></script>
+<script src="js/49-programacion-muestreo.js?v=2026111222"></script>
+<script src="js/50-tramites.js?v=2026111222"></script>
+<script src="js/51-importadores.js?v=2026111614"></script>
+<script src="js/52-seguimiento-herramientas.js?v=20261118b"></script>
+<script src="js/60-core-bloqueante.js?v=2026111222"></script>
+<script src="js/61-invernadero.js?v=2026111222"></script>
+<script src="js/70-documentos.js?v=2026111222"></script>
+<script src="js/71-portal-admin.js?v=2026111222"></script>
+<script src="js/72-tdm.js?v=2026111222"></script>
+<script src="js/73-plagas-variedad.js?v=2026111222"></script>
+<script src="js/74-bitacora-expediente.js?v=2026111222"></script>
+<script src="js/75-requisitos-fito.js?v=2026111222"></script>
+<script src="js/76-recomendacion-pesticidas.js?v=2026111222"></script>
+<script src="js/78-pesticidas.js?v=2026111222"></script>
+<script src="js/80-inicio.js?v=20261118f"></script>
+<script src="js/81-seguimiento-general.js?v=2026111222"></script>
+<button type="button" id="sggArriba" aria-label="Volver arriba" title="Volver arriba" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+
+<!-- ═══ INICIO v3a ═══ -->
+<div id="inicio-home" aria-label="Inicio"><div id="ih-scale">
+  <div class="ih-band">
+    <div class="ih-bar">
+      <img class="ih-logo" id="ih-logo" alt="SAG">
+      <div style="display:flex;flex-direction:column;line-height:1.25"><span class="ih-t1" style="font-size:16px">Base de Datos</span><span class="ih-t1" style="font-size:16px">Estación de Cuarentena Agrícola</span></div>
+      
+      <div class="ih-user"><label class="ih-tema" title="Apariencia de todas las páginas"><span>Tema</span><select id="ih-tema" onchange="_ihTema(this.value)"><option value="">Actual</option><option value="glassy">Glassy</option></select></label><button type="button" class="ih-out" onclick="_ihEditar(true)" title="Mover, ocultar o cambiar el ancho de los bloques de Inicio" style="display:inline-flex;align-items:center;gap:6px"><svg class="ic" aria-hidden="true"><use href="#i-layout"/></svg>Personalizar</button><span id="ih-uname"></span><div class="ih-av" id="ih-av"></div><button class="ih-out" onclick="doLogout()">Salir</button></div>
+    </div>
+    <div class="ih-hero">
+      <span class="ih-hi" id="ih-hi"></span>
+      <span class="ih-date" style="display:flex;align-items:center;gap:10px"><span id="ih-date"></span><span class="ih-clock" id="ih-clock">--:--:--</span></span>
+      <label class="ih-srch" for="ih-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="ih-q" type="search" autocomplete="off" placeholder="Escriba Res., N° de solicitud, importador, especie o cubículo…" onkeydown="if(event.key==='Enter')_ihBuscar()"><kbd>Ctrl K</kbd></label>
+      <div class="ih-chips" id="ih-chips"></div>
+      <span class="ih-pill" id="ih-pill"></span>
+    </div>
+  </div>
+  <div class="ih-body">
+    <div class="ih-cfg" id="ih-cfg"></div>
+    <div class="ih-lay" id="ih-lay">
+      <aside class="ih-side" id="ih-zside" data-zona="side" ondragover="_ihDragOver(event)" ondrop="_ihDrop(event)"></aside>
+      <div class="ih-main" id="ih-zmain" data-zona="main" ondragover="_ihDragOver(event)" ondrop="_ihDrop(event)"></div>
+    </div>
+    <div class="ih-pool" id="ih-pool">
+      <div class="ih-blk" id="ihb-kpis" data-id="kpis"><div class="ih-btool"></div><section class="ih-hoy" id="ih-hoy" hidden aria-label="Hoy en la estación"></section></div>
+      <div class="ih-blk" id="ihb-etapas" data-id="etapas"><div class="ih-btool"></div><section class="ih-panel" aria-label="Etapas del proceso"><span class="ih-lbl">Etapas del proceso</span><div class="ih-et" id="ih-mgrid"></div></section></div>
+      <div class="ih-blk" id="ihb-capacidad" data-id="capacidad"><div class="ih-btool"></div><section class="ih-panel" id="ih-cap" hidden aria-label="Capacidad de cubículos"></section></div>
+      <div class="ih-blk" id="ihb-tareas" data-id="tareas"><div class="ih-btool"></div><section class="ih-panel" id="ih-tareas" hidden aria-label="Qué hacer hoy"></section></div>
+      <div class="ih-blk" id="ihb-semana" data-id="semana"><div class="ih-btool"></div><section class="ih-panel" id="ih-semana" hidden aria-label="Muestreos de esta semana y la siguiente"></section></div>
+      <div class="ih-blk" id="ihb-pendientes" data-id="pendientes"><div class="ih-btool"></div><section class="ih-panel" id="ih-pend" hidden aria-label="Pendientes por registro"></section></div>
+      <div class="ih-blk" id="ihb-recientes" data-id="recientes"><div class="ih-btool"></div><section class="ih-panel" id="ih-rec" hidden aria-label="Seguir trabajando"></section></div>
+      <div class="ih-blk" id="ihb-modulos" data-id="modulos"><div class="ih-btool"></div><section class="ih-panel ih-mods" aria-label="Módulos"><span class="ih-lbl">Módulos</span><div class="ih-tiles" id="ih-cgrid"></div></section></div>
+    </div>
+    <div class="ih-foot"><div class="ih-inst">Servicio Agrícola y Ganadero</div><div class="ih-inst">Departamento RED SAG de Laboratorios</div><div class="ih-inst">Estación de Cuarentena Agrícola (ECA)</div><div style="margin-top:8px">Desarrollado por Eduardo Chávez W.</div></div>
+  </div>
+</div></div>
+<script src="js/82-pendientes-registro.js?v=20261117h"></script>
+<script src="js/83-estado-calidad.js?v=20261117g"></script>
+<script src="js/84-correos.js?v=2026111616"></script>
+<script src="js/85-sustitucion.js?v=2026111701"></script>
+<script src="js/86-orden-modulos.js?v=20261117a"></script>
+<script src="js/87-sustitucion-alertas.js?v=20261117e"></script>
+<script src="js/88-sustitucion-informes.js?v=20261117e"></script>
+<script src="js/89-historial-completo.js?v=20261117g"></script>
+<script src="js/90-historial-buscador.js?v=20261117g"></script>
+<script src="js/91-consultas-rapidas.js?v=20261117j"></script>
+<script src="js/92-sps-sin-pago.js?v=20261118f"></script>
+<script src="js/93-pendientes-hoy.js?v=20261118f"></script>
+</body>
+</html>
