@@ -41,7 +41,7 @@ function _capRegistros(){
     // Vigencia de la resolución calculada por fechas (la más tardía de las filas); el
     // 'Estado Res.' guardado es un snapshot que queda obsoleto al vencer el plazo.
     g.vigFin = g.res ? g.filas.map(r=>(typeof _plazoVigenciaISO==='function' ? _plazoVigenciaISO(r) : '')).filter(Boolean).sort().pop() || '' : '';
-    g.resVencida = g.res ? (g.vigFin ? g.vigFin < new Date().toISOString().slice(0,10) : _capNorm(g.estadoRes)==='vencida') : false;
+    g.resVencida = g.res ? (g.vigFin ? g.vigFin < hoyLocalISO() : _capNorm(g.estadoRes)==='vencida') : false;
     g.cubs = _cubiculosDeFilas(g.filas);
     // Análisis complementario pendiente (variedades sin muestrear): el registro
     // sigue ocupando el cubículo aunque esté terminado o con entrega parcial; su
@@ -262,7 +262,7 @@ function capRender(){
     }
     const k = x && x.occ && x.occ[0] && x.occ[0].k;
     const mas = x && x.occ && x.occ.length>1 ? `<i class="mas">+${x.occ.length-1}</i>` : '';
-    return `<div class="cap-cub ${cl}${k?' lnk':''}" title="${_capEsc(c+'\n'+tt)}"${k?` onclick="capAbrir('${_capEsc(k)}')"`:''}><b>${c}</b>${mas}${res?`<em>${_capEsc(res)}</em>`:''}<small>${_capEsc(sub)}</small>${barra}</div>`;
+    return `<div class="cap-cub ${cl}${k?' lnk':''}" title="${_capEsc(c+'\n'+tt)}"${k?` onclick="capAbrir(${jsq((k))})"`:''}><b>${c}</b>${mas}${res?`<em>${_capEsc(res)}</em>`:''}<small>${_capEsc(sub)}</small>${barra}</div>`;
   };
   const _activos = [1,2,3,4,5,6,7].filter(n=>d.inv.includes(n)), _inact = [1,2,3,4,5,6,7].filter(n=>!d.inv.includes(n));
   // Disposición física (U): brazo izquierdo 7→6→5, brazo derecho 1→2→3, fondo 4.
@@ -289,7 +289,7 @@ function capRender(){
 function _capTablaLib(lista){
   lista = lista || [];
   return '<tr><th>Cub.</th><th>Res.</th><th>Importador</th><th>Levant. est.</th><th>Plazo</th></tr>' +
-    (lista.map(x=>`<tr class="lnk" onclick="capAbrir('${_capEsc(x.occ[0].k)}')"><td class="m"><b>${_capEsc(x.c)}</b></td>
+    (lista.map(x=>`<tr class="lnk" onclick="capAbrir(${jsq((x.occ[0].k))})"><td class="m"><b>${_capEsc(x.c)}</b></td>
       <td class="m">${_capEsc(x.occ.map(o=>o.res||('Sol. '+o.sol)).join(', '))}</td><td>${_capEsc(x.occ[0].imp)}</td><td class="m">${_capFmt(x.lev)}</td>
       <td>${x.soloTerm?`<span class="cap-bdg cap-b-ok" title="Cuarentena terminada; el material sigue en el cubículo">Terminada · ${x.aLiberar?'a liberar':'a entregar'}</span>`:x.dias===null?'<span class="cap-bdg cap-b-g">sin fecha</span>':x.venc?`<span class="cap-bdg cap-b-e">Vencido ${-x.dias} d</span>`:x.dias<0?`<span class="cap-bdg cap-b-w" title="Levantamiento extendido: quedan muestreos pendientes">Muestreo atrasado</span>`:`<span class="cap-bdg ${x.dias<=90?'cap-b-w':'cap-b-g'}">${x.dias} d${x.levExt?' · ext.':''}</span>`}</td></tr>`).join('') ||
       '<tr><td colspan="5" class="cap-note">Sin cubículos ocupados.</td></tr>');
@@ -312,7 +312,7 @@ function _capTablaPend(pend){
     (pend.map(p=>{
       const est = _capEstadoPend(p);
       const b = /vigente/i.test(est) ? 'cap-b-ok' : /firma/i.test(est) ? 'cap-b-i' : 'cap-b-w';
-      return `<tr class="lnk" onclick="capAbrir('${_capEsc(p.k)}')"><td class="m"><b>${_capEsc(p.sol)}</b></td><td class="m">${_capEsc(p.res||'—')}</td><td>${_capEsc(p.imp)}</td>
+      return `<tr class="lnk" onclick="capAbrir(${jsq((p.k))})"><td class="m"><b>${_capEsc(p.sol)}</b></td><td class="m">${_capEsc(p.res||'—')}</td><td>${_capEsc(p.imp)}</td>
         <td>${_capEsc(p.zona)}${p.compartido?` <span class="cap-bdg cap-b-i" title="Comparte cubículo con ${p.compartido-1} solicitud(es) del mismo origen">comparte</span>`:''}</td>
         <td class="m">${p.plantas||'—'}</td><td><span class="cap-bdg ${b}">${_capEsc(est)}</span></td>
         <td class="m">${_capFmt(p.fIng)}${p.atras?' <span class="cap-bdg cap-b-e" title="La fecha de ingreso ya pasó y no registra Fecha de Ingreso">sin ingreso</span>':''}</td></tr>`;

@@ -371,7 +371,7 @@ function _postRender() {
   const r0 = _postSel(c.tipo).r;
   const idTxt = c.id.res ? `Res. N° ${_sxEsc(c.id.res)}${c.id.anio ? ' / ' + _sxEsc(c.id.anio) : ''}` : `Solicitud N° ${_sxEsc(c.id.sol)}`;
   const calc = (c.nueva && c.nueva > r0.tdm_est) ? _postCalcular(c.tipo, c.nueva) : null;
-  const opts = c.pend.map(k => `<option value="${k}" ${k === c.tipo ? 'selected' : ''}>${_postNombre(k)} — FEM ${_postDDMM(_postSel(k).r.tdm_est)}${_postSel(k).c ? ' · ' + _sxEsc(_postSel(k).r.var_an || '') : ''}</option>`).join('');
+  const opts = c.pend.map(k => `<option value="${escA(k)}" ${k === c.tipo ? 'selected' : ''}>${_postNombre(k)} — FEM ${_postDDMM(_postSel(k).r.tdm_est)}${_postSel(k).c ? ' · ' + _sxEsc(_postSel(k).r.var_an || '') : ''}</option>`).join('');
   const motivos = ['Brotación insuficiente', 'Material no apto', 'Otro'].map(m => `<option ${m === c.motivo ? 'selected' : ''}>${m}</option>`).join('');
   const atajo = n => `<button class="btn btn-gh btn-sm" onclick="_postAtajo(${n})">+${n} días</button>`;
   const filas = calc ? Object.entries(calc).map(([k, x]) => `<tr${k === c.tipo ? ' style="font-weight:600"' : ''}>
@@ -387,7 +387,7 @@ function _postRender() {
       <label>Análisis<br><select onchange="_postCtx.tipo=this.value;_postRender()" style="width:100%">${opts}</select></label>
       ${r0.fem_orig ? `<div style="color:var(--warn)">Ya postergado ${r0.post_n || 1} vez/veces · FEM original ${_postDDMM(r0.fem_orig)}${r0.post_motivo ? ' · ' + _sxEsc(r0.post_motivo) : ''}</div>` : ''}
       <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap">
-        <label>Nueva fecha de muestreo<br><input type="date" value="${c.nueva}" min="${_anFmtISO(_anAddD(new Date(r0.tdm_est + 'T12:00:00'), 1))}" onchange="_postSetNueva(this.value)"></label>
+        <label>Nueva fecha de muestreo<br><input type="date" value="${escA(c.nueva)}" min="${_anFmtISO(_anAddD(new Date(r0.tdm_est + 'T12:00:00'), 1))}" onchange="_postSetNueva(this.value)"></label>
         ${atajo(7)}${atajo(15)}${atajo(30)}
       </div>
       ${c.notaHabil ? `<div style="color:var(--warn)">${_sxEsc(c.notaHabil)}</div>` : ''}
@@ -762,7 +762,7 @@ function _complRender() {
   const idTxt = c.id.res ? `Res. N° ${_sxEsc(c.id.res)}${c.id.anio ? ' / ' + _sxEsc(c.id.anio) : ''}` : `Solicitud N° ${_sxEsc(c.id.sol)}`;
   const {out, omitidas} = _complCalcular();
   const nVar = c.selV.size, nFil = out.length;
-  const chkT = c.tipos.map(k => `<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" ${c.selT.has(k) ? 'checked' : ''} onchange="_complToggle('T','${k}',this.checked)"> ${_COMPL_NOMBRES[k]}</label>`).join('');
+  const chkT = c.tipos.map(k => `<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" ${c.selT.has(k) ? 'checked' : ''} onchange="_complToggle('T',${jsq(k)},this.checked)"> ${_COMPL_NOMBRES[k]}</label>`).join('');
   const _ordV = c.vars.map((v, j) => j).sort((a, b) => {
     const da = (typeof _detVar === 'function' && _detVar(c.vars[a].especie, c.vars[a].variedad)) ? 1 : 0;
     const db = (typeof _detVar === 'function' && _detVar(c.vars[b].especie, c.vars[b].variedad)) ? 1 : 0;
@@ -782,9 +782,9 @@ function _complRender() {
   const ok = nFil > 0 && fechas.every(x => !tiposConFilas.has(x.k) || !!x.f.tdm);
   const filasFechas = fechas.map(({k, f, auto}) => `<tr>
       <td style="padding:4px 6px">${_COMPL_NOMBRES[k]}${auto ? '' : ' <span style="font-size:11.5px;color:var(--g500)">(ingrese)</span>'}</td>
-      <td style="padding:4px 6px"><input type="date" value="${f.ccaa || ''}" onchange="_complFecha('${k}','ccaa',this.value)" style="width:100%${auto && !f.mC ? ';color:var(--g600)' : ''}"></td>
-      <td style="padding:4px 6px"><input type="date" value="${f.tdm || ''}" onchange="_complFecha('${k}','tdm',this.value)" style="width:100%${auto && !f.mT ? ';color:var(--g600)' : ''}"></td>
-      <td style="padding:4px 6px;text-align:center">${auto && (f.mC || f.mT) ? `<button class="btn btn-gh btn-sm" title="Volver al cálculo automático" onclick="_complRecalcular('${k}')">↺</button>` : ''}</td>
+      <td style="padding:4px 6px"><input type="date" value="${escA(f.ccaa || '')}" onchange="_complFecha(${jsq(k)},'ccaa',this.value)" style="width:100%${auto && !f.mC ? ';color:var(--g600)' : ''}"></td>
+      <td style="padding:4px 6px"><input type="date" value="${escA(f.tdm || '')}" onchange="_complFecha(${jsq(k)},'tdm',this.value)" style="width:100%${auto && !f.mT ? ';color:var(--g600)' : ''}"></td>
+      <td style="padding:4px 6px;text-align:center">${auto && (f.mC || f.mT) ? `<button class="btn btn-gh btn-sm" title="Volver al cálculo automático" onclick="_complRecalcular(${jsq(k)})">↺</button>` : ''}</td>
     </tr>`).join('');
   ov.innerHTML = `<div class="win" role="dialog" aria-modal="true" style="max-width:640px">
     <div class="win-h">
@@ -1062,18 +1062,18 @@ function renderAnTable(key,idx,label,tecnica) {
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
       <div style="font-size:12px;color:var(--g600)">Análisis <strong>${label}</strong> — Técnica: ${tecnica}</div>
       <div style="display:flex;gap:6px">
-        <button class="btn btn-gh btn-sm" onclick="abrirFolioSISVEG('${key}')" title="Ingresar Folio y primer correlativo SISVEG y repartirlos por especie">Folio SISVEG</button>
-        <button class="btn btn-gh btn-sm" onclick="abrirCorrelativosSISVEG('${key}')" title="Asignar cada correlativo SISVEG a una variedad e imprimir etiquetas"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg>Correlativos SISVEG</button>
+        <button class="btn btn-gh btn-sm" onclick="abrirFolioSISVEG(${jsq(key)})" title="Ingresar Folio y primer correlativo SISVEG y repartirlos por especie">Folio SISVEG</button>
+        <button class="btn btn-gh btn-sm" onclick="abrirCorrelativosSISVEG(${jsq(key)})" title="Asignar cada correlativo SISVEG a una variedad e imprimir etiquetas"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg>Correlativos SISVEG</button>
         <div class="dd">
           <button type="button" class="btn btn-gh btn-sm" aria-haspopup="menu" aria-expanded="false" onclick="ddToggle(this,event)">Filas<svg class="ic" aria-hidden="true"><use href="#i-chev-d"/></svg></button>
           <div class="dd-menu right" role="menu">
-            <button type="button" role="menuitem" onclick="ddClose();copiarAnSeleccionadas('${key}')">Copiar marcadas</button>
-            <button type="button" role="menuitem" onclick="ddClose();pegarAnGuardadas('${key}')">Pegar filas copiadas</button>
+            <button type="button" role="menuitem" onclick="ddClose();copiarAnSeleccionadas(${jsq(key)})">Copiar marcadas</button>
+            <button type="button" role="menuitem" onclick="ddClose();pegarAnGuardadas(${jsq(key)})">Pegar filas copiadas</button>
             <hr>
-            <button type="button" role="menuitem" class="danger" onclick="ddClose();delAnSelected('${key}')">Eliminar marcadas</button>
+            <button type="button" role="menuitem" class="danger" onclick="ddClose();delAnSelected(${jsq(key)})">Eliminar marcadas</button>
           </div>
         </div>
-        <button class="btn btn-gh btn-sm" onclick="addAnRow('${key}')">+ Agregar</button>
+        <button class="btn btn-gh btn-sm" onclick="addAnRow(${jsq(key)})">+ Agregar</button>
       </div>
     </div>
     <div class="tbl-wrap"><table class="tbl" id="an-tbl-${key}">
@@ -1094,7 +1094,7 @@ function renderAnTable(key,idx,label,tecnica) {
         <th style="width:90px;text-align:center">F. Informe</th>
         <th style="text-align:left;min-width:60px">Observaciones</th>
         <th style="width:28px;text-align:center;padding:5px 4px">
-          <label style="cursor:pointer;display:flex;align-items:center;justify-content:center" onclick="toggleAllAnChks('${key}')">
+          <label style="cursor:pointer;display:flex;align-items:center;justify-content:center" onclick="toggleAllAnChks(${jsq(key)})">
             <span id="an-all-icon-${key}" style="display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border:1.5px solid rgba(255,255,255,.6);border-radius:6px;background:rgba(255,255,255,.15);transition:all .15s;font-size:12px;font-family:var(--serif);font-weight:600;color:transparent">&#10003;</span>
           </label>
         </th>

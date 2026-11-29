@@ -667,7 +667,7 @@ async function abrirEnvioResolucionIngreso() {
     if (archivoArea) {
       archivoArea.style.display = '';
       archivoArea.innerHTML = `<div style="font-size:12px;color:#2e7d32;background:#e8f5e9;border:1px solid #a5d6a7;border-radius:6px;padding:8px 10px">
-        <svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Documento detectado automáticamente: <strong>${c.name}</strong>
+        <svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Documento detectado automáticamente: <strong>${escA(c.name)}</strong>
         <a href="javascript:void(0)" onclick="this.closest('#res-ing-archivo-area').style.display='none';document.getElementById('res-ing-manual-area').style.display='';window._resIngresoDatos.fileHandle=null;" style="margin-left:8px;font-size:12px">(usar otro archivo)</a>
       </div>`;
     }
@@ -677,8 +677,8 @@ async function abrirEnvioResolucionIngreso() {
       archivoArea.style.display = '';
       archivoArea.innerHTML = `<div style="font-size:12px;margin-bottom:6px">Se encontraron ${r.candidatos.length} documentos posibles — seleccione uno:</div>` +
         r.candidatos.map((c,i) => `<label style="display:flex;align-items:center;gap:6px;font-size:12px;margin-bottom:4px;cursor:pointer">
-          <input type="radio" name="res-ing-cand" value="${i}" ${i===0?'checked':''} onchange="window._resIngresoDatos.fileHandle=window._resIngresoCandidatos[${i}].handle">
-          ${c.name}
+          <input type="radio" name="res-ing-cand" value="${escA(i)}" ${i===0?'checked':''} onchange="window._resIngresoDatos.fileHandle=window._resIngresoCandidatos[${i}].handle">
+          ${escA(c.name)}
         </label>`).join('');
       window._resIngresoCandidatos = r.candidatos;
       window._resIngresoDatos.fileHandle = r.candidatos[0].handle;
@@ -1330,7 +1330,7 @@ function loadProveedores() {
   const saved=JSON.parse(localStorage.getItem('eca_proveedores')||'[]');
   const fromData=[...new Set(gsData.map(r=>r['Proveedor']||'').filter(Boolean))];
   const all=[...new Set([...saved,...fromData])].sort((a,b)=>a.localeCompare(b,'es'));
-  dl.innerHTML=all.map(p=>`<option value="${p.replace(/"/g,'&quot;')}">`).join('');
+  dl.innerHTML=all.map(p=>`<option value="${escA(p.replace(/"/g,'&quot;'))}">`).join('');
 }
 
 function autoFillFingAsig(dateStr) {
@@ -1422,10 +1422,10 @@ function makeEspRow(i, r, prevRow) {
       <select id="et-${i}" style="text-align:center;width:calc(100% - 28px)">${tiposOpts}</select>${fdBtn}
     </td>
     <td>
-      <input type="number" id="ec-${i}" value="${r.cant||''}" min="0" style="font-family:var(--mono);text-align:center;width:calc(100% - 28px)">${fdCantBtn}
+      <input type="number" id="ec-${i}" value="${escA(r.cant||'')}" min="0" style="font-family:var(--mono);text-align:center;width:calc(100% - 28px)">${fdCantBtn}
     </td>
     <td><input id="ep-${i}" value="${esc(r.portainjerto||'')}" list="pi-dl" placeholder="Portainjerto..." style="text-align:center" oninput="autoFillDownEsp('ep',${i})"></td>
-    <td><input type="number" id="en-${i}" value="${r.nplan||''}" min="0" style="font-family:var(--mono);text-align:center;width:100%" oninput="autoFillDownEsp('en',${i})"></td>
+    <td><input type="number" id="en-${i}" value="${escA(r.nplan||'')}" min="0" style="font-family:var(--mono);text-align:center;width:100%" oninput="autoFillDownEsp('en',${i})"></td>
     <td style="text-align:center"><span id="ef-${i}" class="badge badge-nv" style="font-size:11px"></span></td>
     <td><button class="del-btn" onclick="delEspRow(${i})">×</button></td>`;
   return tr;
@@ -1504,7 +1504,7 @@ function autoEstadoRes() {
   const prorroga = v('f2-prorroga');
   const fechas   = [vighasta, vfhasta, prorroga].filter(Boolean);
   const latest   = fechas.length ? [...fechas].sort().pop() : null;
-  const today    = new Date().toISOString().substring(0,10);
+  const today    = hoyLocalISO();
   let estado = '';
   if(!res) {
     estado = 'Sin Firma';
@@ -1618,7 +1618,7 @@ function updateReadonlyRefs() {
       tr.innerHTML=`<td><input value="${esc(e.especie)}" style="font-style:italic;text-align:center;width:100%"></td>
         <td><input value="${esc(e.variedad)}" style="text-align:center;width:100%"></td>
         <td><select style="text-align:center;width:100%">${opts}</select></td>
-        <td><input type="number" value="${e.cant||''}" style="text-align:center;width:100%"></td>
+        <td><input type="number" value="${escA(e.cant||'')}" style="text-align:center;width:100%"></td>
         <td><input value="${esc(uso)}" style="text-align:center;width:100%"></td>`;
       tbody.appendChild(tr);
     });

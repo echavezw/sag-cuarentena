@@ -639,7 +639,7 @@ function _cqExportar(){
   const vis = _cqLista.filter(x => !_cqFiltro || x.cat === _cqFiltro);
   const cols = ['Gravedad','Res.','Año Res.','Solicitud','Estado','Importador','Problema','Campo','Valor actual','Etapa'];
   const filas = vis.map(x => [sevTxt[x.sev], x.res, x.anioRes, x.sol, x.est ? x.est.label : '', x.imp, x.problema, x.campo, x.valor, _IH_ROM[x.etapa]]);
-  try { _xlsxDescargar(cols, filas, 'Calidad de datos', 'ECA calidad de datos ' + new Date().toISOString().slice(0, 10)); }
+  try { _xlsxDescargar(cols, filas, 'Calidad de datos', 'ECA calidad de datos ' + hoyLocalISO()); }
   catch(e){ setS('No se pudo exportar.', 'warn'); }
 }
 function _rzCalidad(){

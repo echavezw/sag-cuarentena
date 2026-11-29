@@ -129,7 +129,7 @@ function _vbLlenarAbrir(p, btn){
     ${q ? `<label><input type="radio" name="vb-alc" value="visibles"> Filas visibles del buscador <span>(${n('visibles')})</span></label>` : ''}
     <label><input type="radio" name="vb-alc" value="todas"> Todas, sobrescribiendo <span>(${n('todas')})</span></label>
     ${q ? '<div style="font-size:11.5px;color:#64748B;margin-top:4px">«Solo celdas vacías» aplica a las filas que muestra el buscador.</div>' : ''}
-    <div class="r"><span style="flex:1"></span><button type="button" class="btn btn-gh btn-sm" onclick="_vbLlenarCerrar()">Cancelar</button><button type="button" class="btn btn-nv btn-sm" onclick="_vbLlenarAplicar('${p}')">Aplicar</button></div>`;
+    <div class="r"><span style="flex:1"></span><button type="button" class="btn btn-gh btn-sm" onclick="_vbLlenarCerrar()">Cancelar</button><button type="button" class="btn btn-nv btn-sm" onclick="_vbLlenarAplicar(${jsq(p)})">Aplicar</button></div>`;
   document.body.appendChild(d);
   const r = btn.getBoundingClientRect();
   d.style.top = Math.min(window.innerHeight - d.offsetHeight - 8, r.bottom + 6) + 'px';
@@ -216,16 +216,16 @@ function makeVerifRow(i,r) {
     <td style="text-align:center"><input id="vv-${i}" value="${esc(r.variedad||'')}" placeholder="Variedad..." style="text-align:center"></td>
     <td style="text-align:center"><input id="vt-${i}" value="${esc(r.tipo||'')}" style="text-align:center"></td>
     <td style="text-align:center">
-      <input type="number" id="vcd-${i}" value="${cantDecl}"
+      <input type="number" id="vcd-${i}" value="${escA(cantDecl)}"
         style="font-family:var(--mono);text-align:center;font-weight:600;background:var(--g50);width:100%" readonly>
     </td>
     <td style="text-align:center">
-      <input type="number" id="vcr-${i}" value="${cantReal}"
+      <input type="number" id="vcr-${i}" value="${escA(cantReal)}"
         style="font-family:var(--mono);text-align:center;width:100%;${checked?'background:var(--ok-bg);color:var(--ok)':''}"
         placeholder="Real" oninput="onVerifCantReal(${i})">
     </td>
     <td style="text-align:center;padding:4px 6px;background:var(--gold-bg)">
-      <input type="number" id="vnplan-${i}" value="${r.nplan||''}" min="0"
+      <input type="number" id="vnplan-${i}" value="${escA(r.nplan||'')}" min="0"
         placeholder="—" style="font-family:var(--mono);text-align:center;width:70px;background:var(--gold-bg)"
         oninput="calcNplanEstab()">
     </td>
@@ -240,7 +240,7 @@ function makeVerifRow(i,r) {
         oninput="onRecuentoInput(${i})">
     </td>
     <td style="text-align:center;padding:4px 6px;background:var(--gold-bg)">
-      <input type="number" id="vbrot-${i}" value="${getBrotDefault(r)}" min="0"
+      <input type="number" id="vbrot-${i}" value="${escA(getBrotDefault(r))}" min="0"
         ${(String(r.brotR1==null?'':r.brotR1).trim()!==''||String(r.brotR2==null?'':r.brotR2).trim()!=='')?'readonly title="Calculado desde R1/R2"':''}
         placeholder="—" style="font-family:var(--mono);text-align:center;width:70px;background:${(String(r.brotR1==null?'':r.brotR1).trim()!==''||String(r.brotR2==null?'':r.brotR2).trim()!=='')?'var(--g100)':'var(--gold-bg)'}"
         oninput="autoFillDownEsp('vbrot',${i})">

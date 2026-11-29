@@ -409,7 +409,7 @@ function _mRender() {
     </tr>${x.nm ? `<tr style="background:#FFFBEB"><td></td><td colspan="5" style="padding:6px 8px">
       <div style="display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:12px">
         <select onchange="_mNmSet(${i},'motivo',this.value)" style="font-size:12px;height:28px;border:1.5px solid var(--bd);border-radius:6px;padding:0 6px;background:#fff">${_NM_MOTIVOS.map(mo => `<option${mo === x.nm.motivo ? ' selected' : ''}>${mo}</option>`).join('')}</select>
-        <span style="display:flex;gap:10px;flex-wrap:wrap">${_mNmDisp().map(k => `<label style="display:flex;gap:4px;align-items:center"><input type="checkbox" ${x.nm.tipos.indexOf(k) >= 0 ? 'checked' : ''} onchange="_mNmTipo(${i},'${k}',this.checked)"> ${_COMPL_NOMBRES[k]}</label>`).join('')}</span>
+        <span style="display:flex;gap:10px;flex-wrap:wrap">${_mNmDisp().map(k => `<label style="display:flex;gap:4px;align-items:center"><input type="checkbox" ${x.nm.tipos.indexOf(k) >= 0 ? 'checked' : ''} onchange="_mNmTipo(${i},${jsq(k)},this.checked)"> ${_COMPL_NOMBRES[k]}</label>`).join('')}</span>
         <input type="text" value="${_sxEsc(x.nm.obs || '')}" maxlength="200" placeholder="Observación" oninput="_mNmSet(${i},'obs',this.value)" style="flex:1;min-width:160px;font-size:12px;height:28px;border:1.5px solid var(--bd);border-radius:6px;padding:0 8px;background:#fff">
       </div></td></tr>` : ''}`).join('');
   ov.innerHTML = `<div class="win" role="dialog" aria-modal="true" style="max-width:760px">
@@ -650,7 +650,7 @@ function _nmProgRender(){
     <div style="color:#475569">${esc(id)} · ${esc(x.imp||'')} · muestreo ${esc(_PROG_DIAS[x.f.getDay()] + ' ' + _progDM(x.f))}</div>
     <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:6px;padding:8px 10px"><b class="m" style="font-family:var(--mono)">${esc(c.m ? _mFmt(c.m) : 'M —')}</b> · <i>${esc(v.especie)}</i> ${esc(v.variedad)} ${_brotChip(v.brot, true)}</div>
     <label style="display:grid;gap:4px"><span class="lbl">Motivo</span><select id="nm-mot" onchange="_nmProgCtx.nm.motivo=this.value;_nmProgCtx.nm.tipos=_nmTiposDef(this.value,_nmProgCtx.disp);_nmProgRender()" style="height:32px">${_NM_MOTIVOS.map(mo=>`<option${mo===c.nm.motivo?' selected':''}>${mo}</option>`).join('')}</select></label>
-    <div style="display:grid;gap:4px"><span class="lbl">Análisis en que no se toma muestra</span><div style="display:flex;gap:14px;flex-wrap:wrap">${c.disp.map(k=>`<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" ${c.nm.tipos.indexOf(k)>=0?'checked':''} onchange="_nmProgTipo('${k}',this.checked)"> <i class="prog-an prog-${_NM_K2COD[k]}">${_COMPL_NOMBRES[k]}</i></label>`).join('')}</div>
+    <div style="display:grid;gap:4px"><span class="lbl">Análisis en que no se toma muestra</span><div style="display:flex;gap:14px;flex-wrap:wrap">${c.disp.map(k=>`<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" ${c.nm.tipos.indexOf(k)>=0?'checked':''} onchange="_nmProgTipo(${jsq(k)},this.checked)"> <i class="prog-an prog-${_NM_K2COD[k]}">${_COMPL_NOMBRES[k]}</i></label>`).join('')}</div>
       <span style="font-size:12px;color:#475569">Para los análisis no marcados la muestra se toma igual.</span></div>
     <label style="display:grid;gap:4px"><span class="lbl">Observación</span><input type="text" id="nm-obs" value="${esc(c.nm.obs)}" maxlength="200" oninput="_nmProgCtx.nm.obs=this.value" placeholder="Ej.: brotes sin hojas desarrolladas"></label>
     <label style="display:grid;gap:4px;max-width:200px"><span class="lbl">Fecha del muestreo</span><input type="date" value="${esc(c.nm.fecha)}" onchange="_nmProgCtx.nm.fecha=this.value"></label>
@@ -813,7 +813,7 @@ function _rsPie(lbl, t, cols, iM, iA, conCopiar){
   const fila = (cls, txt, m, a)=>{ const c = []; for(let i=0;i<cols;i++) c.push('<td></td>');
     c[0] = `<td class="l" colspan="${iM}">${txt}</td>`; for(let i=1;i<iM;i++) c[i] = '';
     c[iM] = `<td>${m}</td>`; c[iA] = `<td>${a}</td>`; return `<tr class="${cls}">${c.join('')}</tr>`; };
-  const cp = v => conCopiar ? `<button type="button" class="rs-cp" onclick="_rsCopiar('${v}')">copiar</button>` : '';
+  const cp = v => conCopiar ? `<button type="button" class="rs-cp" onclick="_rsCopiar(${jsq(v)})">copiar</button>` : '';
   let h = fila('rs-t1', `Muestreado — a ingresar en SISVEG${lbl ? ' · ' + _sxEsc(lbl) : ''}${t.folios ? ' (folio ' + _sxEsc(t.folios) + ')' : ''}`,
     t.sisM ? `<b class="rs-big">${t.sisM}</b>${cp(t.sisM)}` : '<span class="rs-g">—</span>', t.sisA ? `<b class="rs-big">${t.sisA}</b>${cp(t.sisA)}` : '<span class="rs-g">—</span>');
   const d = _rsDescTxt(t);
@@ -877,8 +877,8 @@ function _rsInline(key){
       `</tbody><tfoot>${_rsPie('', t, 9, 4, 6, true)}</tfoot></table></div>${_rsRevisarHtml(t.revisar)}${_rsObsSpsHtml([t])}
       <div class="rs-nota">Solo la línea «Muestreado» va a SISVEG y a la SPS: nunca incluye las no muestreables ni las que no brotaron. Análisis = N° plagas × N° muestras (variedades). <b>est.</b> = estimado con las variedades a muestrear según brotación.</div>`;
   }
-  box.innerHTML = `<div class="rs-box"><div class="rs-h"><button type="button" class="rs-tg" onclick="_rsToggle('${key}')" aria-expanded="${abierto}">${abierto?'▾':'▸'} Resumen para SISVEG y SPS</button>
-    <span class="rs-sp"></span>${abierto ? `<button type="button" class="btn btn-gh btn-sm" onclick="_rsInline('${key}')" title="Recalcular con los datos actuales de la tabla">↻ Actualizar</button><button type="button" class="btn btn-gh btn-sm" onclick="_rsCopiarTabla(['${key}'])">Copiar tabla</button><button type="button" class="btn btn-gh btn-sm" onclick="_rsExcel(['${key}'])">Excel</button>` : ''}</div>${cuerpo}</div>`;
+  box.innerHTML = `<div class="rs-box"><div class="rs-h"><button type="button" class="rs-tg" onclick="_rsToggle(${jsq(key)})" aria-expanded="${abierto}">${abierto?'▾':'▸'} Resumen para SISVEG y SPS</button>
+    <span class="rs-sp"></span>${abierto ? `<button type="button" class="btn btn-gh btn-sm" onclick="_rsInline(${jsq(key)})" title="Recalcular con los datos actuales de la tabla">↻ Actualizar</button><button type="button" class="btn btn-gh btn-sm" onclick="_rsCopiarTabla([${jsq(key)}])">Copiar tabla</button><button type="button" class="btn btn-gh btn-sm" onclick="_rsExcel([${jsq(key)}])">Excel</button>` : ''}</div>${cuerpo}</div>`;
 }
 function _rsToggle(key){
   if(_rsAbiertos.has(key)) _rsAbiertos.delete(key); else _rsAbiertos.add(key);
@@ -1059,7 +1059,7 @@ function _rsProtocolo(tipos, fecha){
 function _rsProtoHtml(p, fechaTxt){
   const e = _sxEsc;
   if(!p.filas.length) return '<div class="rs-nota">No hay análisis con muestras para ese muestreo.</div>';
-  const cp = v => `<button type="button" class="rs-cp" onclick="_rsCopiar('${v}')">copiar</button>`;
+  const cp = v => `<button type="button" class="rs-cp" onclick="_rsCopiar(${jsq(v)})">copiar</button>`;
   let h = `<div class="rs-kp" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="rs-k" style="border-top:3px solid #005691"><div class="l">Cantidad de muestras (folio)</div><div class="v">${p.totM}</div><div class="s">${p.filas.length} fila${p.filas.length===1?'':'s'} del protocolo</div></div>
     <div class="rs-k" style="border-top:3px solid #005691"><div class="l">Total análisis (SPS)</div><div class="v">${p.totA}</div><div class="s">Σ muestras × análisis por muestra</div></div>
     <div class="rs-k"><div class="l">Muestreo</div><div class="v" style="font-size:18px">${e(fechaTxt||'—')}</div><div class="s">${p.pend ? 'incluye pendientes' + (p.est ? ' (estimado)' : '') : 'muestreado'}</div></div></div>`;
@@ -1103,12 +1103,12 @@ function _rsChips(disp){
   _rsDisp = disp.slice();
   if(disp.length < 2) return '';
   return `<div class="rs-chips"><span class="rs-lb">Análisis</span><button type="button" class="rs-chip${!_rsFiltro?' on':''}" onclick="_rsFiltrar('*')">Todos</button>` +
-    disp.map(k=>`<span class="rs-chip${_rsFiltro && _rsFiltro.has(k)?' on':''}${!_rsFiltro?' all':''}"><label><input type="checkbox"${_rsSel(k)?' checked':''} onchange="_rsFiltrar('${k}',this.checked)"> ${_COMPL_NOMBRES[k]||k}</label><button type="button" class="rs-solo" onclick="_rsSolo('${k}')" title="Ver solo ${_COMPL_NOMBRES[k]||k}">solo</button></span>`).join('') + '</div>';
+    disp.map(k=>`<span class="rs-chip${_rsFiltro && _rsFiltro.has(k)?' on':''}${!_rsFiltro?' all':''}"><label><input type="checkbox"${_rsSel(k)?' checked':''} onchange="_rsFiltrar(${jsq(k)},this.checked)"> ${_COMPL_NOMBRES[k]||k}</label><button type="button" class="rs-solo" onclick="_rsSolo(${jsq(k)})" title="Ver solo ${_COMPL_NOMBRES[k]||k}">solo</button></span>`).join('') + '</div>';
 }
 function _rsProtoSel(tipos){
   const fechas = _rsFechas(tipos);
   if(!_rsFechaSel || !fechas.some(f=>f.fecha===_rsFechaSel)) _rsFechaSel = _rsFechaDefecto(fechas);
-  const sel = fechas.length > 1 ? `<label class="rs-fsel">Muestreo <select onchange="_rsSetFecha(this.value)">${fechas.map(f=>`<option value="${f.fecha}"${f.fecha===_rsFechaSel?' selected':''}>${_nmFechaTxt(f.fecha)}${f.hecho?' · muestreado':' · programado'}</option>`).join('')}</select></label>` : '';
+  const sel = fechas.length > 1 ? `<label class="rs-fsel">Muestreo <select onchange="_rsSetFecha(this.value)">${fechas.map(f=>`<option value="${escA(f.fecha)}"${f.fecha===_rsFechaSel?' selected':''}>${_nmFechaTxt(f.fecha)}${f.hecho?' · muestreado':' · programado'}</option>`).join('')}</select></label>` : '';
   return { p: _rsProtocolo(tipos, _rsFechaSel), sel, fechaTxt: _nmFechaTxt(_rsFechaSel) };
 }
 // Ventana propia: encabezado, barra y pie fijos; solo el contenido se desplaza.
@@ -2105,7 +2105,7 @@ function makeAnRow(key,i,r,tecnica) {
     {v:'No Apta',  t:'No Apta'},
     {v:'Positivo', t:'Positivo'},
     {v:'Reservado',t:'Reservado'},
-  ].map(o=>`<option value="${o.v}"${(resDefVal===o.v||(resDefVal==='—'&&o.v==='')||(resDefVal===''&&o.v===''))?'selected':''}>${o.t}</option>`).join('');
+  ].map(o=>`<option value="${escA(o.v)}"${(resDefVal===o.v||(resDefVal==='—'&&o.v==='')||(resDefVal===''&&o.v===''))?'selected':''}>${o.t}</option>`).join('');
   // Root-only warning style
   // Compute esRaiz from stored flag OR from via field
   const normVia = s => (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
@@ -2157,7 +2157,7 @@ function makeAnRow(key,i,r,tecnica) {
     <td style="text-align:center">
       <input id="ae-esp-${key}-${i}" value="${esc(espNombreDisplay)}" list="esp-dl"
         placeholder="Especie..." style="font-style:italic;text-align:center;width:100%"
-        oninput="onAnEspChange('${key}',${i},this.value)">
+        oninput="onAnEspChange(${jsq(key)},${i},this.value)">
       ${(r.compl || r.var_an) ? `<div style="margin-top:3px">${_vchipHtml(r.var_an, !!r.compl)}</div>` : ''}
       ${_detEsp ? `<div style="font-size:10px;color:#b91c1c;font-weight:600;margin-top:2px;cursor:help" title="Variedad(es) con detección (no muestrear): ${esc(_detEsp.map(d=>d.variedad+' ('+d.pats.join(', ')+')').join(' · '))}">● detección</div>` : ''}
     </td>
@@ -2166,24 +2166,24 @@ function makeAnRow(key,i,r,tecnica) {
       ${esExtra?`<span id="ae-xbadge-${key}-${i}" title="Plaga obligatoria extra (no listada para esta zona)" style="position:absolute;left:${esRaizComputed?'24px':'3px'};top:50%;transform:translateY(-50%);font-size:11px;font-weight:700;color:#fff;background:var(--err);border:1px solid var(--err);border-radius:6px;padding:1px 4px;line-height:1;z-index:1;cursor:help">extra</span>`:`<span id="ae-xbadge-${key}-${i}" style="display:none"></span>`}
       <select id="ae-pat-${key}-${i}"
         style="text-align:center;width:100%;padding-left:${leftPad};font-size:12px"
-        onchange="onAnPatChange('${key}',${i},this.value)"
+        onchange="onAnPatChange(${jsq(key)},${i},this.value)"
         title="Seleccionar patógeno/plaga para la especie indicada">${plagaOpts}</select>
       <div id="ae-sin-${key}-${i}" style="font-size:10.5px;color:var(--g500,#64748B);font-style:italic;line-height:1.2;margin-top:2px;text-align:center">${_sinPat?esc(_sinPat):''}</div>
     </td>
-    <td style="text-align:center"><input type="date" id="ae-ccaa-est-${key}-${i}" value="${r.ccaa_est||''}" style="text-align:center" >  </td>
-    <td style="text-align:center"><input type="date" id="ae-ccaa-real-${key}-${i}" value="${r.ccaa_real||''}" style="text-align:center" >  </td>
-    <td style="text-align:center;position:relative">${r.fem_orig&&!r.tdm?`<span title="Muestreo postergado${r.post_n>1?' '+r.post_n+' veces':''} · FEM original: ${_sxEsc(String(r.fem_orig).split('-').reverse().join('-'))}${r.post_motivo?' · '+_sxEsc(r.post_motivo):''}" style="position:absolute;left:3px;top:50%;transform:translateY(-50%);font-size:11px;font-weight:700;color:var(--warn);background:var(--warn-bg);border:1px solid var(--warn-bd);border-radius:6px;padding:1px 3px;line-height:1;z-index:1;cursor:help">P</span>`:''}<input type="date" id="ae-tdm-est-${key}-${i}" value="${r.tdm_est||''}" style="text-align:center" onchange="_femHabilInput(this,'${key}',${i})" >  </td>
-    <td style="text-align:center"><input type="date" id="ae-tdm-${key}-${i}" value="${r.tdm||''}" style="text-align:center" ${i===0?`onblur="autoAjustarFemSiguientes('${key}',this.value)"`:''}>  </td>
-    <td style="text-align:center"><input type="text" inputmode="numeric" id="ae-folio-${key}-${i}" value="${r.folio||''}" style="font-family:var(--mono);text-align:center;min-width:36px;width:auto" oninput="autoEstadoFolio('${key}',${i});autoFitInput(this);"  ></td>
-    <td style="text-align:center"><input type="text" inputmode="numeric" id="ae-cd-${key}-${i}" value="${r.corr_desde||''}" style="font-family:var(--mono);text-align:center;min-width:36px;width:auto" oninput="autoFillCorrHasta('${key}',${i});calcNM('${key}',${i});autoFitInput(this);"  ></td>
-    <td style="text-align:center"><input type="text" inputmode="numeric" id="ae-ch-${key}-${i}" value="${r.corr_hasta||''}" style="font-family:var(--mono);text-align:center;min-width:36px;width:auto" oninput="calcNM('${key}',${i});autoFitInput(this);"  ></td>
-    <td style="text-align:center"><input type="number" id="ae-nm-${key}-${i}" value="${r.n_muestras||''}" style="font-family:var(--mono);background:var(--gold-bg);font-weight:700;text-align:center" readonly></td>
-    <td style="text-align:center"><input type="date" id="ae-env-${key}-${i}" value="${r.envio||''}" style="text-align:center" title="Fecha de envío de la muestra al laboratorio" >  </td>
+    <td style="text-align:center"><input type="date" id="ae-ccaa-est-${key}-${i}" value="${escA(r.ccaa_est||'')}" style="text-align:center" >  </td>
+    <td style="text-align:center"><input type="date" id="ae-ccaa-real-${key}-${i}" value="${escA(r.ccaa_real||'')}" style="text-align:center" >  </td>
+    <td style="text-align:center;position:relative">${r.fem_orig&&!r.tdm?`<span title="Muestreo postergado${r.post_n>1?' '+r.post_n+' veces':''} · FEM original: ${_sxEsc(String(r.fem_orig).split('-').reverse().join('-'))}${r.post_motivo?' · '+_sxEsc(r.post_motivo):''}" style="position:absolute;left:3px;top:50%;transform:translateY(-50%);font-size:11px;font-weight:700;color:var(--warn);background:var(--warn-bg);border:1px solid var(--warn-bd);border-radius:6px;padding:1px 3px;line-height:1;z-index:1;cursor:help">P</span>`:''}<input type="date" id="ae-tdm-est-${key}-${i}" value="${escA(r.tdm_est||'')}" style="text-align:center" onchange="_femHabilInput(this,${jsq(key)},${i})" >  </td>
+    <td style="text-align:center"><input type="date" id="ae-tdm-${key}-${i}" value="${escA(r.tdm||'')}" style="text-align:center" ${i===0?`onblur="autoAjustarFemSiguientes(${jsq(key)},this.value)"`:''}>  </td>
+    <td style="text-align:center"><input type="text" inputmode="numeric" id="ae-folio-${key}-${i}" value="${escA(r.folio||'')}" style="font-family:var(--mono);text-align:center;min-width:36px;width:auto" oninput="autoEstadoFolio(${jsq(key)},${i});autoFitInput(this);"  ></td>
+    <td style="text-align:center"><input type="text" inputmode="numeric" id="ae-cd-${key}-${i}" value="${escA(r.corr_desde||'')}" style="font-family:var(--mono);text-align:center;min-width:36px;width:auto" oninput="autoFillCorrHasta(${jsq(key)},${i});calcNM(${jsq(key)},${i});autoFitInput(this);"  ></td>
+    <td style="text-align:center"><input type="text" inputmode="numeric" id="ae-ch-${key}-${i}" value="${escA(r.corr_hasta||'')}" style="font-family:var(--mono);text-align:center;min-width:36px;width:auto" oninput="calcNM(${jsq(key)},${i});autoFitInput(this);"  ></td>
+    <td style="text-align:center"><input type="number" id="ae-nm-${key}-${i}" value="${escA(r.n_muestras||'')}" style="font-family:var(--mono);background:var(--gold-bg);font-weight:700;text-align:center" readonly></td>
+    <td style="text-align:center"><input type="date" id="ae-env-${key}-${i}" value="${escA(r.envio||'')}" style="text-align:center" title="Fecha de envío de la muestra al laboratorio" >  </td>
     <td style="text-align:center"><select id="ae-est-${key}-${i}" style="font-weight:600;padding:4px;border-radius:6px;background:${estBg};color:${estColor}"
   onchange="updateEstadoColor(this)">${estOpts}</select></td>
     <td style="text-align:center;min-width:80px">
       <select id="ae-res-${key}-${i}"
-        onchange="onAnResChange('${key}',${i},this)"
+        onchange="onAnResChange(${jsq(key)},${i},this)"
         style="min-width:75px;font-weight:600;padding:3px 4px;border-radius:6px;
           ${resDefVal==='Positivo'?'background:var(--err-bg);color:var(--err)':
             resDefVal==='Negativo'?'background:var(--ok-bg);color:var(--ok)':
@@ -2192,7 +2192,7 @@ function makeAnRow(key,i,r,tecnica) {
             'color:var(--g400)'}"
       >${resOpts}</select>
     </td>
-    <td style="text-align:center"><input type="date" id="ae-finf-${key}-${i}" value="${r.fecha_inf||''}" style="text-align:center"></td>
+    <td style="text-align:center"><input type="date" id="ae-finf-${key}-${i}" value="${escA(r.fecha_inf||'')}" style="text-align:center"></td>
     <td style="min-width:60px"><input id="ae-obs-${key}-${i}" value="${esc(r.obs||'')}" placeholder="Obs..."
       style="width:100%;${isRootObs?'color:var(--warn);font-size:12px':''}"></td>
     <td style="text-align:center;padding:5px 6px">
@@ -3168,7 +3168,7 @@ function renderEstimacionCobro() {
           letter-spacing:.5px;padding:6px 10px;text-transform:uppercase;border-radius:4px 4px 0 0;
           display:flex;align-items:center;justify-content:space-between">
           <span>${label}</span>
-          <button onclick="eliminarEstimSelec('${key}')"
+          <button onclick="eliminarEstimSelec(${jsq(key)})"
             style="background:#ef4444;color:#fff;border:none;border-radius:6px;padding:2px 8px;
             font-size:11px;font-weight:700;cursor:pointer;letter-spacing:.3px">Eliminar selec.</button>
         </div>
@@ -3179,7 +3179,7 @@ function renderEstimacionCobro() {
             <th style="text-align:center;padding:6px 10px;width:110px">N° Análisis Est.</th>
             <th style="width:38px;text-align:center;padding:6px 8px">
               <label style="cursor:pointer;display:flex;align-items:center;justify-content:center"
-                onclick="toggleEstimAll('${key}')">
+                onclick="toggleEstimAll(${jsq(key)})">
                 <span id="estim-all-icon-${key}" style="display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border:1.5px solid rgba(255,255,255,.6);border-radius:6px;background:rgba(255,255,255,.15);transition:all .15s;font-size:12px;font-family:var(--serif);font-weight:600;color:transparent">✓</span>
               </label>
             </th>
@@ -3452,9 +3452,9 @@ function renderCobroTabs() {
     const htr=document.createElement('tr');
     htr.className='cb-grp';
     htr.innerHTML=`<td colspan="8">${label}
-      <button class="btn btn-gh btn-sm" onclick="addCobroRow('${key}')">+ Agregar</button>
+      <button class="btn btn-gh btn-sm" onclick="addCobroRow(${jsq(key)})">+ Agregar</button>
       <button class="btn btn-danger btn-sm" id="cobro-del-${key}" style="display:none"
-        onclick="delCobroSelected('${key}')">Eliminar selec.</button>
+        onclick="delCobroSelected(${jsq(key)})">Eliminar selec.</button>
     </td>`;
     tbody.appendChild(htr);
 
@@ -3538,31 +3538,31 @@ function makeCobroRow(key, i, r, nAn) {
       ${r.compl ? `<div style="margin-top:2px">${_vchipHtml(r.var_an, true)}</div>` : ''}
     </td>
     <td style="text-align:center;padding:4px 2px">
-      <input type="number" class="cb-nan" id="cobro-nan-${key}-${i}" value="${nAn}" title="N° de análisis"
-        oninput="updateCobroTotal('${key}')">
+      <input type="number" class="cb-nan" id="cobro-nan-${key}-${i}" value="${escA(nAn)}" title="N° de análisis"
+        oninput="updateCobroTotal(${jsq(key)})">
     </td>
     <td style="text-align:center;padding:4px 6px">
       <input class="cb-in" id="cobro-sps-${key}-${i}" value="${esc(r.sps||'')}" placeholder="N° SPS"
-        oninput="updateCobroTotal('${key}');updateCobroStatus(this.closest('tr'));autoFitInput(this)">
-      <button type="button" class="cb-na" id="cobro-na-${key}-${i}" onclick="abrirNoCobroSPS('${key}',${i})"
+        oninput="updateCobroTotal(${jsq(key)});updateCobroStatus(this.closest('tr'));autoFitInput(this)">
+      <button type="button" class="cb-na" id="cobro-na-${key}-${i}" onclick="abrirNoCobroSPS(${jsq(key)},${i})"
         title="Marcar como no cobrable (análisis interno, ya analizada en otra oficina, etc.)">N/A</button>
     </td>
     <td style="text-align:center;padding:4px 6px">
       <input type="hidden" id="cobro-aviso-${key}-${i}" value="${esc(r.aviso||'')}">
       <div class="cb-av">
-        <span class="cobro-aviso-icon" id="cobro-aviso-icon-${key}-${i}" onclick="marcarAvisoSPS('${key}',${i})"
+        <span class="cobro-aviso-icon" id="cobro-aviso-icon-${key}-${i}" onclick="marcarAvisoSPS(${jsq(key)},${i})"
           title="${esc(avisoTitle)}"
           style="cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
           width:15px;height:15px;border:1.5px solid;border-radius:6px;${avisoStyle};
           font-size:12px;font-weight:600;transition:all .15s">✓</span>
         <button type="button" class="cb-mail" id="cobro-mail-${key}-${i}" title="Redactar aviso por correo (Outlook)"
-          onclick="enviarCorreoSPS('${key}',${i})"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></button>
+          onclick="enviarCorreoSPS(${jsq(key)},${i})"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></button>
       </div>
       ${typeof _spsCobroBadge==='function' ? _spsCobroBadge(r,'AN') : ''}
     </td>
     <td style="text-align:center;padding:4px 6px">
       <input class="cb-in" id="cobro-core-${key}-${i}" value="${esc(r.core||'')}" placeholder="N° CORE"
-        oninput="updateCobroTotal('${key}');updateCobroStatus(this.closest('tr'));autoFitInput(this)">
+        oninput="updateCobroTotal(${jsq(key)});updateCobroStatus(this.closest('tr'));autoFitInput(this)">
     </td>
     <td style="text-align:center;padding:4px 6px">
       <span class="badge" id="cobro-status-${key}-${i}"></span>
@@ -3965,7 +3965,7 @@ function abrirNoCobroSPS(key, i) {
     </div>
     <div class="win-f" style="display:flex;gap:8px;justify-content:flex-end">
       <button class="btn btn-gh btn-sm" onclick="_nocobroCerrar()">Cancelar</button>
-      <button class="btn btn-nv btn-sm" onclick="_aplicarNoCobroSPS('${key}',${i})">Aplicar N/A</button>
+      <button class="btn btn-nv btn-sm" onclick="_aplicarNoCobroSPS(${jsq(key)},${i})">Aplicar N/A</button>
     </div></div>`;
 }
 function _nocobroCerrar() { const ov = document.getElementById('nocobro-overlay'); if (ov) ov.remove(); }
@@ -4212,6 +4212,9 @@ function markDirty(stageN) {
   renderEtapasBar();
 }
 
+// FASE 1: si hay cambios sin guardar, el navegador pide confirmación antes de cerrar o recargar la pestaña.
+window.addEventListener('beforeunload', ev => { if(_isDirty){ ev.preventDefault(); ev.returnValue=''; } });
+
 function clearDirty() {
   _isDirty = false;
   _dirtyStages.clear();
@@ -4454,7 +4457,7 @@ function initTimeline() {
       item.children.forEach(c=>{
         childrenHtml+=`
         <div class="tl-item tl-sub" id="${c.id}" style="padding:4px 0;gap:8px;align-items:flex-start">
-          <div class="tl-dot" style="width:12px;height:12px;flex-shrink:0;margin-top:2px;cursor:pointer" onclick="toggleTlItem('${c.id}')" title="Marcar/desmarcar"></div>
+          <div class="tl-dot" style="width:12px;height:12px;flex-shrink:0;margin-top:2px;cursor:pointer" onclick="toggleTlItem(${jsq(c.id)})" title="Marcar/desmarcar"></div>
           <div style="flex:1;min-width:0">
             <div class="tl-label" style="font-size:12px;white-space:normal;line-height:1.3">${c.label}</div>
             <div class="tl-date" id="${c.id}-date" style="font-size:11px;margin-top:1px;color:var(--g400)">—</div>
@@ -4464,14 +4467,14 @@ function initTimeline() {
       childrenHtml+='</div>';
     }
     div.innerHTML=`
-      <div class="tl-dot" style="flex-shrink:0;cursor:pointer" onclick="toggleTlItem('${item.id}')" title="Marcar/desmarcar manualmente"></div>
+      <div class="tl-dot" style="flex-shrink:0;cursor:pointer" onclick="toggleTlItem(${jsq(item.id)})" title="Marcar/desmarcar manualmente"></div>
       <div class="tl-info" style="flex:1;min-width:0">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:4px">
           <div class="tl-label" style="white-space:normal;line-height:1.3;flex:1">
             ${item.label}
             ${item.collapsible?`<span id="${item.id}-count" style="font-size:11px;color:var(--g400);font-weight:400;display:block"></span>`:''}
           </div>
-          ${item.collapsible?`<button onclick="event.stopPropagation();toggleTlSection('${item.id}')" 
+          ${item.collapsible?`<button onclick="event.stopPropagation();toggleTlSection(${jsq(item.id)})" 
             id="${item.id}-toggle"
             style="background:none;border:1px solid var(--g200);border-radius:6px;cursor:pointer;
                    font-size:11px;color:var(--g500);padding:1px 5px;flex-shrink:0;line-height:1.4"
@@ -4703,7 +4706,7 @@ function buildHistHeaders() {
       gth.dataset.group=col.group;
       const groupLabel=col.group==='pagos'?'SPS / CORE':col.group==='resultado'?'Estado / Resultado / Status':'';
       const isCollapsed=_colGroupState[col.group];
-      gth.innerHTML=`<div class="hist-th-inner"><div class="hist-th-label" onclick="toggleColGroup('${col.group}')">
+      gth.innerHTML=`<div class="hist-th-inner"><div class="hist-th-label" onclick="toggleColGroup(${jsq(col.group)})">
         <span class="hist-col-group-label">${groupLabel}</span>
         <span id="grp-toggle-${col.group}" style="font-size:12px;color:var(--gd)">${isCollapsed?'▶':'▼'}</span>
       </div></div>`;
@@ -4719,8 +4722,8 @@ function buildHistHeaders() {
     else if(col.filter==='sps') filterHtml=`<div class="hist-th-filter"><select id="hcol-${col.key}" onchange="filterHist()"><option value="">Todos</option><option value="__con__">Con</option><option value="__sin__">Sin</option></select></div>`;
     // Add group toggle button on first col of group
     const isFirstInGroup=col.group&&HIST_COLS.filter(c=>c.group===col.group)[0].key===col.key;
-    const groupToggleBtn=isFirstInGroup?`<button onclick="toggleColGroup('${col.group}')" style="background:none;border:none;cursor:pointer;color:var(--gd);font-size:12px;padding:0 2px;margin-left:auto" id="grp-btn-${col.group}">▼</button>`:'';
-    th.innerHTML=`<div class="hist-th-inner"><div class="hist-th-label" onclick="sortHist('${col.key}')"><span>${col.label}</span>${groupToggleBtn}<span class="hist-sort-ico" id="hsort-${col.key}"></span></div>${filterHtml}</div>`;
+    const groupToggleBtn=isFirstInGroup?`<button onclick="toggleColGroup(${jsq(col.group)})" style="background:none;border:none;cursor:pointer;color:var(--gd);font-size:12px;padding:0 2px;margin-left:auto" id="grp-btn-${col.group}">▼</button>`:'';
+    th.innerHTML=`<div class="hist-th-inner"><div class="hist-th-label" onclick="sortHist(${jsq(col.key)})"><span>${col.label}</span>${groupToggleBtn}<span class="hist-sort-ico" id="hsort-${col.key}"></span></div>${filterHtml}</div>`;
     tr.appendChild(th);
   });
   thead.innerHTML=''; thead.appendChild(tr);
@@ -4812,7 +4815,7 @@ function descargarExcelHistorial() {
     if(c==='Año Resolución') return fmtD(r['Fecha Res.']||'').substring(0,4);
     return r[c];
   };
-  _xlsxDescargar(cols, rows.map(r=>cols.map(c=>cellVal(r,c))), 'Filas de análisis', 'ECA filas de analisis '+new Date().toISOString().slice(0,10));
+  _xlsxDescargar(cols, rows.map(r=>cols.map(c=>cellVal(r,c))), 'Filas de análisis', 'ECA filas de analisis '+hoyLocalISO());
   setS(`${rows.length} filas exportadas a Excel.`,'ok');
 }
 

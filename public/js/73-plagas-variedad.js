@@ -160,7 +160,7 @@ function _ppvRender(){
   const c = _ppvCtx, d = c.d, e = _tdmEsc, ve = _ppvVistaEfectiva(c);
   const chips = d.tipos.map(t=>`<label class="ppv-chip${c.sel.has(t.tipo)?' on':''}"><input type="checkbox"${c.sel.has(t.tipo)?' checked':''} onchange="_ppvToggleTipo('${e(t.tipo).replace(/'/g,"\\'")}', this.checked)"> ${e(t.tipo)}</label>`).join('');
   const seg = [['auto','Automática'],['pf','Plagas en filas'],['vf','Variedades en filas']]
-    .map(([v,l])=>`<button type="button" class="${c.vista===v?'on':''}" onclick="_ppvVista('${v}')">${l}</button>`).join('');
+    .map(([v,l])=>`<button type="button" class="${c.vista===v?'on':''}" onclick="_ppvVista(${jsq(v)})">${l}</button>`).join('');
   box.innerHTML = `<div class="ppv-sub">${_ppvCabecera(d)}</div>
     <div class="ppv-ctl">
       <div><span class="ppv-lb">Análisis</span>${chips || '<span class="ppv-cnt">Sin análisis en Etapa IV</span>'}</div>

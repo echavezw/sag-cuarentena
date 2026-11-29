@@ -133,7 +133,7 @@ function impdRender(){
     if(selP && x.portal !== selP) return false;
     return true;
   });
-  const kpi = (k, l, n, s, cls)=>`<button type="button" class="cond-kpi${_impdFiltro===k?' on':''}${cls?' '+cls:''}" onclick="impdFiltrar('${k}')"><span class="l">${l}</span><span class="n">${n}</span><span class="s">${s}</span></button>`;
+  const kpi = (k, l, n, s, cls)=>`<button type="button" class="cond-kpi${_impdFiltro===k?' on':''}${cls?' '+cls:''}" onclick="impdFiltrar(${jsq(k)})"><span class="l">${l}</span><span class="n">${n}</span><span class="s">${s}</span></button>`;
   const opt = (v, l, cur)=>`<option value="${e(v)}"${cur===v?' selected':''}>${e(l)}</option>`;
   const conPortal = !!_impdAccesos;
   const edita = !(window._currentPerms && window._currentPerms.solo_consulta);
@@ -164,7 +164,7 @@ function impdRender(){
       ? `<span class="impd-chip act">${x.activas.length} activa${x.activas.length===1?'':'s'}</span>`
       : `<span class="impd-chip sin">Sin activas</span>`;
     const portal = !conPortal ? '' : `<td class="impd-portal ${x.portal}"><span class="dot"></span>${x.portal==='si'?'Con acceso':x.portal==='inactivo'?'Inactivo':'Sin cuenta'}</td>`;
-    h += `<tr class="impd-r${ab?' on':''}" onclick="impdToggle('${idq}')">
+    h += `<tr class="impd-r${ab?' on':''}" onclick="impdToggle(${jsq(idq)})">
       <td><span class="impd-nom">${e(x.nom)}</span>${x.mail?`<span class="impd-sub">${e(x.mail)}</span>`:''}${x.enHoja?'':'<span class="impd-sub impd-falta">No está en la hoja Importadores</span>'}</td>
       <td class="mono nw">${x.rut?e(x.rut):falta}</td>
       <td>${x.rep?e(x.rep):(rep||falta)}</td>
@@ -173,7 +173,7 @@ function impdRender(){
       <td class="mono" style="font-size:12px">${x.pagoSps?e(x.pagoSps.split(/\s*,\s*/).join(', ')):'<span class="impd-sub">—</span>'}${x.pagoSpsCc?`<span class="impd-sub">CC: ${e(x.pagoSpsCc.split(/\s*,\s*/).join(', '))}</span>`:''}</td>
       <td class="nw">${chip}${x.tramite.length?`<span class="impd-tra">${x.tramite.length} en trámite</span>`:''}</td>
       ${portal}
-      <td style="text-align:center"><button type="button" class="impd-chev" aria-expanded="${ab}" aria-label="${ab?'Cerrar':'Ver'} ficha de ${e(x.nom)}" onclick="event.stopPropagation();impdToggle('${idq}')"><svg class="ic" aria-hidden="true"><use href="#i-chev-${ab?'d':'r'}"/></svg></button></td>
+      <td style="text-align:center"><button type="button" class="impd-chev" aria-expanded="${ab}" aria-label="${ab?'Cerrar':'Ver'} ficha de ${e(x.nom)}" onclick="event.stopPropagation();impdToggle(${jsq(idq)})"><svg class="ic" aria-hidden="true"><use href="#i-chev-${ab?'d':'r'}"/></svg></button></td>
     </tr>`;
     if(ab) h += `<tr class="impd-det"><td colspan="${conPortal?9:8}">${_impdDetalleHtml(x, edita)}</td></tr>`;
   });
@@ -191,7 +191,7 @@ function _impdDetalleHtml(x, edita){
   let t = '';
   if(filas.length){
     t = `<table class="impd-sub-tbl"><thead><tr><th>Res. / Sol.</th><th>Especie</th><th>Cubículo</th><th>Ingreso</th><th>Levant. aprox.</th><th>Estado</th></tr></thead><tbody>` +
-      filas.map(({g,est})=>`<tr><td class="nw"><button type="button" class="impd-link" onclick="capAbrir('${g.res?'R'+e(g.res):'S'+e(g.sol)}')">${g.res?'Res. '+e(g.res):'Sol. '+e(g.sol)}</button></td>
+      filas.map(({g,est})=>`<tr><td class="nw"><button type="button" class="impd-link" onclick="capAbrir(${jsq(g.res?'R'+(g.res):'S'+(g.sol))})">${g.res?'Res. '+e(g.res):'Sol. '+e(g.sol)}</button></td>
         <td class="it">${e(esp(g))}</td><td class="mono">${e(g.cubs.join(', ')||'—')}</td>
         <td class="mono">${g.ing?_impdF(g.ing):(g.fIng?'asig. '+_impdF(g.fIng):'—')}</td><td class="mono">${_impdF(g.lev)}</td>
         <td><span class="impd-chip ${est==='Activa'?'act':'tra'}">${est}</span></td></tr>`).join('') + '</tbody></table>';
@@ -205,9 +205,9 @@ function _impdDetalleHtml(x, edita){
       ${contacto('Representante (contraparte importación)', x.rep || x.repDet, x.repTel, x.repMail)}
       ${contacto('Contraparte cuarentena', x.cq, x.cqTel, x.cqMail)}
       <div class="impd-acc">
-        ${edita ? `<button type="button" class="btn btn-gh btn-sm" onclick="impdEditar('${idq}')">${x.enHoja?'Editar datos':'Agregar a la hoja'}</button>` : ''}
-        <button type="button" class="btn btn-gh btn-sm" onclick="impdVerBusqueda('${idq}')">Ver todas en Búsqueda</button>
-        ${_impdPerm('gestionar_usuarios') ? `<button type="button" class="btn btn-gh btn-sm" onclick="impdHabilitar('${idq}')">Habilitar envío</button>` : ''}
+        ${edita ? `<button type="button" class="btn btn-gh btn-sm" onclick="impdEditar(${jsq(idq)})">${x.enHoja?'Editar datos':'Agregar a la hoja'}</button>` : ''}
+        <button type="button" class="btn btn-gh btn-sm" onclick="impdVerBusqueda(${jsq(idq)})">Ver todas en Búsqueda</button>
+        ${_impdPerm('gestionar_usuarios') ? `<button type="button" class="btn btn-gh btn-sm" onclick="impdHabilitar(${jsq(idq)})">Habilitar envío</button>` : ''}
       </div>
     </div>
     <div class="impd-det-q">

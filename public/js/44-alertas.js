@@ -171,8 +171,8 @@ async function cargarBitacoraCondiciones(nSolicitud) {
       <td style="white-space:nowrap">${o['Fecha Envío']||''}</td>
       <td>${o['Condición Anterior']||'—'} → <b>${o['Condición Nueva']||''}</b></td>
       <td style="font-size:12px">${o['Enviado A']||''}</td>
-      <td><input type="date" id="cond-bit-freal-${i}" value="${_isoFromFechaHora(o['Fecha Real Cambio'])}" style="font-size:12px;padding:2px 4px"></td>
-      <td><input type="text" id="cond-bit-conf-${i}" value="${o['Confirmado Por']||''}" placeholder="nombre" style="font-size:12px;padding:2px 4px;width:90px"></td>
+      <td><input type="date" id="cond-bit-freal-${i}" value="${escA(_isoFromFechaHora(o['Fecha Real Cambio']))}" style="font-size:12px;padding:2px 4px"></td>
+      <td><input type="text" id="cond-bit-conf-${i}" value="${escA(o['Confirmado Por']||'')}" placeholder="nombre" style="font-size:12px;padding:2px 4px;width:90px"></td>
       <td style="white-space:nowrap">
         <button class="btn btn-gh btn-sm" onclick="subirDocCondicion(${i})" title="Extraer fecha y confirmante desde un correo/documento (PDF, imagen o Word) — ej. correo de eduardo.ferrada@sag.gob.cl"><svg class="ic" aria-hidden="true"><use href="#i-file-in"/></svg></button>
         <button class="btn btn-gh btn-sm" onclick="_guardarFechaRealCondicion(${i})" title="Guardar"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg></button>

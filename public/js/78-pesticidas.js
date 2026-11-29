@@ -138,33 +138,33 @@ function ptSelRender(id){
     const T0 = s.tipo != null ? arbol[s.tipo] : null;
     c.innerHTML = `<div class="pt-ruta pt-ruta-sel"><span>${_ptE(T0 ? T0.label : '')}</span><span>›</span>` +
       (s.esp ? `<b>${_ptE(s.esp.c)}</b><i>${_ptE(s.esp.s)}</i>` : `<b>${ptGrupoEtqHtml(PL, s.grupo, s.cults)}</b><span>(sin identificar a especie)</span>`) +
-      `<button type="button" class="pt-lnk" onclick="ptSelAbrir('${id}')">Cambiar</button></div>`;
+      `<button type="button" class="pt-lnk" onclick="ptSelAbrir(${jsq(id)})">Cambiar</button></div>`;
     return;
   }
   let h = s.aviso ? `<div class="pt-nota">${_ptE(s.aviso)}</div>` : '';
   h += `<div class="pt-step"><i>1</i>Tipo de plaga</div><div class="pt-chips">` +
-    arbol.map((t,i)=>`<button type="button" class="pt-chip${s.tipo===i?' sel':''}"${t.grupos.length?'':' disabled'} onclick="ptSelTipo('${id}',${i})">${_ptE(t.label)}<small>${t.n}</small></button>`).join('') + '</div>';
+    arbol.map((t,i)=>`<button type="button" class="pt-chip${s.tipo===i?' sel':''}"${t.grupos.length?'':' disabled'} onclick="ptSelTipo(${jsq(id)},${i})">${_ptE(t.label)}<small>${t.n}</small></button>`).join('') + '</div>';
   const T = s.tipo != null ? arbol[s.tipo] : null;
   if (T){
     const G = T.grupos.find(g=>g.k===s.grupo);
     h += '<div class="pt-niv">';
     h += `<div><div class="pt-step"><i>2</i>Grupo</div><div class="pt-lista">` + T.grupos.map((g,i)=>{
       const nom = _ptGNom(g.n)[0];
-      return `<button type="button" class="pt-op${g.k===s.grupo?' sel':''}" onclick="ptSelGrupo('${id}',${i})"><span class="pt-sp"><b>${_ptE(nom)}</b><br><i class="pt-cient">${_ptE(ptGrupoCient(PL, g.k, s.cults))}</i></span><small>${g.sp.length > 1 ? g.sp.length+' spp.' : ''}</small></button>`;
+      return `<button type="button" class="pt-op${g.k===s.grupo?' sel':''}" onclick="ptSelGrupo(${jsq(id)},${i})"><span class="pt-sp"><b>${_ptE(nom)}</b><br><i class="pt-cient">${_ptE(ptGrupoCient(PL, g.k, s.cults))}</i></span><small>${g.sp.length > 1 ? g.sp.length+' spp.' : ''}</small></button>`;
     }).join('') + '</div></div>';
     if (G){
       h += `<div><div class="pt-step"><i>3</i>Especie</div><div class="pt-lista">`;
       G.sp.forEach((e,i)=>{
         const tags = (s.hosts||[]).length > 1 ? [...new Set(s.hosts.filter(x=>e.cu.includes(x.cult)).map(x=>PL.CNAME[x.cult]||x.cult))] : [];
         const q = e.q==='A' ? '<span class="pt-pill pt-err">Cuarentenaria</span>' : e.q==='R' ? '<span class="pt-pill pt-warn">Reglamentada</span>' : e.q==='O' ? '<span class="pt-pill pt-warn">Control oficial</span>' : '';
-        h += `<button type="button" class="pt-op${s.esp===e?' sel':''}" onclick="ptSelEsp('${id}',${i})"><span class="pt-rad" aria-hidden="true"></span><span class="pt-sp"><i>${_ptE(e.s)}</i><br><small>${_ptE(e.c)}</small></span>${q}${tags.map(t=>`<span class="pt-host">${_ptE(t)}</span>`).join('')}</button>`;
+        h += `<button type="button" class="pt-op${s.esp===e?' sel':''}" onclick="ptSelEsp(${jsq(id)},${i})"><span class="pt-rad" aria-hidden="true"></span><span class="pt-sp"><i>${_ptE(e.s)}</i><br><small>${_ptE(e.c)}</small></span>${q}${tags.map(t=>`<span class="pt-host">${_ptE(t)}</span>`).join('')}</button>`;
       });
-      h += `<button type="button" class="pt-op${!s.esp && s.val?' sel':''}" onclick="ptSelEsp('${id}',-1)"><span class="pt-rad" aria-hidden="true"></span><span class="pt-sp">Sin identificar a especie<br><small>Se registra como «${_ptE(G.n)}»</small></span></button>`;
+      h += `<button type="button" class="pt-op${!s.esp && s.val?' sel':''}" onclick="ptSelEsp(${jsq(id)},-1)"><span class="pt-rad" aria-hidden="true"></span><span class="pt-sp">Sin identificar a especie<br><small>Se registra como «${_ptE(G.n)}»</small></span></button>`;
       h += '</div></div>';
     }
     h += '</div>';
   }
-  if (s.val) h += `<div class="pt-ruta"><button type="button" class="pt-lnk" onclick="ptSelLimpiar('${id}')">Quitar plaga</button></div>`;
+  if (s.val) h += `<div class="pt-ruta"><button type="button" class="pt-lnk" onclick="ptSelLimpiar(${jsq(id)})">Quitar plaga</button></div>`;
   c.innerHTML = h;
 }
 function _ptSelSet(id, val){ const s = _ptSelS[id]; s.val = val; ptSelRender(id); if (s.onChange) s.onChange(val); }
@@ -354,11 +354,11 @@ function ptTab(t){ _PT.tab = t; renderPesticidas(); }
 function _ptCultOpts(sel){
   const PL = window.PLAG;
   return Object.values(PL.TCULT).map(t=>`<optgroup label="${_ptE(t.n)}">` +
-    Object.entries(t.c).map(([k,n])=>`<option value="${k}"${k===sel?' selected':''}>${_ptE(n)}</option>`).join('') + '</optgroup>').join('');
+    Object.entries(t.c).map(([k,n])=>`<option value="${escA(k)}"${k===sel?' selected':''}>${_ptE(n)}</option>`).join('') + '</optgroup>').join('');
 }
 function _ptGrupoOpts(PL, cult, sel){
   return ptArbol(PL, [cult]).filter(t=>t.grupos.length).map(t=>`<optgroup label="${_ptE(t.label)}">` +
-    t.grupos.filter(g=>PL.P.some(p=>p.t[g.k] && p.c.includes(cult))).map(g=>`<option value="${g.k}"${g.k===sel?' selected':''}>${_ptE(ptGrupoEtq(PL, g.k, [cult]))}</option>`).join('') + '</optgroup>').join('');
+    t.grupos.filter(g=>PL.P.some(p=>p.t[g.k] && p.c.includes(cult))).map(g=>`<option value="${escA(g.k)}"${g.k===sel?' selected':''}>${_ptE(ptGrupoEtq(PL, g.k, [cult]))}</option>`).join('') + '</optgroup>').join('');
 }
 
 // ── Buscar ──
@@ -375,8 +375,8 @@ function _ptBusRender(){
   if (b.modo === 'plaga'){
     f += `<div class="pt-f"><label class="lbl" for="pt-b-cult">Hospedero</label><select id="pt-b-cult" onchange="_ptBusSet('cult',this.value)">${_ptCultOpts(b.cult)}</select></div>
       <div class="pt-f"><span class="lbl">Tipo de plaga</span><div class="pt-chips">${arbol.map((t,i)=>`<button type="button" class="pt-chip${i===b.tipo?' sel':''}"${t.grupos.length?'':' disabled'} onclick="_ptBusSet('tipo',${i})">${_ptE(t.label)}<small>${t.n}</small></button>`).join('')}</div></div>
-      <div class="pt-f"><label class="lbl" for="pt-b-gr">Grupo</label><select id="pt-b-gr" onchange="_ptBusSet('grupo',this.value)">${T.grupos.map(g=>`<option value="${g.k}"${g.k===b.grupo?' selected':''}>${_ptE(ptGrupoEtq(PL, g.k, [b.cult]))}</option>`).join('')}</select></div>
-      <div class="pt-f"><label class="lbl" for="pt-b-esp">Especie (opcional)</label><select id="pt-b-esp" onchange="_ptBusSet('esp',+this.value)"><option value="-1">Todas las del grupo</option>${(G?G.sp:[]).map((e,i)=>`<option value="${i}"${i===b.esp?' selected':''}>${_ptE(e.s+' — '+e.c)}</option>`).join('')}</select></div>
+      <div class="pt-f"><label class="lbl" for="pt-b-gr">Grupo</label><select id="pt-b-gr" onchange="_ptBusSet('grupo',this.value)">${T.grupos.map(g=>`<option value="${escA(g.k)}"${g.k===b.grupo?' selected':''}>${_ptE(ptGrupoEtq(PL, g.k, [b.cult]))}</option>`).join('')}</select></div>
+      <div class="pt-f"><label class="lbl" for="pt-b-esp">Especie (opcional)</label><select id="pt-b-esp" onchange="_ptBusSet('esp',+this.value)"><option value="-1">Todas las del grupo</option>${(G?G.sp:[]).map((e,i)=>`<option value="${escA(i)}"${i===b.esp?' selected':''}>${_ptE(e.s+' — '+e.c)}</option>`).join('')}</select></div>
       <div class="pt-f pt-chks">
         <label><input type="checkbox"${b.soloEca?' checked':''} onchange="_ptBusSet('soloEca',this.checked)"> Solo en stock ECA</label>
         <label><input type="checkbox"${b.ocNoInv?' checked':''} onchange="_ptBusSet('ocNoInv',this.checked)"> Ocultar no aptos para invernadero</label>
@@ -779,16 +779,16 @@ async function _ptCalRender(){
     sem.forEach(d=>{
       const d2 = _ptAdd(d, 7);
       const L = apl.filter(o=>o._inv === n && o._f && o._f >= d && o._f < d2).sort((a,b)=>a._f-b._f);
-      h += '<td>' + L.map(o=>`<div class="pt-ap ${o._cls}${String(o['ID'])===String(c.sel)?' act':''}" data-id="${_ptE(o['ID'])}"><button type="button" class="pt-ap-b" onclick="ptCalVer('${_ptE(o['ID'])}')">
+      h += '<td>' + L.map(o=>`<div class="pt-ap ${o._cls}${String(o['ID'])===String(c.sel)?' act':''}" data-id="${_ptE(o['ID'])}"><button type="button" class="pt-ap-b" onclick="ptCalVer(${jsq((o['ID']))})">
         <b>${_ptE(o['Producto'])}</b> ${ptBadgeTxt(o['Grupo modo de acción'])}<br>${_ptE(ptPlagaEtq(PL, o['Plaga objetivo'])||'Sin plaga objetivo')} · ${_PT_DIAS[o._f.getDay()]} ${_ptDMY(o._f).slice(0,2)}${o['Cubículos']?' · cub. '+_ptE(o['Cubículos']):' · todo el inv.'}</button>` +
-        (o['Estado'] === 'Realizada' ? '' : `<button type="button" class="pt-ap-ok" onclick="ptCalConfirmar('${_ptE(o['ID'])}')" title="Confirmar que la aplicación se hizo">Confirmar</button>`) + '</div>').join('') + '</td>';
+        (o['Estado'] === 'Realizada' ? '' : `<button type="button" class="pt-ap-ok" onclick="ptCalConfirmar(${jsq((o['ID']))})" title="Confirmar que la aplicación se hizo">Confirmar</button>`) + '</div>').join('') + '</td>';
     });
     h += '</tr>';
   }
   h += '</tbody></table></div>';
   // Atrasadas fuera del período visible
   const atrFuera = apl.filter(o=>o._cls === 'atr' && o._f < c.ini);
-  if (atrFuera.length) h += `<div class="pt-aviso">${atrFuera.length} aplicación${atrFuera.length===1?'':'es'} planificada${atrFuera.length===1?'':'s'} antes de este período sin registrar: ${atrFuera.slice(0,6).map(o=>`<button type="button" class="pt-lnk" onclick="ptCalVer('${_ptE(o['ID'])}')">${_ptE(o['Producto'])} · inv. ${o._inv} · ${_ptDMY(o._f)}</button>`).join(', ')}</div>`;
+  if (atrFuera.length) h += `<div class="pt-aviso">${atrFuera.length} aplicación${atrFuera.length===1?'':'es'} planificada${atrFuera.length===1?'':'s'} antes de este período sin registrar: ${atrFuera.slice(0,6).map(o=>`<button type="button" class="pt-lnk" onclick="ptCalVer(${jsq((o['ID']))})">${_ptE(o['Producto'])} · inv. ${o._inv} · ${_ptDMY(o._f)}</button>`).join(', ')}</div>`;
   h += '<div class="pt-cols"><section class="pt-panel pt-res" id="pt-cal-det" aria-label="Detalle"></section><aside class="pt-panel pt-side"><b>Cómo funciona</b><ul>' +
     '<li>Se planifica por invernadero o por cubículos, a mano o desde un programa de rotación.</li>' +
     '<li>Ámbar: cae el día de un muestreo pendiente o el día anterior. Rojo: la fecha pasó y no se marcó como realizada.</li>' +
@@ -807,11 +807,11 @@ function ptCubsHtml(id, inv, sel){
   return `<div class="pt-chips" id="${id}">` + _ptCubsDeInv(inv).map(c=>{
     const g = regs.filter(x=>x.cubs.includes(c)), on = todos || sel.includes(c);
     const q = g.map(x=>x.res ? 'Res. ' + x.res : 'Sol. ' + x.sol).join(', ');
-    return `<label class="pt-cub${g.length ? ' pt-cub-oc' : ''}" title="${_ptE(q || 'Sin cuarentena activa')}"><input type="checkbox" value="${c}"${on ? ' checked' : ''}> ${c}${g.length ? '<small>' + _ptE(q) + '</small>' : ''}</label>`;
+    return `<label class="pt-cub${g.length ? ' pt-cub-oc' : ''}" title="${_ptE(q || 'Sin cuarentena activa')}"><input type="checkbox" value="${escA(c)}"${on ? ' checked' : ''}> ${c}${g.length ? '<small>' + _ptE(q) + '</small>' : ''}</label>`;
   }).join('') + `</div><div class="pt-row pt-cub-acc"><span class="pt-sub">Marcar:</span>
-    <button type="button" class="pt-lnk" onclick="ptCubsMarcar('${id}','todos')">todos</button>
-    <button type="button" class="pt-lnk" onclick="ptCubsMarcar('${id}','oc')">solo con cuarentena</button>
-    <button type="button" class="pt-lnk" onclick="ptCubsMarcar('${id}','nada')">ninguno</button></div>`;
+    <button type="button" class="pt-lnk" onclick="ptCubsMarcar(${jsq(id)},'todos')">todos</button>
+    <button type="button" class="pt-lnk" onclick="ptCubsMarcar(${jsq(id)},'oc')">solo con cuarentena</button>
+    <button type="button" class="pt-lnk" onclick="ptCubsMarcar(${jsq(id)},'nada')">ninguno</button></div>`;
 }
 function ptCubsMarcar(id, m){ document.querySelectorAll('#' + id + ' label').forEach(l=>{ l.querySelector('input').checked = m === 'todos' || (m === 'oc' && l.classList.contains('pt-cub-oc')); }); }
 // '' = todo el invernadero · null = ninguno marcado · «3.1, 3.4» = esos cubículos
@@ -880,7 +880,7 @@ function _ptCalDetalle(){
   }
   if (!hecha){
     h += `<div class="pt-acc">
-      <div class="pt-f"><label class="lbl" for="pt-c-f">Fecha</label><div class="pt-row"><input id="pt-c-f" type="date" value="${_ptIso(o._f)}"><button type="button" class="btn btn-gh btn-sm" onclick="ptCalCambiarFecha()">Cambiar fecha</button></div></div>
+      <div class="pt-f"><label class="lbl" for="pt-c-f">Fecha</label><div class="pt-row"><input id="pt-c-f" type="date" value="${escA(_ptIso(o._f))}"><button type="button" class="btn btn-gh btn-sm" onclick="ptCalCambiarFecha()">Cambiar fecha</button></div></div>
       <div class="pt-f"><span class="lbl">Cubículos donde se aplica</span>${ptCubsHtml('pt-c-cubs', inv, _ptAplCubs(o))}
         <button type="button" class="btn btn-gh btn-sm" style="margin-top:6px" onclick="ptCalGuardarCubs()">Guardar cubículos</button></div>
       <div class="pt-pie"><button type="button" class="btn btn-gh btn-sm pt-btn-err" onclick="ptCalAnular()">Anular</button>
@@ -921,7 +921,7 @@ function _ptCalFormNueva(){
   const f = _PT.cal.form = _PT.cal.form || { cult:'cerezo', grupo:'' };
   el.innerHTML = `<div class="pt-res-h"><b>Nueva aplicación</b><button type="button" class="pt-lnk" style="margin-left:auto" onclick="_PT.cal.nuevo=false;_ptCalDetalle()">Cancelar</button></div>
     <div class="pt-form">
-      <div class="pt-f"><label class="lbl" for="pt-n-f">Fecha</label><input id="pt-n-f" type="date" value="${_ptIso(_ptHabil(_ptAdd(_ptHoy(),1)))}"></div>
+      <div class="pt-f"><label class="lbl" for="pt-n-f">Fecha</label><input id="pt-n-f" type="date" value="${escA(_ptIso(_ptHabil(_ptAdd(_ptHoy(),1))))}"></div>
       <div class="pt-f"><label class="lbl" for="pt-n-inv">Invernadero</label><select id="pt-n-inv" onchange="_PT.cal.form.inv=this.value;$('pt-n-cubs-box').innerHTML=ptCubsHtml('pt-n-cubs', +this.value, [])">${[1,2,3,4,5,6,7].map(n=>`<option${String(n)===String(f.inv||1)?' selected':''}>${n}</option>`).join('')}</select></div>
       <div class="pt-f"><label class="lbl" for="pt-n-cult">Hospedero</label><select id="pt-n-cult" onchange="_PT.cal.form.cult=this.value;_PT.cal.form.grupo='';_ptCalFormNueva()">${_ptCultOpts(f.cult)}</select></div>
       <div class="pt-f"><label class="lbl" for="pt-n-gr">Plaga objetivo</label><select id="pt-n-gr" onchange="_PT.cal.form.grupo=this.value"><option value="">—</option>${_ptGrupoOpts(PL, f.cult, f.grupo)}</select></div>
@@ -1055,7 +1055,7 @@ async function _ptRegRender(){
       <div class="pt-f"><label class="lbl" for="pt-g-k">Cuarentena</label><select id="pt-g-k" onchange="_ptRegSet('k',this.value)"><option value="">Todas</option>${regOpts}</select></div>
       <div class="pt-f"><label class="lbl" for="pt-g-inv">Invernadero</label><select id="pt-g-inv" onchange="_ptRegSet('inv',this.value)"><option value="">Todos</option>${[1,2,3,4,5,6,7].map(n=>`<option${String(n)===R.inv?' selected':''}>${n}</option>`).join('')}</select></div>
       <div class="pt-f"><label class="lbl" for="pt-g-cub">Cubículo</label><input id="pt-g-cub" type="text" placeholder="ej. 3.1" value="${_ptE(R.cub)}" onchange="_ptRegSet('cub',this.value.trim())"></div>
-      <div class="pt-f"><label class="lbl" for="pt-g-d">Período</label><select id="pt-g-d" onchange="_ptRegSet('dias',this.value)">${[['60','Últimos 60 días'],['180','Últimos 6 meses'],['365','Último año'],['','Todo']].map(([v,t])=>`<option value="${v}"${v===R.dias?' selected':''}>${t}</option>`).join('')}</select></div>
+      <div class="pt-f"><label class="lbl" for="pt-g-d">Período</label><select id="pt-g-d" onchange="_ptRegSet('dias',this.value)">${[['60','Últimos 60 días'],['180','Últimos 6 meses'],['365','Último año'],['','Todo']].map(([v,t])=>`<option value="${escA(v)}"${v===R.dias?' selected':''}>${t}</option>`).join('')}</select></div>
     </section><section class="pt-panel pt-res" id="pt-g-res" style="margin-top:14px" aria-label="Aplicaciones"></section>`;
   const g = R.k ? regs.find(x=>x.k===R.k) : null;
   let lista = ptAplicaciones(g ? { res:g.res, sol:g.sol, cubs:g.cubs } : R.cub ? { cubs:[R.cub] } : R.inv ? { inv:+R.inv } : { todas:true });

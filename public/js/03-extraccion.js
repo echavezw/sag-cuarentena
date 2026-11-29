@@ -151,7 +151,7 @@ async function extraerDatosDocumento(etapaPrefix) {
       window._extractedData = parsed;
       _renderExtractedPreview(etapaPrefix, parsed);
     } catch(e) {
-      resultEl.innerHTML = `<span style="color:var(--err)">Error: ${e.message}</span>`;
+      resultEl.innerHTML = `<span style="color:var(--err)">Error: ${escA(e.message)}</span>`;
     } finally {
       inputEl.value = '';
     }
@@ -534,16 +534,17 @@ async function crearUsuario() {
   try {
     await ensureToken();
     const hash = await sha256Hex(pass);
-    await fetch(`${BASE_URL}/${GS.sheetId}/values/${SHEET_USUARIOS}!A1:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`,
+    const crR = await sheetsFetch(`${BASE_URL}/${GS.sheetId}/values/${SHEET_USUARIOS}!A1:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`,
       {method:'POST',
        headers:{Authorization:`Bearer ${accessToken}`,'Content-Type':'application/json'},
        body:JSON.stringify({values:[[user, hash, rol, 'SI']]})});
-    resultEl.innerHTML = `<span style="color:var(--ok)">Usuario "${user}" creado correctamente.</span>`;
+    if(!crR.ok) throw new Error('Google respondió '+crR.status+'; el usuario NO se creó.');
+    resultEl.innerHTML = `<span style="color:var(--ok)">Usuario "${escA(user)}" creado correctamente.</span>`;
     document.getElementById('nu-user').value='';
     document.getElementById('nu-pass').value='';
     recargarUsuarios();
   } catch(e) {
-    resultEl.innerHTML = `<span style="color:var(--err)">Error: ${e.message}</span>`;
+    resultEl.innerHTML = `<span style="color:var(--err)">Error: ${escA(e.message)}</span>`;
   }
 }
 
@@ -617,10 +618,11 @@ async function toggleUsuarioActivo(rowIndex1, newActivo) {
   try {
     await ensureToken();
     const colLetter = await getColumnLetter(SHEET_USUARIOS, 'Activo');
-    await fetch(`${BASE_URL}/${GS.sheetId}/values/${SHEET_USUARIOS}!${colLetter}${rowIndex1}?valueInputOption=USER_ENTERED`,
+    const tgR = await sheetsFetch(`${BASE_URL}/${GS.sheetId}/values/${SHEET_USUARIOS}!${colLetter}${rowIndex1}?valueInputOption=USER_ENTERED`,
       {method:'PUT',
        headers:{Authorization:`Bearer ${accessToken}`,'Content-Type':'application/json'},
        body:JSON.stringify({values:[[newActivo?'SI':'NO']]})});
+    if(!tgR.ok) throw new Error('Google respondió '+tgR.status+'; el cambio NO se guardó.');
     recargarUsuarios();
   } catch(e) {
     setS('Error actualizando usuario: '+e.message, 'err');

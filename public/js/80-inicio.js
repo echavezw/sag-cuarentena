@@ -151,7 +151,7 @@ function _ihSemCols(lun, todos, actual){
   const hoyIso = _progIso(hoy);
   const dias = [0,1,2,3,4].map(i=>{ const d = new Date(lun); d.setDate(lun.getDate()+i); return d; });
   const DS = ['dom','lun','mar','mié','jue','vie','sáb'];
-  const it = x=>`<button type="button" class="ih-wi${x.hecho?' ok':''}" onclick="_ihAbrir('${e(x.res)}','${e(x.sol)}',4)" title="${e(x.imp||'')} · Cub. ${e(x.cub||'—')}${x.mue && x.mue.nVar ? ' · ' + x.mue.total + ' muestra' + (x.mue.total===1?'':'s') : ''}"><b>${e(x.res || 'S' + x.sol)}</b> ${x.an.map(a=>`<i class="prog-an prog-${a}">${a}</i>`).join('')}${x.cub ? ' <span class="cb">' + e(x.cub) + '</span>' : ''}${x.hecho ? ' <span class="okc">✓</span>' : (!x.cub && x.mue && x.mue.nVar ? ' <span class="nm">' + x.mue.total + '</span>' : '')}${x._venc ? ' <span class="vc">venc.</span>' : ''}</button>`;
+  const it = x=>`<button type="button" class="ih-wi${x.hecho?' ok':''}" onclick="_ihAbrir(${jsq((x.res))},${jsq((x.sol))},4)" title="${e(x.imp||'')} · Cub. ${e(x.cub||'—')}${x.mue && x.mue.nVar ? ' · ' + x.mue.total + ' muestra' + (x.mue.total===1?'':'s') : ''}"><b>${e(x.res || 'S' + x.sol)}</b> ${x.an.map(a=>`<i class="prog-an prog-${a}">${a}</i>`).join('')}${x.cub ? ' <span class="cb">' + e(x.cub) + '</span>' : ''}${x.hecho ? ' <span class="okc">✓</span>' : (!x.cub && x.mue && x.mue.nVar ? ' <span class="nm">' + x.mue.total + '</span>' : '')}${x._venc ? ' <span class="vc">venc.</span>' : ''}</button>`;
   let total = 0;
   const cols = dias.map(d=>{
     const iso = _progIso(d), esHoy = iso === hoyIso;
@@ -193,7 +193,7 @@ function _ihRecHtml(){
     const hito = typeof et.hito === 'object'
       ? `<i class="prog-an prog-${_PROG_AN[et.hito.an] || 'NEM'}">${_PROG_AN[et.hito.an] || e(et.hito.an)}</i> ${et.est === 'venc' ? '<span style="color:#C81E24;font-weight:600">vencido ' + _ihDM(et.hito.f) + '</span>' : (et.hito.f === _progIso(new Date()) ? '<b>hoy</b>' : _ihDM(et.hito.f))}`
       : `<span${et.est ? ' style="color:' + col + ';font-weight:600"' : ''}>${e(et.hito)}</span>`;
-    filas.push(`<tr onclick="_ihAbrirClave('${e(x.k)}')" title="Abrir"><td class="m"><b>${e(lbl)}</b></td><td class="imp">${e(f('Importador'))}</td><td>${_IH_ROM[et.n]} · ${_IH_ETAPAS[et.n]}</td><td><span class="ih-pbar"><i style="width:${et.pct}%;background:${col}"></i></span><span class="ih-pct">${et.pct}%</span></td><td>${hito}</td></tr>`);
+    filas.push(`<tr onclick="_ihAbrirClave(${jsq((x.k))})" title="Abrir"><td class="m"><b>${e(lbl)}</b></td><td class="imp">${e(f('Importador'))}</td><td>${_IH_ROM[et.n]} · ${_IH_ETAPAS[et.n]}</td><td><span class="ih-pbar"><i style="width:${et.pct}%;background:${col}"></i></span><span class="ih-pct">${et.pct}%</span></td><td>${hito}</td></tr>`);
   });
   return `<div class="ih-ch"><span class="ih-lbl">Seguir trabajando · avance de registros</span><span class="ih-cn2">últimos abiertos</span></div>` +
     (filas.length ? `<table class="ih-rt"><thead><tr><th>Registro</th><th class="imp">Importador</th><th>Etapa</th><th>Avance</th><th>Próximo hito</th></tr></thead><tbody>${filas.join('')}</tbody></table>`
@@ -312,7 +312,7 @@ function _ihPendHtml(){
     const ans = [...new Set(grupo.map(i=>i.an).filter(Boolean))];
     const f = grupo.map(i=>i.fecha).filter(Boolean).sort()[0] || '';
     const tit = d.t + (ans.length ? ' · ' + ans.join(', ') : '') + (f ? ' · ' + _ihDM(f) : '');
-    return `<button type="button" class="ih-pc" style="background:${c[0]};color:${c[1]}" title="${e(tit)} — abrir Etapa ${_IH_ROM[d.st]}" onclick="event.stopPropagation();_ihAbrirClave('${e(R.key)}',${d.st})">${e(i0.txt)}${ans.length ? ' ' + ans.map(a=>`<i class="prog-an prog-${e(a)}">${e(a)}</i>`).join('') : ''}${grupo.length > 1 && !ans.length ? ' ×' + grupo.length : ''}</button>`;
+    return `<button type="button" class="ih-pc" style="background:${c[0]};color:${c[1]}" title="${e(tit)} — abrir Etapa ${_IH_ROM[d.st]}" onclick="event.stopPropagation();_ihAbrirClave(${jsq((R.key))},${d.st})">${e(i0.txt)}${ans.length ? ' ' + ans.map(a=>`<i class="prog-an prog-${e(a)}">${e(a)}</i>`).join('') : ''}${grupo.length > 1 && !ans.length ? ' ×' + grupo.length : ''}</button>`;
   };
   const filas = lista.slice(0, _ihPendTodos ? lista.length : 8).map(x=>{
     const g = {}; x.items.forEach(i=>{ const k = i.tipo + '|' + i.txt; (g[k] = g[k] || []).push(i); });
@@ -320,11 +320,11 @@ function _ihPendHtml(){
     const chips = Object.values(g).sort((a,b)=>orden.indexOf(a[0].tipo)-orden.indexOf(b[0].tipo)).map(gr=>chip(x.R, gr)).join('');
     const dias = x.f0 ? Math.round((hoy - new Date(x.f0 + 'T00:00:00'))/864e5) : null;
     const desde = x.f0 ? `${_ihDM(x.f0)}${dias > 0 ? ' <span class="ih-pd">· ' + dias + ' d</span>' : ''}` : '—';
-    return `<tr onclick="_ihAbrirClave('${e(x.R.key)}')" title="Abrir"><td class="m"><b>${e(x.R.label)}</b></td><td class="imp">${e(x.R.imp)}</td><td class="m cub">${e(x.R.cub||'—')}</td><td><div class="pcw">${chips}</div></td><td class="m">${desde}</td></tr>`;
+    return `<tr onclick="_ihAbrirClave(${jsq((x.R.key))})" title="Abrir"><td class="m"><b>${e(x.R.label)}</b></td><td class="imp">${e(x.R.imp)}</td><td class="m cub">${e(x.R.cub||'—')}</td><td><div class="pcw">${chips}</div></td><td class="m">${desde}</td></tr>`;
   }).join('');
-  const fbtn = (k, t, n)=>`<button type="button" class="ih-pf${_ihPendFiltro===k?' sel':''}" onclick="_ihPendFiltrar('${k}')"${n===0?' disabled':''}>${t} <b>${n}</b></button>`;
+  const fbtn = (k, t, n)=>`<button type="button" class="ih-pf${_ihPendFiltro===k?' sel':''}" onclick="_ihPendFiltrar(${jsq(k)})"${n===0?' disabled':''}>${t} <b>${n}</b></button>`;
   const filtros = fbtn('', 'Todos', todos.length) + Object.keys(T).filter(k=>act.includes(k)).map(k=>fbtn(k, T[k].t, cnt[k])).join('');
-  const cfg = _ihPendCfgAbierto ? `<div class="ih-pcfg"><span>Mostrar en Pendientes:</span>${Object.keys(T).map(k=>`<label><input type="checkbox"${act.includes(k)?' checked':''} onchange="_ihPendMarcar('${k}',this.checked)"> ${e(T[k].t)}</label>`).join('')}<button type="button" class="btn btn-nv btn-sm" onclick="_ihPendCfg()">Listo</button></div>` : '';
+  const cfg = _ihPendCfgAbierto ? `<div class="ih-pcfg"><span>Mostrar en Pendientes:</span>${Object.keys(T).map(k=>`<label><input type="checkbox"${act.includes(k)?' checked':''} onchange="_ihPendMarcar(${jsq(k)},this.checked)"> ${e(T[k].t)}</label>`).join('')}<button type="button" class="btn btn-nv btn-sm" onclick="_ihPendCfg()">Listo</button></div>` : '';
   const mas = lista.length > 8 ? `<button type="button" class="btn btn-gh btn-sm" style="margin-top:8px" onclick="_ihPendTodos=!_ihPendTodos;_ihPendRefrescar()">${_ihPendTodos ? 'Ver menos' : 'Ver todos (' + lista.length + ')'}</button>` : '';
   return `<div class="ih-ch"><span class="ih-lbl">Pendientes · por registro</span><span class="ih-cn2">${todos.length} registro${todos.length===1?'':'s'} con pendientes <button type="button" class="btn btn-gh btn-sm" style="margin-left:6px" onclick="_ihPendCfg()" title="Elegir qué tipos de pendientes mostrar">Elegir pendientes</button></span></div>` +
     cfg + `<div class="ih-pfs">${filtros}</div>` +
@@ -336,7 +336,7 @@ function _ihPendRefrescar(){ const el = document.getElementById('ih-pend'); if(e
 function _ihChipsHtml(){
   const e = _ihEsc;
   const l = _ihRecientes().slice(0,5).filter(x=>getRowsForKey(x.k).length);
-  return l.map(x=>`<button type="button" class="ih-chip" onclick="_ihAbrirClave('${e(x.k)}')">${e(x.k.startsWith('|sol:') ? 'Sol. ' + x.k.slice(5) : 'Res. ' + x.k.split('|')[0])}</button>`).join('');
+  return l.map(x=>`<button type="button" class="ih-chip" onclick="_ihAbrirClave(${jsq((x.k))})">${e(x.k.startsWith('|sol:') ? 'Sol. ' + x.k.slice(5) : 'Res. ' + x.k.split('|')[0])}</button>`).join('');
 }
 // ── Capacidad de cubículos en Inicio ──────────────────────────────────────
 // Las dos tablas que se necesitan para decidir si se puede recibir material:
@@ -449,14 +449,14 @@ function _ihBlkTools(){
     const b = document.getElementById('ihb-' + id); if(!b) return;
     const t = b.querySelector('.ih-btool'); if(!t) return;
     const u = ubic(id), def = _IH_BLOQUES[id];
-    const sel = u.z === 'main' ? `<select title="Ancho del bloque" onchange="_ihAncho('${id}',this.value)">${_IH_ANCHOS.map(a=>`<option value="${a[0]}"${a[0]===u.w?' selected':''}>${a[1]}</option>`).join('')}</select>` : '';
+    const sel = u.z === 'main' ? `<select title="Ancho del bloque" onchange="_ihAncho(${jsq(id)},this.value)">${_IH_ANCHOS.map(a=>`<option value="${escA(a[0])}"${a[0]===u.w?' selected':''}>${a[1]}</option>`).join('')}</select>` : '';
     const zona = u.z === 'main'
-      ? (def.lado ? `<button type="button" title="Pasar a la barra lateral" onclick="_ihMover('${id}','side',null,true)">${ico('chev-l')}Lateral</button>` : '')
-      : `<button type="button" title="Pasar a la zona principal" onclick="_ihMover('${id}','main',null,true)">Principal${ico('chev-r')}</button>`;
+      ? (def.lado ? `<button type="button" title="Pasar a la barra lateral" onclick="_ihMover(${jsq(id)},'side',null,true)">${ico('chev-l')}Lateral</button>` : '')
+      : `<button type="button" title="Pasar a la zona principal" onclick="_ihMover(${jsq(id)},'main',null,true)">Principal${ico('chev-r')}</button>`;
     t.innerHTML = `<span class="gp" title="Arrastre para mover">${ico('grip')}</span><span class="nm">${e(def.t)}</span>${sel}` +
-      `<button type="button" title="Subir" onclick="_ihPaso('${id}',-1)"${u.i<=0?' disabled':''}>${ico('chev-u')}</button>` +
-      `<button type="button" title="Bajar" onclick="_ihPaso('${id}',1)"${u.i>=u.n-1?' disabled':''}>${ico('chev-d')}</button>` +
-      zona + `<button type="button" title="Ocultar este bloque" onclick="_ihOcultar('${id}')">${ico('eye-off')}</button>`;
+      `<button type="button" title="Subir" onclick="_ihPaso(${jsq(id)},-1)"${u.i<=0?' disabled':''}>${ico('chev-u')}</button>` +
+      `<button type="button" title="Bajar" onclick="_ihPaso(${jsq(id)},1)"${u.i>=u.n-1?' disabled':''}>${ico('chev-d')}</button>` +
+      zona + `<button type="button" title="Ocultar este bloque" onclick="_ihOcultar(${jsq(id)})">${ico('eye-off')}</button>`;
     b.ondragstart = ev=>{ _ihDragId = id; b.classList.add('drag'); try { ev.dataTransfer.effectAllowed = 'move'; ev.dataTransfer.setData('text/plain', id); } catch(er){} };
     b.ondragend = ()=>{ _ihDragId = null; document.querySelectorAll('#inicio-home .ih-blk').forEach(x=>x.classList.remove('drag','ins-a','ins-d')); };
   });
@@ -464,8 +464,8 @@ function _ihBlkTools(){
 function _ihCfgRender(){
   const c = document.getElementById('ih-cfg'); if(!c) return;
   const e = _ihEsc, L = _ihLay;
-  const pres = Object.keys(_IH_PRESETS).map(k=>`<button type="button" class="btn btn-gh btn-sm${L.preset===k?' sel':''}" onclick="_ihPreset('${k}')" title="Aplicar el diseño preestablecido ${k}">${k} · ${e(_IH_PRESETS[k].n)}</button>`).join('');
-  const ocu = L.ocultos.length ? `<div class="gr"><span>Ocultos</span>${L.ocultos.map(id=>`<button type="button" class="btn btn-gh btn-sm" onclick="_ihMostrar('${id}')" title="Volver a mostrar">+ ${e(_IH_BLOQUES[id].t)}</button>`).join('')}</div>` : '';
+  const pres = Object.keys(_IH_PRESETS).map(k=>`<button type="button" class="btn btn-gh btn-sm${L.preset===k?' sel':''}" onclick="_ihPreset(${jsq(k)})" title="Aplicar el diseño preestablecido ${k}">${k} · ${e(_IH_PRESETS[k].n)}</button>`).join('');
+  const ocu = L.ocultos.length ? `<div class="gr"><span>Ocultos</span>${L.ocultos.map(id=>`<button type="button" class="btn btn-gh btn-sm" onclick="_ihMostrar(${jsq(id)})" title="Volver a mostrar">+ ${e(_IH_BLOQUES[id].t)}</button>`).join('')}</div>` : '';
   c.innerHTML = `<span class="tt">Personalizar Inicio</span><span class="ay">Arrastre cada bloque o use las flechas. Los cambios se guardan en este navegador.</span>` +
     `<div class="gr"><span>Diseños</span>${pres}</div>${ocu}` +
     `<div class="fin"><button type="button" class="btn btn-gh btn-sm" onclick="_ihPreset('E2')">Restablecer</button><button type="button" class="btn btn-nv btn-sm" onclick="_ihEditar(false)">Listo</button></div>`;
@@ -829,7 +829,7 @@ function condRender(){
   const e = _tdmEsc;
   if(typeof gsData==='undefined' || !gsData || !gsData.length){ box.innerHTML = '<div class="al-vacio">Conecte Google Sheets.</div>'; return; }
   const lista = _condCubiculos(), n = _condResumen(lista);
-  const kpi = (k, lbl, val, sub, color)=>`<button type="button" class="cond-kpi${_condFiltro===k?' on':''}" onclick="condFiltrar('${k}')"><span class="l">${lbl}</span><span class="n" style="color:${color}">${val}</span><span class="s">${sub}</span></button>`;
+  const kpi = (k, lbl, val, sub, color)=>`<button type="button" class="cond-kpi${_condFiltro===k?' on':''}" onclick="condFiltrar(${jsq(k)})"><span class="l">${lbl}</span><span class="n" style="color:${color}">${val}</span><span class="s">${sub}</span></button>`;
   let h = `<div class="cond-kpis">
     ${kpi('ok','En la condición correcta', n.ok, 'cubículos ocupados', '#15803D')}
     ${kpi('vencido','Cambio vencido', n.vencido, 'debían cambiar y siguen igual', n.vencido?'#C81E24':'#005691')}
@@ -866,7 +866,7 @@ function condRender(){
     <div class="al-scroll"><table class="tbl cond-tbl"><thead><tr><th style="width:80px">Cubículo</th><th>Cuarentena(s)</th><th style="width:150px">Está en</th><th style="width:150px">Debería estar en</th><th>Por qué</th><th style="width:150px">Estado</th><th style="width:170px"></th></tr></thead><tbody>`;
   if(!filas.length) h += `<tr><td colspan="7" class="al-vacio">${_condFiltro==='accion'?'Todos los cubículos están en la condición que corresponde.':'Sin cubículos en este filtro.'}</td></tr>`;
   filas.forEach(x=>{
-    const regs = x.items.map(i=>`<a href="#" class="lnk-reg" onclick="event.preventDefault();_abrirRegistro('${e(i.g.res)}','${e(i.g.res?fmtD(i.g.filas[0]['Fecha Res.']||'').substring(0,4):'')}','${e(i.g.res?'':i.g.sol)}')">${i.g.res?'Res. '+e(i.g.res):'Sol. '+e(i.g.sol)}</a>`).join(' · ');
+    const regs = x.items.map(i=>`<a href="#" class="lnk-reg" onclick="event.preventDefault();_abrirRegistro(${jsq((i.g.res))},${jsq((i.g.res?fmtD(i.g.filas[0]['Fecha Res.']||'').substring(0,4):''))},${jsq((i.g.res?'':i.g.sol))})">${i.g.res?'Res. '+e(i.g.res):'Sol. '+e(i.g.sol)}</a>`).join(' · ');
     const imps = [...new Set(x.items.map(i=>i.g.imp).filter(Boolean))].join(' · ');
     const deb = x.exig.length ? x.exig.map(c=>_condChip(c,'font-weight:600')).join(' / ')
       : (x.items[0].e.siguiente ? _condChip(x.actual.cond) + ` <span class="al-sub">→ ${e(x.items[0].e.siguiente.cond)}${x.items[0].e.siguiente.ccaaEst?' '+e(_tdmDMY(x.items[0].e.siguiente.ccaaEst).slice(0,5)):''}</span>` : _condChip('Normal'));
@@ -879,10 +879,10 @@ function condRender(){
     const col = {vencido:'#C81E24',solicitado:'#B45309',conflicto:'#7A2E8E',proximo:'#B45309',normalizar:'#475569',ok:'#15803D'}[x.estado];
     const claves = x.items.map(i=>(i.g.res||('sol:'+i.g.sol))+'|'+(i.e.deberia || (i.e.siguiente?i.e.siguiente.cond:'Normal')));
     const acc = x.estado==='solicitado'
-      ? `<button class="btn btn-gh btn-sm" onclick="_condVerSeguimiento('${e(x.items[0].g.res||x.items[0].g.sol)}')">Registrar cambio efectuado</button>`
+      ? `<button class="btn btn-gh btn-sm" onclick="_condVerSeguimiento(${jsq((x.items[0].g.res||x.items[0].g.sol))})">Registrar cambio efectuado</button>`
       : x.estado==='conflicto'
-      ? `<button class="btn btn-gh btn-sm" onclick="_abrirRegistro('${e(x.items[0].g.res)}','','${e(x.items[0].g.res?'':x.items[0].g.sol)}')">Revisar expediente</button>`
-      : x.estado==='ok' ? '' : `<button class="btn btn-${x.estado==='vencido'?'nv':'gh'} btn-sm" onclick='abrirModalCondiciones(${JSON.stringify(claves)})'>Solicitar cambio</button>`;
+      ? `<button class="btn btn-gh btn-sm" onclick="_abrirRegistro(${jsq((x.items[0].g.res))},'',${jsq((x.items[0].g.res?'':x.items[0].g.sol))})">Revisar expediente</button>`
+      : x.estado==='ok' ? '' : `<button class="btn btn-${x.estado==='vencido'?'nv':'gh'} btn-sm" onclick='abrirModalCondiciones(${jsonAttr(claves)})'>Solicitar cambio</button>`;
     h += `<tr id="cond-f-${e(x.cub).replace(/[^\w]/g,'_')}" class="cond-r ${x.estado}"><td class="mono" style="font-weight:600">${e(x.cub)}</td><td>${regs}<div class="al-sub">${e(imps)}${x.items.length>1?' · cubículo compartido':''}</div></td>
       <td>${_condChip(x.actual.cond)}<div class="al-sub">${x.actual.desde?'desde '+e(_tdmDMY(x.actual.desde)):'sin cambio registrado'}</div></td>
       <td>${deb}</td><td style="font-size:12.5px;color:#334155">${porque}</td>

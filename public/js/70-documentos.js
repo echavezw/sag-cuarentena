@@ -222,7 +222,7 @@ function _buscarResolucionesFitosanitarias(especiesArr, paisOrigen, fechaReferen
   // Res. de Ingreso del registro (fija en el tiempo), no la de hoy.
   const refParsed = fechaReferencia ? fmtD(fechaReferencia) : '';
   const refValida = refParsed && !isNaN(new Date(refParsed));
-  const fechaRefISO = refValida ? refParsed : new Date().toISOString().substring(0,10);
+  const fechaRefISO = refValida ? refParsed : hoyLocalISO();
   const esVigenteEnRef = x => {
     const desdeOk = !x.vigenciaDesde || fmtD(x.vigenciaDesde) <= fechaRefISO;
     const hastaOk = !x.vigenciaHasta || fmtD(x.vigenciaHasta) >= fechaRefISO;
@@ -1044,7 +1044,7 @@ ${bodyContent}
 function generarActaRecepcion() {
   const mat = _matRows();
   if(!_v('f1-imp')){ setS('Complete datos del registro primero.','warn'); return; }
-  const rows = mat.map(r=>`<tr><td>${r.esp}</td><td>${r.vari}</td><td>${r.cantR||r.cant}</td><td>${r.obs}</td></tr>`).join('') ||
+  const rows = mat.map(r=>`<tr><td>${escA(r.esp)}</td><td>${escA(r.vari)}</td><td>${escA(r.cantR||r.cant)}</td><td>${escA(r.obs)}</td></tr>`).join('') ||
     '<tr><td colspan="4" style="text-align:center;color:#888">Sin filas</td></tr>';
   const html = `<div class="doc">
     <div class="hdr-logo">
@@ -1053,14 +1053,14 @@ function generarActaRecepcion() {
       <div class="hdr-code">Código: F-IIT-IMP-PA-007<br>Versión: 02<br>Fecha Vigencia: 02/01/2017<br>Página: 1 de 1</div>
     </div>
     <table><tr><th colspan="2">FECHA RECEPCIÓN</th><td colspan="3">${_v('f3-fing')||_today()}</td></tr>
-      <tr><th>RESOLUCIÓN AUTORIZACIÓN</th><th>NÚMERO</th><td>${_v('f2-nres')}</td><th>FECHA</th><td>${_v('f2-fres')}</td></tr>
-      <tr><th>CDA</th><th>NÚMERO</th><td>${_v('f1-cda')}</td><th>FECHA</th><td></td></tr>
-      <tr><th>CERT. FITOSANITARIO</th><th>NÚMERO</th><td>${_v('f1-cert-fito')}</td><th>FECHA</th><td></td></tr>
+      <tr><th>RESOLUCIÓN AUTORIZACIÓN</th><th>NÚMERO</th><td>${escA(_v('f2-nres'))}</td><th>FECHA</th><td>${escA(_v('f2-fres'))}</td></tr>
+      <tr><th>CDA</th><th>NÚMERO</th><td>${escA(_v('f1-cda'))}</td><th>FECHA</th><td></td></tr>
+      <tr><th>CERT. FITOSANITARIO</th><th>NÚMERO</th><td>${escA(_v('f1-cert-fito'))}</td><th>FECHA</th><td></td></tr>
     </table>
     <div class="section-title">ANTECEDENTES IMPORTADOR</div>
     <table>
-      <tr><th>NOMBRE COMPLETO</th><td>${_v('f1-imp')}</td><th>REPRESENTANTE</th><td>${_v('f1-rep')}</td></tr>
-      <tr><th>RUT</th><td>${_v('f1-rut')}</td><th>PAÍS ORIGEN</th><td>${_v('f1-pais')}</td></tr>
+      <tr><th>NOMBRE COMPLETO</th><td>${escA(_v('f1-imp'))}</td><th>REPRESENTANTE</th><td>${escA(_v('f1-rep'))}</td></tr>
+      <tr><th>RUT</th><td>${escA(_v('f1-rut'))}</td><th>PAÍS ORIGEN</th><td>${escA(_v('f1-pais'))}</td></tr>
     </table>
     <div class="section-title">DETALLE MATERIAL RECEPCIONADO</div>
     <table class="tbl-center">
@@ -1080,8 +1080,8 @@ function generarActaInjertacion() {
   const mat = _matRows();
   if(!_v('f1-imp')){ setS('Complete datos del registro primero.','warn'); return; }
   const rows = mat.map(r=>`<tr>
-    <td>${r.esp}</td><td>${r.vari}</td><td>${r.tipo}</td>
-    <td>${r.pi}</td><td>${r.nplan}</td><td>${r.brot||r.nplan}</td><td>${r.obs}</td>
+    <td>${escA(r.esp)}</td><td>${escA(r.vari)}</td><td>${escA(r.tipo)}</td>
+    <td>${escA(r.pi)}</td><td>${escA(r.nplan)}</td><td>${escA(r.brot||r.nplan)}</td><td>${escA(r.obs)}</td>
   </tr>`).join('') || '<tr><td colspan="7" style="text-align:center;color:#888">Sin filas</td></tr>';
   const total_gen  = mat.reduce((s,r)=>s+(parseInt(r.nplan)||0),0);
   const total_brot = mat.reduce((s,r)=>s+(parseInt(r.brot||r.nplan)||0),0);
@@ -1093,10 +1093,10 @@ function generarActaInjertacion() {
     </div>
     <table>
       <tr><th>NIVEL DE CUARENTENA</th><td>ABSOLUTA</td></tr>
-      <tr><th>RESOLUCIÓN N° / FECHA</th><td>${_v('f2-nres')}/${_v('f2-anio-res')||''} — ${_v('f2-fres')}</td></tr>
-      <tr><th>NOMBRE IMPORTADOR</th><td>${_v('f1-imp')}</td></tr>
-      <tr><th>ESTABLECIMIENTO/INJERTACIÓN FECHA</th><td>${_v('f3-finj')}</td></tr>
-      <tr><th>EVALUACIÓN FECHA</th><td>${_v('f3-flev')}</td></tr>
+      <tr><th>RESOLUCIÓN N° / FECHA</th><td>${escA(_v('f2-nres'))}/${_v('f2-anio-res')||''} — ${_v('f2-fres')}</td></tr>
+      <tr><th>NOMBRE IMPORTADOR</th><td>${escA(_v('f1-imp'))}</td></tr>
+      <tr><th>ESTABLECIMIENTO/INJERTACIÓN FECHA</th><td>${escA(_v('f3-finj'))}</td></tr>
+      <tr><th>EVALUACIÓN FECHA</th><td>${escA(_v('f3-flev'))}</td></tr>
     </table>
     <div class="section-title">RESULTADO EVALUACIÓN</div>
     <table class="tbl-center">
@@ -1119,9 +1119,9 @@ function generarFichaCPE() {
   const vars = [...new Set(mat.map(r=>r.vari).filter(Boolean))].join(', ') || '—';
   const tipo = mat.find(r=>r.tipo)?.tipo || _v('f1-tipo-mat') || '—';
   // Cantidad de Material por variedad — "Variedad: cantidad" por cada fila con variedad
-  const cantPorVariedad = mat.filter(r=>r.vari).map(r=>`${r.vari}: ${r.cant||r.cantR||'—'}`).join('<br>') || '—';
+  const cantPorVariedad = mat.filter(r=>r.vari).map(r=>`${escA(r.vari)}: ${escA(r.cant||r.cantR||'—')}`).join('<br>') || '—';
   // Plantas Injertadas por variedad — usa brot (brotadas/establecidas) como cantidad injertada
-  const injertadasPorVariedad = mat.filter(r=>r.vari).map(r=>`${r.vari}: ${r.brot||r.nplan||'—'}`).join('<br>') || '—';
+  const injertadasPorVariedad = mat.filter(r=>r.vari).map(r=>`${escA(r.vari)}: ${escA(r.brot||r.nplan||'—')}`).join('<br>') || '—';
   const html = `<div class="doc">
     <div class="hdr-logo">
       <img class="sag-logo" src="${SAG_LOGO}" alt="SAG">
@@ -1129,19 +1129,19 @@ function generarFichaCPE() {
     </div>
     <table>
       <tr><th>NIVEL DE CUARENTENA</th><td>ABSOLUTA</td></tr>
-      <tr><th>RESOLUCIÓN AUTORIZA CPE N°</th><td>${_v('f2-nres')}</td></tr>
-      <tr><th>FECHA RESOLUCIÓN</th><td>${_v('f2-fres')}</td></tr>
-      <tr><th>PAÍS DE ORIGEN</th><td>${_v('f1-pais')}</td></tr>
-      <tr><th>IMPORTADOR</th><td>${_v('f1-imp')}</td></tr>
-      <tr><th>CONTRAPARTE TÉCNICA</th><td>${_v('f1-cp2-nombre')}</td></tr>
-      <tr><th>FECHA RECEPCIÓN ECA</th><td>${_v('f3-fing')}</td></tr>
-      <tr><th>FECHA INJERTACIÓN</th><td>${_v('f3-finj')}</td></tr>
-      <tr><th>VARIEDAD(ES)</th><td>${vars}</td></tr>
-      <tr><th>TIPO MATERIAL</th><td>${tipo}</td></tr>
+      <tr><th>RESOLUCIÓN AUTORIZA CPE N°</th><td>${escA(_v('f2-nres'))}</td></tr>
+      <tr><th>FECHA RESOLUCIÓN</th><td>${escA(_v('f2-fres'))}</td></tr>
+      <tr><th>PAÍS DE ORIGEN</th><td>${escA(_v('f1-pais'))}</td></tr>
+      <tr><th>IMPORTADOR</th><td>${escA(_v('f1-imp'))}</td></tr>
+      <tr><th>CONTRAPARTE TÉCNICA</th><td>${escA(_v('f1-cp2-nombre'))}</td></tr>
+      <tr><th>FECHA RECEPCIÓN ECA</th><td>${escA(_v('f3-fing'))}</td></tr>
+      <tr><th>FECHA INJERTACIÓN</th><td>${escA(_v('f3-finj'))}</td></tr>
+      <tr><th>VARIEDAD(ES)</th><td>${escA(vars)}</td></tr>
+      <tr><th>TIPO MATERIAL</th><td>${escA(tipo)}</td></tr>
       <tr><th>CANTIDAD DE MATERIAL</th><td>${cantPorVariedad}</td></tr>
       <tr><th>PLANTAS INJERTADAS</th><td>${injertadasPorVariedad}</td></tr>
-      <tr><th>CUBÍCULO ECA</th><td>${_v('f3-cub')}${_v('f3-cub2')?' / '+_v('f3-cub2'):''}</td></tr>
-      <tr><th>OBSERVACIONES</th><td style="height:90px;vertical-align:top;text-align:left">${_v('f1-obs')||'&nbsp;'}</td></tr>
+      <tr><th>CUBÍCULO ECA</th><td>${escA(_v('f3-cub'))}${_v('f3-cub2')?' / '+_v('f3-cub2'):''}</td></tr>
+      <tr><th>OBSERVACIONES</th><td style="height:90px;vertical-align:top;text-align:left">${escA(_v('f1-obs'))||'&nbsp;'}</td></tr>
     </table>
   </div>`;
   _openDoc(html, 'Ficha CPE — '+_regLabel(), 'Ficha Cuarentena Posentrada');
@@ -1179,8 +1179,8 @@ function generarRecuentoPlantas() {
       <div class="hdr-code">Código: F-IIT-IMP-PA-032<br>Versión: 02<br>Página: 1 de 1</div>
     </div>
     <table>
-      <tr><th>FECHA</th><td>${_today()}</td><th>N° RES./AÑO</th><td>${_v('f2-nres')}/${_v('f2-anio-res')||''}</td></tr>
-      <tr><th>IMPORTADOR</th><td colspan="3">${_v('f1-imp')}</td></tr>
+      <tr><th>FECHA</th><td>${_today()}</td><th>N° RES./AÑO</th><td>${escA(_v('f2-nres'))}/${_v('f2-anio-res')||''}</td></tr>
+      <tr><th>IMPORTADOR</th><td colspan="3">${escA(_v('f1-imp'))}</td></tr>
     </table>
     <div class="section-title">DETALLE DEL MATERIAL</div>
     <table class="tbl-center">
@@ -1213,16 +1213,16 @@ function generarInformeTermino() {
     </table>
     <div class="section-title">ANTECEDENTES GENERALES</div>
     <table>
-      <tr><th>N° RESOLUCIÓN / AÑO</th><td>${_v('f2-nres')}/${_v('f2-anio-res')||''}</td>
-          <th>FECHA INGRESO</th><td>${_v('f3-fing')}</td></tr>
-      <tr><th>FECHA ESTABLECIMIENTO</th><td>${_v('f3-finj')}</td>
-          <th>CÓDIGO REGISTRO VIVERO</th><td>${_v('f1-vivero')}</td></tr>
-      <tr><th>N° CERT. FITOSANITARIO / AÑO</th><td>${_v('f1-cert-fito')}</td>
-          <th>N° CDA / AÑO</th><td>${_v('f1-cda')}</td></tr>
+      <tr><th>N° RESOLUCIÓN / AÑO</th><td>${escA(_v('f2-nres'))}/${_v('f2-anio-res')||''}</td>
+          <th>FECHA INGRESO</th><td>${escA(_v('f3-fing'))}</td></tr>
+      <tr><th>FECHA ESTABLECIMIENTO</th><td>${escA(_v('f3-finj'))}</td>
+          <th>CÓDIGO REGISTRO VIVERO</th><td>${escA(_v('f1-vivero'))}</td></tr>
+      <tr><th>N° CERT. FITOSANITARIO / AÑO</th><td>${escA(_v('f1-cert-fito'))}</td>
+          <th>N° CDA / AÑO</th><td>${escA(_v('f1-cda'))}</td></tr>
       <tr><th>NIVEL DE CUARENTENA</th><td>1</td>
           <th>TIPO EC</th><td>A</td></tr>
-      <tr><th>IMPORTADOR</th><td>${_v('f1-imp')}</td>
-          <th>PAÍS DE ORIGEN</th><td>${_v('f1-pais')}</td></tr>
+      <tr><th>IMPORTADOR</th><td>${escA(_v('f1-imp'))}</td>
+          <th>PAÍS DE ORIGEN</th><td>${escA(_v('f1-pais'))}</td></tr>
     </table>
     <div class="section-title">TRATAMIENTOS APLICADOS</div>
     <table>
@@ -1234,7 +1234,7 @@ function generarInformeTermino() {
       <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
     </table>
     <div class="section-title">OBSERVACIONES</div>
-    <table><tr><td style="min-height:60px">${_v('f6-obs')||'Sin observaciones.'}</td></tr></table>
+    <table><tr><td style="min-height:60px">${escA(_v('f6-obs'))||'Sin observaciones.'}</td></tr></table>
     <p style="margin:12px 0;font-size:10pt;line-height:1.5">habiéndose dado cumplimiento a todas las inspecciones y verificaciones analíticas disponibles tendientes a confirmar que el material vegetal se encuentra libre de todas las plagas cuarentenarias establecidas como declaración adicional en la resolución que autoriza cuarentena posentrada y que se encuentra libre además, de otras plagas reglamentarias, se solicita evaluar el término de las restricciones cuarentenarias.</p>
     <div class="firma-row" style="grid-template-columns:1fr;margin-top:90px;display:flex;justify-content:center">
       <div class="firma-box" style="width:50%">FIRMA ENCARGADO/A<br>ESTACIÓN CUARENTENARIA<br>AGRÍCOLA<br><br>&nbsp;</div>
@@ -1281,14 +1281,14 @@ function generarActaEntrega() {
       const pfEl = document.getElementById('pf-'+i);
       const nFinal = (pfEl && pfEl.value!=='') ? pfEl.value : (pfTotal || r.cantR || r.cant);
       return `<tr>
-    <td style="font-style:italic">${r.esp}</td><td>${r.vari}</td>
-    <td style="text-align:center">${nFinal}</td><td>${r.obs}</td>
+    <td style="font-style:italic">${escA(r.esp)}</td><td>${escA(r.vari)}</td>
+    <td style="text-align:center">${nFinal}</td><td>${escA(r.obs)}</td>
   </tr>`;
     }).join('');
   }
   rows = rows || '<tr><td colspan="4" style="text-align:center;color:#888">Sin filas</td></tr>';
   const allAn = Object.values(anRows).flat();
-  const folios = [...new Set(allAn.map(a=>a.folio).filter(Boolean))].map(f=>`<li>${f}</li>`).join('')||'<li>—</li>';
+  const folios = [...new Set(allAn.map(a=>a.folio).filter(Boolean))].map(f=>`<li>${escA(f)}</li>`).join('')||'<li>—</li>';
   // Año Res. Término — derivado de Fecha Res. Término (f6-frterm) o del Sheet
   const fRterm = _v('f6-frterm') || (window._lastLoadedRow && window._lastLoadedRow['Fecha Res.4']) || '';
   const anioRterm = fmtD(fRterm||'').substring(0,4) || '';
@@ -1304,10 +1304,10 @@ function generarActaEntrega() {
     </table>
     <p style="margin:10px 0;font-size:10pt">Por cuanto el material más adelante individualizado ha cumplido satisfactoriamente con la verificación fitosanitaria y el período de cuarentena establecido para Cuarentena Posentrada Absoluta/Filtro, se hace entrega de él, a la persona individualizada más adelante, en representación del Importador.</p>
     <table>
-      <tr><th>RESOLUCIÓN AUTORIZA CPE</th><td>${_v('f2-nres')}/${_v('f2-anio-res')||''}</td></tr>
+      <tr><th>RESOLUCIÓN AUTORIZA CPE</th><td>${escA(_v('f2-nres'))}/${_v('f2-anio-res')||''}</td></tr>
       <tr><th>RESOLUCIÓN TÉRMINO CPE</th><td>${resTerminoLabel}</td></tr>
-      <tr><th>IMPORTADOR</th><td>${_v('f1-imp')}</td></tr>
-      <tr><th>CONTRAPARTE TÉCNICA SAG</th><td>${_v('f1-cp2-nombre')}</td></tr>
+      <tr><th>IMPORTADOR</th><td>${escA(_v('f1-imp'))}</td></tr>
+      <tr><th>CONTRAPARTE TÉCNICA SAG</th><td>${escA(_v('f1-cp2-nombre'))}</td></tr>
     </table>
     <div class="section-title">DETALLE DEL MATERIAL ENTREGADO</div>
     <table class="tbl-center">
@@ -1344,7 +1344,7 @@ function exportarCSVBusqueda() {
     if(c==='Cubículo') return (typeof _cubiculosDeRegistro==='function' ? _cubiculosDeRegistro(r).join(', ') : '') || r[c];
     return r[c];
   };
-  _xlsxDescargar(cols, found.map(r=>cols.map(c=>cellVal(r,c))), 'Expedientes', 'ECA expedientes '+new Date().toISOString().slice(0,10));
+  _xlsxDescargar(cols, found.map(r=>cols.map(c=>cellVal(r,c))), 'Expedientes', 'ECA expedientes '+hoyLocalISO());
   setS(`${found.length} expedientes exportados a Excel.`,'ok');
 }
 

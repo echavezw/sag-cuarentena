@@ -162,7 +162,13 @@ function parseDate(s) {
 
 // addDays already declared as const in original code — use safeAddDays instead
 
-const addDays = (d,n) => { if(!d) return ''; const dt=new Date(d); dt.setDate(dt.getDate()+n); return dt.toISOString().split('T')[0]; };
+const addDays = (d,n) => {
+  if(!d) return '';
+  // Fecha ISO sola (YYYY-MM-DD): se opera en hora local para no perder/ganar un día al cruzar el cambio de hora.
+  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d).trim());
+  if(m){ const dt=new Date(+m[1],+m[2]-1,+m[3]); dt.setDate(dt.getDate()+n); return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0'); }
+  const dt=new Date(d); dt.setDate(dt.getDate()+n); return dt.toISOString().split('T')[0];
+};
 // Format to YYYY-MM-DD for input[type=date] (HTML requirement)
 // Display as dd-mm-yyyy for user
 const fmtD = v => {
@@ -289,7 +295,17 @@ const selEl = (id, val) => {
   const opt=Array.from(e.options).find(o=>norm(o.value)===v2||norm(o.text)===v2);
   if(opt) e.value=opt.value;
 };
-const esc = v => { const s=String(v||''); return s.includes('<')||s.includes('>')?s.replace(/</g,'&lt;').replace(/>/g,'&gt;'):s; };
+// FASE 1 (seguridad cliente): esc() ahora escapa & < > " ' (texto y atributos entre comillas).
+// Misma semántica que antes para null/undefined/0/false/'' → ''.
+const esc = v => { const s=String(v||''); return /[&<>"']/.test(s) ? s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;') : s; };
+// escA: igual que esc pero conserva 0 y false (null/undefined → ''). Úsese para valores de datos en HTML/atributos.
+const escA = v => v==null ? '' : String(v).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// jsq: literal de cadena JS seguro para usar DENTRO de un atributo on*="..." (no se puede romper ni con ' " ` & < > \ ni saltos de línea).
+const jsq = v => "'" + String(v).replace(/[\\'"`&<>\r\n\u2028\u2029]/g, c=>{ const n=c.charCodeAt(0); return n<256 ? '\\x'+n.toString(16).padStart(2,'0') : '\\u'+n.toString(16).padStart(4,'0'); }) + "'";
+// jsonAttr: JSON.stringify seguro dentro de un atributo on*='...' (comillas simples).
+const jsonAttr = v => String(JSON.stringify(v)).replace(/[<>&']/g, c=>'\\u00'+c.charCodeAt(0).toString(16).padStart(2,'0'));
+// hoyLocalISO: fecha de hoy en hora local (YYYY-MM-DD). toISOString() usa UTC y desfasa un día después de las 21:00 en Chile.
+const hoyLocalISO = () => { const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
 
 // ── INIT ──
 // ── Alto ajustable de tabla Panel de Consulta (persistido) ──────────────────
@@ -522,13 +538,13 @@ function _toggleColFilterMenu(e, colKey) {
   const optsHtml = uniqueVals.map(val => {
     const checked = current.length === 0 || current.includes(val);
     const safeVal = val.replace(/"/g,'&quot;');
-    return `<label><input type="checkbox" value="${safeVal}" ${checked?'checked':''}> ${esc(val)}</label>`;
+    return `<label><input type="checkbox" value="${escA(safeVal)}" ${checked?'checked':''}> ${esc(val)}</label>`;
   }).join('');
 
   menu.innerHTML = optsHtml + `
     <div class="pcf-actions">
-      <button class="btn btn-nv btn-sm" style="flex:1;font-size:12px" onclick="_applyColFilterMenu('${colKey}', this.closest('.panel-col-filter-menu'))">Aplicar</button>
-      <button class="btn btn-gh btn-sm" style="flex:1;font-size:12px" onclick="_clearColFilterMenu('${colKey}')">Limpiar</button>
+      <button class="btn btn-nv btn-sm" style="flex:1;font-size:12px" onclick="_applyColFilterMenu(${jsq(colKey)}, this.closest('.panel-col-filter-menu'))">Aplicar</button>
+      <button class="btn btn-gh btn-sm" style="flex:1;font-size:12px" onclick="_clearColFilterMenu(${jsq(colKey)})">Limpiar</button>
     </div>`;
 
   th.appendChild(menu);
@@ -1382,7 +1398,7 @@ function populateImportadores() {
 function populateProveedores() {
   const dl = $('prov-dl'); if(!dl) return;
   dl.innerHTML = [...refProveedores].sort((a,b)=>(a['Nombre']||'').localeCompare(b['Nombre']||'','es')).map(r =>
-    `<option value="${(r['Nombre']||'').replace(/"/g,'&quot;')}">`
+    `<option value="${escA((r['Nombre']||'').replace(/"/g,'&quot;'))}">`
   ).join('');
 }
 
@@ -1390,7 +1406,7 @@ function populatePortainjertos() {
   let dl = document.getElementById('pi-dl');
   if(!dl) { dl = document.createElement('datalist'); dl.id='pi-dl'; document.body.appendChild(dl); }
   dl.innerHTML = [...refPortainjertos].sort((a,b)=>(a['Nombre']||'').localeCompare(b['Nombre']||'','es')).map(r =>
-    `<option value="${(r['Nombre']||'').replace(/"/g,'&quot;')}">`
+    `<option value="${escA((r['Nombre']||'').replace(/"/g,'&quot;'))}">`
   ).join('');
 }
 
@@ -1647,7 +1663,7 @@ function _ctxEtapaRender() {
   const rutOk = /^[0-9kK.\-]+$/.test(d.rut || '');
   const impItem = `<div class="ce-i"><span class="ce-l">Importador</span>` +
     `<span class="ce-v imp ${d.importador ? '' : 'vacio'}">${d.importador ? esc(d.importador) : '—'}</span>` +
-    (d.rut ? (rutOk ? `<button type="button" class="ce-rut" onclick="_rsCopiar('${esc(d.rut)}')" title="Copiar RUT">RUT ${esc(d.rut)}</button>`
+    (d.rut ? (rutOk ? `<button type="button" class="ce-rut" onclick="_rsCopiar(${jsq((d.rut))})" title="Copiar RUT">RUT ${esc(d.rut)}</button>`
                     : `<span class="ce-rut">RUT ${esc(d.rut)}</span>`)
            : '<span class="ce-rut vacio">RUT —</span>') + `</div>`;
   el.innerHTML = d.res

@@ -49,7 +49,7 @@ function _buscarRegistroDestruccion() {
     <div class="ff" style="margin-bottom:12px"><label class="lbl">Fecha Resolución Destr./Elim.</label><input type="date" id="dx-fecha-destr"></div>
     <div class="ff" style="margin-bottom:14px"><label class="lbl">Observación (se agrega a Obs.)</label><textarea id="dx-obs" rows="3" style="width:100%"></textarea></div>
     <div id="dx-confirm-status" style="font-size:12px;margin-bottom:8px"></div>
-    <div style="text-align:right"><button class="btn btn-err btn-sm" id="dx-confirm-btn" onclick='_confirmarDestruccion(${JSON.stringify(res)},${JSON.stringify(anio)},${JSON.stringify(sol)})'>Confirmar</button></div>`;
+    <div style="text-align:right"><button class="btn btn-err btn-sm" id="dx-confirm-btn" onclick='_confirmarDestruccion(${jsonAttr(res)},${jsonAttr(anio)},${jsonAttr(sol)})'>Confirmar</button></div>`;
 }
 
 async function _filasIndicesPorRegistro(res, anio, sol) {

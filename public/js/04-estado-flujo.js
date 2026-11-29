@@ -12,7 +12,7 @@
 function _resolucionVencidaSinRecibir(r) {
   const vigFin = _plazoVigenciaISO(r);
   if (!vigFin) return false;
-  const hoy = new Date().toISOString().substring(0,10);
+  const hoy = hoyLocalISO();
   return vigFin < hoy;
 }
 
@@ -24,7 +24,7 @@ function _estadoVigenciaSinRecibir(r) {
   if (_resolucionVencidaSinRecibir(r)) return 'vencida';
   const vigFin = _plazoVigenciaISO(r);
   if (vigFin) {
-    const hoyISO = new Date().toISOString().slice(0,10);
+    const hoyISO = hoyLocalISO();
     const d = Math.round((new Date(vigFin+'T00:00:00') - new Date(hoyISO+'T00:00:00')) / 86400000);
     // Resguardo defensivo: 'porvencer' solo con d entre 0 y 5. Nunca debería
     // llegar aquí con d negativo (ya lo capturó _resolucionVencidaSinRecibir
@@ -942,8 +942,8 @@ function mostrarFichaResumen(r) {
       </div>
 
       <div style="margin-top:18px;display:flex;gap:8px">
-        <button class="btn btn-nv btn-sm" style="flex:1" onclick="cargarFichaPanel('${res}','${yr}','${sol}');cerrarModal()">Abrir registro completo</button>
-        <button class="btn btn-gh btn-sm" onclick="abrirHistorialCompleto('${res}','${yr}','${sol}')"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Historial completo</button>
+        <button class="btn btn-nv btn-sm" style="flex:1" onclick="cargarFichaPanel(${jsq(res)},${jsq(yr)},${jsq(sol)});cerrarModal()">Abrir registro completo</button>
+        <button class="btn btn-gh btn-sm" onclick="abrirHistorialCompleto(${jsq(res)},${jsq(yr)},${jsq(sol)})"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Historial completo</button>
         <button class="btn btn-gh btn-sm" onclick="cerrarModal()">Cerrar</button>
       </div>
     </div>`;

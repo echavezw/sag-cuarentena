@@ -71,7 +71,7 @@ async function _hcCargarExternos(ctx) {
 function _hcHitos(ctx) {
   const rows = ctx.rows, first = rows[0] || {}, ext = ctx.ext || {};
   const out = [];
-  const hoy = new Date().toISOString().slice(0, 10);
+  const hoy = hoyLocalISO();
   const add = (g, f, tit, det, est, tag) => out.push({ g, f: f || '', tit, det: det || '', est: est || 'ok', tag: tag || '' });
 
   // ── Trámite ──
@@ -221,7 +221,7 @@ function _hcHtmlCuerpo(ctx) {
   let nav = '', cuerpo = '';
   _HC_GRUPOS.forEach(g => {
     const hs = vis.filter(h => h.g === g[0]);
-    nav += `<a data-g="hc-g-${g[0]}" onclick="_hcIr('${g[0]}')">${e(g[1])} <span>${hs.length}</span></a>`;
+    nav += `<a data-g="hc-g-${g[0]}" onclick="_hcIr(${jsq(g[0])})">${e(g[1])} <span>${hs.length}</span></a>`;
     if (!hs.length) return;
     cuerpo += `<div class="hc-ph" id="hc-g-${g[0]}"><div class="hc-ph-h">${e(g[1])}${g[2] ? ' <small>' + e(g[2]) + '</small>' : ''}</div><div class="hc-card">` +
       hs.map(h => `<div class="hc-ev"><div class="hc-d">${h.f ? _hcDmy(h.f) : '—'}</div><div><span class="hc-dot ${h.est}"></span></div>` +
@@ -312,7 +312,7 @@ function _hcExcel() {
   ws2['!cols'] = [{ wch: 26 }, { wch: 60 }];
   XLSX.utils.book_append_sheet(wb, ws1, 'Historial');
   XLSX.utils.book_append_sheet(wb, ws2, 'Resumen');
-  const nom = 'Historial_' + (ctx.res ? 'Res_' + ctx.res + (ctx.yr ? '_' + ctx.yr : '') : 'Sol_' + ctx.sol) + '_' + _hcDmy(new Date().toISOString().slice(0, 10)) + '.xlsx';
+  const nom = 'Historial_' + (ctx.res ? 'Res_' + ctx.res + (ctx.yr ? '_' + ctx.yr : '') : 'Sol_' + ctx.sol) + '_' + _hcDmy(hoyLocalISO()) + '.xlsx';
   XLSX.writeFile(wb, nom);
 }
 

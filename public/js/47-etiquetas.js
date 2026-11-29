@@ -235,7 +235,7 @@ function _abrirModalEtiquetas(items) {
     document.body.appendChild(ov);
   }
   const inp = 'padding:6px 8px;border-radius:6px;border:1.5px solid var(--bd);font-size:12px';
-  const opcFmt = Object.entries(ETQ_FORMATOS).map(([k, f]) => `<option value="${k}"${k === 'a4_14' ? ' selected' : ''}>${_etqEsc(f.nombre)}</option>`).join('');
+  const opcFmt = Object.entries(ETQ_FORMATOS).map(([k, f]) => `<option value="${escA(k)}"${k === 'a4_14' ? ' selected' : ''}>${_etqEsc(f.nombre)}</option>`).join('');
   const filas = items.map((it, i) => `
     <tr>
       <td style="text-align:center"><input type="checkbox" class="etq-item" data-i="${i}" ${it.marcado ? 'checked' : ''} onchange="_etqActualizarConteo()"></td>

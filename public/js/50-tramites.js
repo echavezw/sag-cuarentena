@@ -59,7 +59,7 @@ function tramRender(){
   const mod = _tramData.filter(t=>t['Estado']==='Pendiente Res. Modificatoria').length;
   document.getElementById('tram-sub').innerHTML = `${lista.length} trámite(s) · <b>${pend}</b> pendiente(s) · ${mod} por Res. modificatoria`;
   document.getElementById('tram-tabla').innerHTML = '<tr><th>ID / Fecha</th><th>Tipo</th><th>Sol. / Res.</th><th>Importador</th><th>Estado</th></tr>' +
-    (lista.map(t=>`<tr class="lnk" onclick="tramVer('${_trE(t['ID'])}')" style="${_tramSel===t['ID']?'background:var(--gds)':''}">
+    (lista.map(t=>`<tr class="lnk" onclick="tramVer(${jsq((t['ID']))})" style="${_tramSel===t['ID']?'background:var(--gds)':''}">
       <td class="m">${_trE(t['ID'])}<div style="font-size:12px;color:var(--g400)">${_trE(t['Fecha Hora'])}</div></td>
       <td>${_trE(t['Tipo'])}</td>
       <td class="m">${t['Res.']?'Res. '+_trE(t['Res.']):'Sol. '+_trE(t['Solicitud'])}${t['Res.']?`<div style="font-size:12px;color:var(--g400)">Sol. ${_trE(t['Solicitud'])}</div>`:''}</td>
@@ -97,13 +97,13 @@ function tramVer(id){
   const ref = t['Res.'] ? 'Res. '+t['Res.'] : 'Sol. '+t['Solicitud'];
   let acciones = '';
   if(/^pendiente$/i.test(est)){
-    acciones = `<button class="btn btn-nv btn-sm" onclick="tramAprobar('${_trE(id)}')">✓ Aprobar y aplicar</button>
-      <button class="btn btn-gh btn-sm" style="border-color:var(--err);color:var(--err)" onclick="tramRechazar('${_trE(id)}')">✕ Rechazar</button>`;
+    acciones = `<button class="btn btn-nv btn-sm" onclick="tramAprobar(${jsq((id))})">✓ Aprobar y aplicar</button>
+      <button class="btn btn-gh btn-sm" style="border-color:var(--err);color:var(--err)" onclick="tramRechazar(${jsq((id))})">✕ Rechazar</button>`;
   } else if(est==='Pendiente Res. Modificatoria'){
-    acciones = `<button class="btn btn-nv btn-sm" onclick="tramRegistrarResMod('${_trE(id)}')">Registrar Res. modificatoria</button>`;
+    acciones = `<button class="btn btn-nv btn-sm" onclick="tramRegistrarResMod(${jsq((id))})">Registrar Res. modificatoria</button>`;
   }
-  acciones += ` <button class="btn btn-gh btn-sm" onclick="tramAnexo('${_trE(id)}')"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>Anexo PDF</button>
-    <button class="btn btn-gh btn-sm" onclick="tramAbrirRegistro('${_trE(id)}')">Abrir registro</button>`;
+  acciones += ` <button class="btn btn-gh btn-sm" onclick="tramAnexo(${jsq((id))})"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>Anexo PDF</button>
+    <button class="btn btn-gh btn-sm" onclick="tramAbrirRegistro(${jsq((id))})">Abrir registro</button>`;
   document.getElementById('tram-detalle').innerHTML = `
     <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline">
       <h3>${_trE(t['Tipo'])} · ${_trE(ref)}</h3>${_trBadge(est)}</div>
@@ -171,7 +171,7 @@ function _tramPintarAplicando(){
   const a = window._tramAplicando;
   box.innerHTML = a ? `<div class="cap-verdict" style="background:var(--warn-bg);border-color:var(--warn);padding:9px 14px">
     <div style="font-size:12.5px">Trámite <b>${_trE(a.id)}</b> aplicado al formulario de <b>${_trE(a.ref)}</b>: falta <b>Guardar</b> el registro para que el cambio quede en el Sheet.${a.tipo!=='Extensión de plazo'?' Si cambiaron especies, revise los análisis en Etapa IV.':''}</div>
-    <div class="act"><button class="btn btn-gh btn-sm" onclick="tramAbrirRegistro('${_trE(a.id)}', t=>_tramAplicarAlFormulario(t, window._tramAplicando.extra))">Volver a aplicar</button>
+    <div class="act"><button class="btn btn-gh btn-sm" onclick="tramAbrirRegistro(${jsq((a.id))}, t=>_tramAplicarAlFormulario(t, window._tramAplicando.extra))">Volver a aplicar</button>
     <button class="btn btn-gh btn-sm" onclick="window._tramAplicando=null;_tramPintarAplicando()">Descartar aviso</button></div></div>` : '';
 }
 
@@ -313,7 +313,7 @@ async function habCargar(){
     if(!d.ok){ box.innerHTML = `<div class="cap-note">${_trE(d.error||'')}</div>`; return; }
     box.innerHTML = (d.habilitaciones||[]).length
       ? '<table class="cap-tbl"><tr><th>RUT</th><th>Importador</th><th>Hasta</th><th>Motivo</th><th></th></tr>' + d.habilitaciones.map(h=>`<tr><td class="m">${_trE(h.rut)}</td><td>${_trE(h.nombre)}</td><td class="m">${_trE(h.hasta)}</td><td>${_trE(h.motivo)}</td>
-          <td><button class="btn btn-gh btn-sm" onclick="habGuardar('${_trE(h.rut)}',0)">Quitar</button></td></tr>`).join('') + '</table>'
+          <td><button class="btn btn-gh btn-sm" onclick="habGuardar(${jsq((h.rut))},0)">Quitar</button></td></tr>`).join('') + '</table>'
       : '<div class="cap-note">No hay importadores habilitados.</div>';
   } catch(e){ box.innerHTML = '<div class="cap-note">Error de conexión.</div>'; }
 }

@@ -79,10 +79,10 @@ async function cargarImportadoresAcceso() {
           (cambioClave ? 'Pendiente' : 'OK') + '</td>' +
         '<td style="display:flex;gap:6px">' +
           (activo
-            ? '<button class="btn btn-gh btn-sm" onclick="deshabilitarAccesoImportador(`' + imp.rut + '`)" style="font-size:12px">Deshabilitar</button>'
-            : '<button class="btn btn-nv btn-sm" onclick="habilitarAccesoImportador(`' + imp.rut + '`)" style="font-size:12px">Habilitar</button>'
+            ? '<button class="btn btn-gh btn-sm" onclick="deshabilitarAccesoImportador(' + jsq(imp.rut) + ')" style="font-size:12px">Deshabilitar</button>'
+            : '<button class="btn btn-nv btn-sm" onclick="habilitarAccesoImportador(' + jsq(imp.rut) + ')" style="font-size:12px">Habilitar</button>'
           ) +
-          '<button class="btn btn-sm" onclick="eliminarAccesoImportador(`' + imp.rut + '`)" style="font-size:12px;border:1px solid var(--err,#c0392b);color:var(--err,#c0392b);background:#fff">Eliminar</button>' +
+          '<button class="btn btn-sm" onclick="eliminarAccesoImportador(' + jsq(imp.rut) + ')" style="font-size:12px;border:1px solid var(--err,#c0392b);color:var(--err,#c0392b);background:#fff">Eliminar</button>' +
         '</td>' +
       '</tr>';
     }).join('');

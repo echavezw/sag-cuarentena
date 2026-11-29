@@ -225,7 +225,7 @@ function progRender(){
       <span class="m" style="color:#475569;font-weight:600">${x.hecho ? '' : x.prior}</span>
       <span><span class="m">${_PROG_DIAS[dw]} ${_progDM(x.f)}</span>${x.hecho?'<small class="ok">✓ ya muestreado</small>':''}${vc?`<small class="e">vencido ${Math.round((hoy-x.f)/864e5)} d</small>`:''}${esF?`<small class="w" title="${esc(_habilNota(x.f))}: siguiente día hábil ${_PROG_DIAS[alt.getDay()]} ${_progDM(alt)}">${fer?'feriado':dw===6?'sábado':'domingo'} → ${_PROG_DIAS[alt.getDay()]} ${_progDM(alt)}</small>`:''}</span>
       <span class="mb">${esc(x.cub||'—')}</span>
-      <span class="m"><a onclick="capAbrir('${esc(x.k)}')" title="Abrir el registro">${esc(x.res||('S'+x.sol))}</a></span>
+      <span class="m"><a onclick="capAbrir(${jsq((x.k))})" title="Abrir el registro">${esc(x.res||('S'+x.sol))}</a></span>
       <span class="tx" title="${esc(x.imp)}">${esc(x.imp)}</span>
       ${_progEspHtml(x)}
       ${_progMueHtml(x, ix, abierto)}
@@ -285,7 +285,7 @@ function _progMarcar(){
   abrirModal(`<div style="font-size:16px;font-weight:600;color:var(--nv);margin-bottom:4px">Confirmar toma de muestra</div>
     <div style="font-size:12px;color:var(--g600);margin-bottom:14px">${sel.length} muestreo(s) seleccionado(s) — ${filas.length} fila(s) de Detalle</div>
     <div class="ff" style="margin-bottom:16px"><label class="lbl">Fecha en que se efectuó</label>
-      <input type="date" id="seg-bulk-fecha" value="${_progIso(new Date())}" style="width:100%"></div>
+      <input type="date" id="seg-bulk-fecha" value="${escA(_progIso(new Date()))}" style="width:100%"></div>
     <div id="seg-bulk-status" style="font-size:12px;margin-bottom:8px"></div>
     <div style="text-align:right;display:flex;gap:8px;justify-content:flex-end">
       <button class="btn btn-gh btn-sm" onclick="cerrarModal()">Cancelar</button>
@@ -383,8 +383,8 @@ function _phRender(){
   const hoy = s.hoy, lun = new Date(hoy); lun.setDate(hoy.getDate() - ((hoy.getDay()+6)%7));
   const semOpts = [0,1,2,3].map(i=>{ const a = new Date(lun); a.setDate(lun.getDate() + 7*i); const b = new Date(a); b.setDate(a.getDate()+4);
     const iso = _progIso(a);
-    return `<option value="${iso}" ${iso===o.semana?'selected':''}>${a.getDate()} ${CAP_MES[a.getMonth()]} – ${b.getDate()} ${CAP_MES[b.getMonth()]} ${b.getFullYear()}${i===0?' (esta semana)':i===1?' (próxima)':''}</option>`; }).join('');
-  const seg = (k, val, txt) => `<button type="button" class="${o[k]===val?'on':''}" onclick="_phSet('${k}',${typeof val==='number'?val:`'${val}'`})">${txt}</button>`;
+    return `<option value="${escA(iso)}" ${iso===o.semana?'selected':''}>${a.getDate()} ${CAP_MES[a.getMonth()]} – ${b.getDate()} ${CAP_MES[b.getMonth()]} ${b.getFullYear()}${i===0?' (esta semana)':i===1?' (próxima)':''}</option>`; }).join('');
+  const seg = (k, val, txt) => `<button type="button" class="${o[k]===val?'on':''}" onclick="_phSet(${jsq(k)},${typeof val==='number'?val:`${jsq(val)}`})">${txt}</button>`;
   const lbl = 'font-size:11.5px;font-weight:600;color:#475569;text-transform:uppercase;letter-spacing:.05em';
   ov.innerHTML = `<div class="win" role="dialog" aria-modal="true" style="max-width:470px">
     <div class="win-h">
@@ -392,9 +392,9 @@ function _phRender(){
       <button type="button" class="win-x" onclick="_phCerrar()" aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
     <div class="win-b" style="display:grid;gap:12px;font-size:12.5px">
       ${o.modo === 'res' ? `<div style="color:#334155">Incluye los muestreos programados de esta resolución en todas sus fechas, con la tabla de variedades y el resumen SISVEG / SPS de cada fecha. Usa los datos guardados en el Sheet.</div>
-      <div style="display:grid;gap:5px"><span style="${lbl}">Análisis</span>${(o.anDisp||[]).length ? `<div class="prog-seg" style="justify-self:start;flex-wrap:wrap">${o.anDisp.map(a=>`<button type="button" class="${o.an.indexOf(a)>=0?'on':''}" onclick="_phTogAn('${a}')" title="${_capEsc(Object.keys(_PROG_AN).find(k=>_PROG_AN[k]===a)||a)}">${a}</button>`).join('')}</div>` : '<span style="color:#64748B">Sin análisis con fecha de muestreo.</span>'}</div>` : `<div style="display:grid;gap:5px"><span style="${lbl}">Período</span><div class="prog-seg" style="justify-self:start">${seg('modo','dia','Día')}${seg('modo','semana','Semana')}</div></div>`}
+      <div style="display:grid;gap:5px"><span style="${lbl}">Análisis</span>${(o.anDisp||[]).length ? `<div class="prog-seg" style="justify-self:start;flex-wrap:wrap">${o.anDisp.map(a=>`<button type="button" class="${o.an.indexOf(a)>=0?'on':''}" onclick="_phTogAn(${jsq(a)})" title="${_capEsc(Object.keys(_PROG_AN).find(k=>_PROG_AN[k]===a)||a)}">${a}</button>`).join('')}</div>` : '<span style="color:#64748B">Sin análisis con fecha de muestreo.</span>'}</div>` : `<div style="display:grid;gap:5px"><span style="${lbl}">Período</span><div class="prog-seg" style="justify-self:start">${seg('modo','dia','Día')}${seg('modo','semana','Semana')}</div></div>`}
       ${o.modo === 'res' ? '' : o.modo === 'dia' ? `
-      <label style="display:grid;gap:5px"><span style="${lbl}">Fecha de la jornada</span><input type="date" value="${o.dia}" min="${s.hoyIso}" onchange="_phSet('dia', this.value || '${s.hoyIso}')" style="height:32px;border:1.5px solid var(--bd);border-radius:6px;padding:0 8px;font:inherit"></label>
+      <label style="display:grid;gap:5px"><span style="${lbl}">Fecha de la jornada</span><input type="date" value="${escA(o.dia)}" min="${s.hoyIso}" onchange="_phSet('dia', this.value || ${jsq(s.hoyIso)})" style="height:32px;border:1.5px solid var(--bd);border-radius:6px;padding:0 8px;font:inherit"></label>
       <div style="display:grid;gap:5px"><span style="${lbl}">Adelantar muestreos programados</span><div class="prog-seg" style="justify-self:start">${seg('adel',0,'No')}${seg('adel',3,'+3 días')}${seg('adel',7,'+7 días')}</div></div>` : `
       <label style="display:grid;gap:5px"><span style="${lbl}">Semana</span><select onchange="_phSet('semana', this.value)" style="height:32px;border:1.5px solid var(--bd);border-radius:6px;padding:0 8px;font:inherit">${semOpts}</select></label>
       <div style="display:grid;gap:5px"><span style="${lbl}">Ordenar</span><div class="prog-seg" style="justify-self:start">${seg('orden','dia','Por día')}${seg('orden','ruta','Por recorrido (una salida)')}</div></div>`}

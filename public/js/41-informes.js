@@ -181,7 +181,7 @@ function descargarExcelReportePMG() {
   const csv='\uFEFF'+cols.map(c=>RPT_LABELS[c]||c).join(';')+'\n'+_rptRows.map(r=>cols.map(c=>esc2(cellVal(r,c))).join(';')).join('\n');
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));
-  a.download='ECA_Reporte_PMG_'+new Date().toISOString().slice(0,10)+'.csv';
+  a.download='ECA_Reporte_PMG_'+hoyLocalISO()+'.csv';
   a.click();
   setS('Reporte PMG descargado.','ok');
 }
@@ -280,7 +280,7 @@ function _estadoCuarentena(r) {
   const recibido = recibidaFlag || !!fechaIngreso || ['Injertada','Plantada','Recibida'].includes(estado3) || !!fechaInjert;
 
   const vigHasta = _plazoVigenciaISO(r);
-  const hoyISO = new Date().toISOString().slice(0,10);
+  const hoyISO = hoyLocalISO();
   const vencidaPorFecha = !!(vigHasta && vigHasta < hoyISO);
   const vencidaPorEstado = /^vencida$/i.test(estadoRes);
   if((vencidaPorFecha || vencidaPorEstado) && !recibido) return 'Caducada';
@@ -458,7 +458,7 @@ function _renderInformeMensual(rows) {
   tbody.innerHTML = rows.map((r,i)=>'<tr>'+INF_COLS.map(c=>{
     if(c.key==='estado') {
       return `<td style="text-align:center"><select onchange="_infRows[${i}].estado=this.value;this.style.cssText='font-size:12px;padding:2px 6px;border-radius:10px;border:1px solid;font-weight:600;text-align:center;text-align-last:center;'+_infEstadoStyle(this.value)" style="font-size:12px;padding:2px 6px;border-radius:10px;border:1px solid;font-weight:600;text-align:center;text-align-last:center;${_infEstadoStyle(r.estado)}">${
-        estadosOpts.map(o=>`<option value="${o}" ${o===r.estado?'selected':''}>${o}</option>`).join('')
+        estadosOpts.map(o=>`<option value="${escA(o)}" ${o===r.estado?'selected':''}>${o}</option>`).join('')
       }</select></td>`;
     }
     return `<td style="text-align:${_infColAlign(c.key)}">${r[c.key]||''}</td>`;
@@ -716,7 +716,7 @@ function _abrirModalEnvioInforme(mes, anio, rows) {
     <div class="ff" style="margin-bottom:10px"><label class="lbl">Para</label>
       <input id="inf-mail-to" type="email" placeholder="nivelcentral@sag.gob.cl" style="width:100%"></div>
     <div class="ff" style="margin-bottom:10px"><label class="lbl">Asunto</label>
-      <input id="inf-mail-subject" value="${nombreInforme}" style="width:100%"></div>
+      <input id="inf-mail-subject" value="${escA(nombreInforme)}" style="width:100%"></div>
     <div class="ff" style="margin-bottom:16px"><label class="lbl">Adjunto</label>
       <div style="font-size:12px;padding:8px 10px;border:1px solid var(--g200);border-radius:var(--rs);background:var(--g50,#f8f8f6)"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>${nombreInforme}.pdf</div></div>
     <div id="inf-mail-status" style="font-size:12px;margin-bottom:10px"></div>
@@ -989,7 +989,7 @@ function _levTheadHTML(sortState, toggleFnName, tipo) {
   const celdas = _levColsFor(tipo).map(c=>{
     const active = sortState.key===c.key;
     const arrow = active ? (sortState.dir===1?' ▲':' ▼') : '';
-    return `<th style="text-align:center;cursor:pointer;user-select:none" onclick="${toggleFnName}('${c.key}')" title="Ordenar">${c.label}${arrow}</th>`;
+    return `<th style="text-align:center;cursor:pointer;user-select:none" onclick="${toggleFnName}(${jsq(c.key)})" title="Ordenar">${c.label}${arrow}</th>`;
   }).join('');
   return `<tr><th style="text-align:center">#</th>${celdas}</tr>`;
 }

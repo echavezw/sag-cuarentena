@@ -26,12 +26,12 @@ function _rqLlenarFiltros(){
   const zonas = _rqZonas();
   const ue = CE_PAISES_ZONA.filter((p,i,a)=>a.indexOf(p)===i).sort((a,b)=>a.localeCompare(b));
   let h = '<option value="">Todos los orígenes</option><optgroup label="Zonas">';
-  zonas.forEach(z=>{ h += `<option value="${_rqEsc(z)}">${_rqEsc(z==='CE'?'CE (Unión Europea)':z)}</option>`; });
+  zonas.forEach(z=>{ h += `<option value="${escA(_rqEsc(z))}">${_rqEsc(z==='CE'?'CE (Unión Europea)':z)}</option>`; });
   h += '</optgroup><optgroup label="Países de la UE (requisitos CE)">';
-  ue.forEach(p=>{ h += `<option value="${_rqEsc(p)}">${_rqEsc(p)}</option>`; });
+  ue.forEach(p=>{ h += `<option value="${escA(_rqEsc(p))}">${_rqEsc(p)}</option>`; });
   so.innerHTML = h + '</optgroup>';
   const esp = Object.keys(PLAGAS_LOOKUP).sort((a,b)=>a.localeCompare(b));
-  sh.innerHTML = '<option value="">Todos los hospederos</option>' + esp.map(e=>`<option value="${_rqEsc(e)}">${_rqEsc(e)}</option>`).join('');
+  sh.innerHTML = '<option value="">Todos los hospederos</option>' + esp.map(e=>`<option value="${escA(_rqEsc(e))}">${_rqEsc(e)}</option>`).join('');
   st.innerHTML = '<option value="">Todos los análisis</option>' + _RQ_ORDEN_TIPO.map(t=>`<option>${t}</option>`).join('');
 }
 

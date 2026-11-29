@@ -346,7 +346,7 @@ function _msSinPagoHtml(g) {
   if (!it || !it.sinPago) return '';
   const rec = it.rec ? ' · ' + it.nRec + ' recordatorio(s), último ' + _msDDMM(it.rec) : '';
   const btn = it.debeRecordar
-    ? ' <button type="button" class="btn-ic ms-rec" title="Redactar recordatorio de pago (Outlook)" aria-label="Redactar recordatorio de pago" onclick="event.stopPropagation();spsRecordar(\'' + esc(it.res).replace(/'/g,"\\'") + '\',\'' + esc(it.anio) + '\',\'' + esc(it.sol).replace(/'/g,"\\'") + '\',\'AN\',\'' + esc(it.sps).replace(/'/g,"\\'") + '\')"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></button>'
+    ? ' <button type="button" class="btn-ic ms-rec" title="Redactar recordatorio de pago (Outlook)" aria-label="Redactar recordatorio de pago" onclick="event.stopPropagation();spsRecordar(' + jsq(it.res) + ',' + jsq(it.anio) + ',' + jsq(it.sol) + ',\'AN\',' + jsq(it.sps) + ')"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></button>'
     : '';
   return ' <span class="badge badge-err" title="Más de 15 días desde el aviso al importador' + rec + '">+15 días</span>' + (it.nRec ? ' <span class="badge badge-warn" title="' + rec.replace(' · ','') + '">' + it.nRec + (it.nRec > 1 ? ' avisos' : ' aviso') + '</span>' : '') + btn;
 }
@@ -366,7 +366,7 @@ function renderMuestreosVista() {
   ['ms-stats','ms-estado'].forEach(id=>{ const n=$(id); if(n) n.style.display = _fk ? 'none' : (id==='ms-stats'?'grid':'flex'); });
 
   const todo = _msEntradas();
-  const hoy = new Date().toISOString().substring(0,10);
+  const hoy = hoyLocalISO();
   const mes = hoy.substring(0,7);
 
   _msLlenarAnios(todo.hechas);
@@ -449,7 +449,7 @@ function renderMuestreosVista() {
   if (!_fk && _msEstado === 'aviso' && _estAv.length) {
     _avisoEstHtml = '<div class="tbl-wrap" style="margin:0 0 12px"><table class="tbl ms-tbl"><thead><tr>' +
       '<th style="width:88px">Resolución</th><th>Importador</th><th style="width:120px">Concepto</th><th style="width:90px">SPS</th><th style="width:150px">Estado</th></tr></thead><tbody>' +
-      _estAv.map(x=>'<tr class="ms-r" onclick="_ihAbrirClave(\'' + esc(_tdmKey(x.res, x.anio, x.sol)) + '\',6)" title="Abrir ficha en Etapa VI">' +
+      _estAv.map(x=>'<tr class="ms-r" onclick="_ihAbrirClave(' + jsq(_tdmKey(x.res, x.anio, x.sol)) + ',6)" title="Abrir ficha en Etapa VI">' +
         '<td class="mono" style="font-weight:600">' + (x.res ? esc(x.res) + (x.anio ? '/' + esc(x.anio) : '') : 'Sol. ' + esc(x.sol)) + '</td>' +
         '<td class="imp">' + esc(x.importador||'—') + '</td><td>Estadía</td><td class="mono">' + spsNumHtml(x.sps) + '</td>' +
         '<td><span class="badge badge-warn">Sin aviso</span></td></tr>').join('') + '</tbody></table></div>';
@@ -718,7 +718,7 @@ function renderBitacoraTimeline() {
              ${r['Cubículo']?`<span style="font-size:12px;color:var(--g400)">Cub. ${esc(r['Cubículo'])}</span>`:''}
              <span style="flex:1"></span>
              <span style="font-size:12px;color:var(--gd);cursor:pointer;text-decoration:underline"
-                   onclick="bitAbrirCuarentena('${esc(String(r['Res.']||'').trim())}','${esc(String(r['Solicitud']||'').trim())}')">Abrir ficha</span>
+                   onclick="bitAbrirCuarentena(${jsq((String(r['Res.']||'').trim()))},${jsq((String(r['Solicitud']||'').trim()))})">Abrir ficha</span>
            </div>`
         : '';
       html += `<div class="bit-entry">
@@ -1708,24 +1708,24 @@ function renderAlertsSidebar() {
       const aReg    = (a.reg||'').replace(/'/g,"\'");
       const aImp    = (a.imp||'').replace(/'/g,"\'");
       const aDiscardKey = encodeURIComponent((a.key||'') + '||' + (a.tag||'') + '||' + (a.analysis||''));
-      g += `<div class="al-card ${cls}" onclick="goStageFromAlert('${a.key}')">
+      g += `<div class="al-card ${cls}" onclick="goStageFromAlert(${jsq(a.key)})">
         <div class="al-row1">
           <span class="al-reg">${a.reg}</span>
           <span class="al-days ${dcls}">${daysStr}</span>
-          <button class="al-discard-btn" title="Ocultar 7 días" onclick="event.stopPropagation();descartarAlerta(decodeURIComponent('${aDiscardKey}'),7)" style="margin-right:2px"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg></button>
-          <button class="al-discard-btn" title="Descartar permanentemente" onclick="event.stopPropagation();descartarAlerta(decodeURIComponent('${aDiscardKey}'))"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+          <button class="al-discard-btn" title="Ocultar 7 días" onclick="event.stopPropagation();descartarAlerta(decodeURIComponent(${jsq(aDiscardKey)}),7)" style="margin-right:2px"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg></button>
+          <button class="al-discard-btn" title="Descartar permanentemente" onclick="event.stopPropagation();descartarAlerta(decodeURIComponent(${jsq(aDiscardKey)}))"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
         </div>
         <div class="al-analysis">${a.analysis}</div>
         <div class="al-action">${a.action}</div>
         <div class="al-meta">
           <span class="al-tag ${tcls}">${a.tag}</span>
           ${a.cub ? `<span class="al-cub">${a.cub}</span>` : ''}
-          ${a.imp ? `<span class="al-sub">${a.imp}</span>` : ''}
+          ${a.imp ? `<span class="al-sub">${escA(a.imp)}</span>` : ''}
         </div>
         <div class="al-meta" style="margin-top:2px">
-          ${a.esp ? `<span class="al-esp">${a.esp}</span>` : ''}
+          ${a.esp ? `<span class="al-esp">${escA(a.esp)}</span>` : ''}
         </div>
-        ${a.tag === 'CORE BLOQ' ? `<button class="al-send-btn" onclick="event.stopPropagation();sendCoreAviso('${emailT}','${aReg}','${aImp}','${bLabel}','${bPat}')"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Enviar aviso a Contraparte Territorial</button>` : ''}
+        ${a.tag === 'CORE BLOQ' ? `<button class="al-send-btn" onclick="event.stopPropagation();sendCoreAviso(${jsq(emailT)},${jsq(aReg)},${jsq(aImp)},${jsq(bLabel)},${jsq(bPat)})"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Enviar aviso a Contraparte Territorial</button>` : ''}
       </div>`;
     });
     g += '</div>';

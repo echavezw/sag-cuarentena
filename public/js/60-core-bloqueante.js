@@ -86,7 +86,7 @@ function checkCoreBlocks() {
   });
 
   // Show block banner in Etapa IV and V
-  const bannerMsg = `<svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><strong>Bloqueado:</strong> CORE de análisis <strong>${blockerRow.label}</strong> (${blockerRow.patogeno}) pendiente. TDM y SPS de análisis posteriores deshabilitados.`;
+  const bannerMsg = `<svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><strong>Bloqueado:</strong> CORE de análisis <strong>${escA(blockerRow.label)}</strong> (${escA(blockerRow.patogeno)}) pendiente. TDM y SPS de análisis posteriores deshabilitados.`;
   const emailTerr = v('f1-cp2-email') || '';
   const emailTel  = v('f1-cp2-tel')  || '';
   const reg       = v('f2-nres') ? `Res. ${v('f2-nres')}/${v('f2-anio-res')}` : `Sol. ${v('f1-nsol')||''}`;
@@ -148,7 +148,7 @@ function showBlockBanner(containerId, msg, emailTerr, reg, imp, blockerLabel, bl
   const banner = document.createElement('div');
   banner.className = 'core-block-banner';
   banner.innerHTML = `<span>${msg}</span>
-    <button class="btn-aviso-mail" onclick="sendCoreAviso('${emailTerr}','${reg}','${imp}','${blockerLabel}','${blockerPat}')"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Enviar aviso</button>`;
+    <button class="btn-aviso-mail" onclick="sendCoreAviso(${jsq(emailTerr)},${jsq(reg)},${jsq(imp)},${jsq(blockerLabel)},${jsq(blockerPat)})"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Enviar aviso</button>`;
 
   // Insert at top of container
   container.insertBefore(banner, container.firstChild);

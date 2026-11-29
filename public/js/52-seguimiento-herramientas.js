@@ -27,8 +27,8 @@ function abrirPlanMuestreo() {
       </div>
       <div class="win-b" style="display:grid;gap:12px;font-size:12.5px">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-          <label>Desde<input type="date" id="pm-desde" value="${ini}" style="${inp}"></label>
-          <label>Hasta<input type="date" id="pm-hasta" value="${fin}" style="${inp}"></label>
+          <label>Desde<input type="date" id="pm-desde" value="${escA(ini)}" style="${inp}"></label>
+          <label>Hasta<input type="date" id="pm-hasta" value="${escA(fin)}" style="${inp}"></label>
         </div>
         <label style="display:flex;gap:7px;align-items:center;cursor:pointer">
           <input type="checkbox" id="pm-vencidos" checked> Incluir vencidos sin muestrear de períodos anteriores
@@ -191,7 +191,7 @@ function _segRenderColPicker(filtroTxt) {
   const p = _segColPrefs();
   const q = String(filtroTxt || '').trim().toLowerCase();
   const base = _SEG_COLS_BASE.map(([k, t]) =>
-    `<label><input type="checkbox" ${p.hidden.indexOf(k) === -1 ? 'checked' : ''} onchange="_segToggleBase('${k}', this.checked)">${_segEscHtml(t)}</label>`).join('');
+    `<label><input type="checkbox" ${p.hidden.indexOf(k) === -1 ? 'checked' : ''} onchange="_segToggleBase(${jsq(k)}, this.checked)">${_segEscHtml(t)}</label>`).join('');
   const disponibles = _segHeadersDetalle().filter(h => !_SEG_HEADERS_YA_INCLUIDOS.has(h));
   // Primero las ya agregadas (en su orden), luego el resto en orden de la hoja
   const orden = p.extra.filter(h => disponibles.indexOf(h) !== -1)
@@ -202,7 +202,7 @@ function _segRenderColPicker(filtroTxt) {
   box.innerHTML =
     '<h4>Columnas fijas</h4>' + base +
     '<h4>Agregar columnas de Detalle</h4>' +
-    `<input type="search" id="seg-colpick-q" placeholder="Buscar columna…" value="${_segAttr(filtroTxt || '')}" oninput="_segRenderColPicker(this.value);var e=document.getElementById('seg-colpick-q');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}">` +
+    `<input type="search" id="seg-colpick-q" placeholder="Buscar columna…" value="${escA(_segAttr(filtroTxt || ''))}" oninput="_segRenderColPicker(this.value);var e=document.getElementById('seg-colpick-q');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}">` +
     `<div class="seg-colpick-lista">${extras}</div>` +
     '<div class="seg-colpick-pie">' +
       '<span style="color:var(--g400);font-size:12px">Se guarda en este navegador.</span>' +
@@ -421,7 +421,7 @@ function renderSeguimientoTabla() {
       `<td data-segcol="${_segAttr('x:' + h)}" style="text-align:center">${_segEscHtml(_segValorExtra(f.rows, h)) || '—'}</td>`).join('');
     return `<tr>
       <td data-segcol="chk">${chk}</td>
-      <td data-segcol="res" style="font-family:var(--mono)"><a href="#" class="lnk-reg" title="Abrir ficha" onclick="event.preventDefault();_rzAbrirRS('${f.res||''}','${f.anioRes||''}','${f.nsol||''}')">${f.disp}</a></td>
+      <td data-segcol="res" style="font-family:var(--mono)"><a href="#" class="lnk-reg" title="Abrir ficha" onclick="event.preventDefault();_rzAbrirRS(${jsq(f.res||'')},${jsq(f.anioRes||'')},${jsq(f.nsol||'')})">${f.disp}</a></td>
       <td data-segcol="imp">${f.importador||'—'}</td>
       <td data-segcol="cub" style="text-align:center">${f.cubiculo||'—'}</td>
       <td data-segcol="esp" style="font-style:italic" title="${(f.especieTxt||'').replace(/"/g,'&quot;')}">${f.especie||'—'}${f.complHtml||''}</td>
@@ -531,12 +531,12 @@ function confirmarSeguimientoBulk(tipo) {
   const etiqueta = tipo === 'ccaa' ? 'Cambio de Condiciones Ambientales' : 'Toma de Muestra';
   // Si la extracción automática sugirió una fecha (_segBulkFechaSugerida), se
   // precarga aquí; si no, la fecha de hoy como antes. Se consume una sola vez.
-  const fechaSugerida = window._segBulkFechaSugerida || new Date().toISOString().substring(0, 10);
+  const fechaSugerida = window._segBulkFechaSugerida || hoyLocalISO();
   window._segBulkFechaSugerida = null;
   const html = `<div style="font-family:var(--serif);font-size:16px;color:var(--gd);margin-bottom:4px">Confirmar ${etiqueta}</div>
     <div style="font-size:12px;color:var(--g400);margin-bottom:14px">${marcadas.length} cuarentena(s) seleccionada(s) — ${filasUnicas.length} fila(s) de Detalle</div>
     <div class="ff" style="margin-bottom:16px"><label class="lbl">Fecha en que se efectuó</label>
-      <input type="date" id="seg-bulk-fecha" value="${fechaSugerida}" style="width:100%"></div>
+      <input type="date" id="seg-bulk-fecha" value="${escA(fechaSugerida)}" style="width:100%"></div>
     <div id="seg-bulk-status" style="font-size:12px;margin-bottom:8px"></div>
     <div style="text-align:right;display:flex;gap:8px;justify-content:flex-end">
       <button class="btn btn-gh btn-sm" onclick="cerrarModal()">Cancelar</button>
@@ -911,7 +911,7 @@ function _pbDesdeOpciones(){
   const ys=new Set(); gsData.forEach(r=>{ const m=String(r['Fecha Res.']||r['Fecha Solicitud']||'').match(/(\d{4})/); if(m) ys.add(+m[1]); });
   const lista=[...ys].filter(y=>y>2000).sort((a,b)=>a-b); if(!lista.length) return;
   const act=_panelYearFilter!=null ? _panelYearFilter : _anioDesde();
-  const html=lista.map(y=>`<option value="${y}">Desde ${y}</option>`).join('')+'<option value="0">Todos los años</option>';
+  const html=lista.map(y=>`<option value="${escA(y)}">Desde ${y}</option>`).join('')+'<option value="0">Todos los años</option>';
   if(sel.dataset.h!==html){ sel.innerHTML=html; sel.dataset.h=html; }
   sel.value = act===0 ? '0' : String(lista.includes(act) ? act : (lista.find(y=>y>=act)||0));
 }
@@ -965,7 +965,7 @@ function _segAniosOpciones(){
   const ys=new Set(); gsData.forEach(r=>{ const m=String(r['Fecha Res.']||r['Fecha Solicitud']||'').match(/(\d{4})/); if(m) ys.add(+m[1]); });
   const lista=[...ys].filter(y=>y>2000).sort((a,b)=>a-b); if(!lista.length) return;
   const def=_anioDesde();
-  sel.innerHTML=lista.map(y=>`<option value="${y}"${y===def?' selected':''}>Desde ${y}</option>`).join('')+'<option value="0">Todos los años</option>';
+  sel.innerHTML=lista.map(y=>`<option value="${escA(y)}"${y===def?' selected':''}>Desde ${y}</option>`).join('')+'<option value="0">Todos los años</option>';
   if(!lista.includes(def)) sel.value=String(lista.find(y=>y>=def)||0);
   sel.dataset.ok='1';
 }
@@ -1106,8 +1106,8 @@ function renderCondPendientesLista(all) {
       </td>
     </tr>`;
   }).join('');
-  const chipTipo = Object.keys(tipos).sort().map(t => `<button type="button" class="chip-f${_alTipo===t?' on':''}" onclick="_alSetTipo('${t.replace(/'/g,"\\'")}')">${t} <span>${tipos[t]}</span></button>`).join('');
-  const kpi = (k, lbl) => `<button type="button" class="al-kpi ${k}${_alSev===k?' on':''}" onclick="_alSetSev('${k}')"><span>${lbl}</span><b>${sevN[k]}</b></button>`;
+  const chipTipo = Object.keys(tipos).sort().map(t => `<button type="button" class="chip-f${_alTipo===t?' on':''}" onclick="_alSetTipo(${jsq(t)})">${escA(t)} <span>${tipos[t]}</span></button>`).join('');
+  const kpi = (k, lbl) => `<button type="button" class="al-kpi ${k}${_alSev===k?' on':''}" onclick="_alSetSev(${jsq(k)})"><span>${lbl}</span><b>${sevN[k]}</b></button>`;
   el.innerHTML = `
     <div class="al-kpis">${kpi('vencido','Vencidas')}${kpi('proximo','Próximas')}${kpi('pendiente','Revisar')}</div>
     <div class="al-lista">
@@ -1247,7 +1247,7 @@ function renderIncoming() {
   if (!incoming.length) { ic.innerHTML = ''; return; }
 
   const cards = incoming.map(r => `
-    <div class="al-inc-card" onclick="goStageFromAlert('${r.key}')">
+    <div class="al-inc-card" onclick="goStageFromAlert(${jsq(r.key)})">
       <div class="al-inc-top">
         <span class="al-inc-reg">${r.reg}</span>
         <span class="al-inc-date">Ing. ${r.date}</span>

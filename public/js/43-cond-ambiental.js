@@ -358,7 +358,7 @@ function _renderCondTabla() {
       ? ('Res. ' + it.resolucion + (it.anioRes ? ('/' + it.anioRes) : ''))
       : ('Sol. ' + it.solicitud + ' (sin resolución)');
     const opciones = COND_AMBIENTAL_EDITABLES.map(c =>
-      `<option value="${c}"${c===it.condicionRequerida?' selected':''}>${c}</option>`).join('');
+      `<option value="${escA(c)}"${c===it.condicionRequerida?' selected':''}>${c}</option>`).join('');
     const selectorCond = it.fija
       ? `<span style="font-weight:600">Normal</span>`
       : `<select id="cond-req-${i}" style="font-size:12px;padding:2px 4px" ${it.yaCumplida?'disabled':''}>${opciones}</select>`;
@@ -446,9 +446,9 @@ function previsualizarCambioCondiciones() {
   const previewHtml = `<div style="font-family:var(--serif);font-size:16px;color:var(--gd);margin-bottom:4px">Solicitud de Cambio de Condiciones Ambientales</div>
     <div style="font-size:12px;color:var(--g400);margin-bottom:14px">${items.length} cuarentena(s) seleccionada(s)</div>
     <div class="ff" style="margin-bottom:10px"><label class="lbl">Para</label>
-      <input id="cond-mail-to" value="${_cm.para}" style="width:100%"></div>
+      <input id="cond-mail-to" value="${escA(_cm.para)}" style="width:100%"></div>
     <div class="ff" style="margin-bottom:10px"><label class="lbl">CC</label>
-      <input id="cond-mail-cc" value="${_cm.cc}" style="width:100%" readonly></div>
+      <input id="cond-mail-cc" value="${escA(_cm.cc)}" style="width:100%" readonly></div>
     <div class="ff" style="margin-bottom:14px"><label class="lbl">Asunto</label>
       <input id="cond-mail-subject" value="Solicitud de cambio de condiciones ambientales — ${items.length} cuarentena(s)" style="width:100%"></div>
     <div style="border:1px solid var(--g200);border-radius:var(--rs);padding:2px;max-height:300px;overflow:auto;margin-bottom:14px">${htmlTabla}</div>
@@ -578,7 +578,7 @@ function agregarNuevo(type) {
     <div id="nuevo-modal-err" style="display:none;color:var(--err);font-size:12px;margin-bottom:8px"></div>
     <div style="display:flex;gap:8px;justify-content:flex-end">
       <button class="btn btn-gh btn-sm" onclick="document.getElementById('nuevo-modal').remove()">Cancelar</button>
-      <button class="btn btn-nv btn-sm" onclick="guardarNuevo('${type}')">Guardar</button>
+      <button class="btn btn-nv btn-sm" onclick="guardarNuevo(${jsq(type)})">Guardar</button>
     </div>
   </div>`;
   overlay.addEventListener('click', e=>{ if(e.target===overlay) overlay.remove(); });

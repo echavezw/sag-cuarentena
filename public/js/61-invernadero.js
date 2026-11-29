@@ -384,11 +384,11 @@ function renderInvernaderoGrid() {
           })();
 
           if (isTerminada) {
-            inner += `<div onclick="goStageFromAlert('${entry.key.replace(/'/g,"\'")}','RES. TÉRMINO')">
+            inner += `<div onclick="goStageFromAlert(${jsq(entry.key)},'RES. TÉRMINO')">
               <div class="cub-reg">${entry.reg}</div>
-              <div class="cub-imp">${entry.imp || '—'}</div>
+              <div class="cub-imp">${escA(entry.imp) || '—'}</div>
               <div class="cub-delivered-info" style="margin-top:4px">
-                ${entry.resTermino ? `<div class="cub-delivered-res">Res. Término ${entry.resTermino}${fechaResTFmt ? ' / ' + fechaResTFmt : ''}</div>` : ''}
+                ${entry.resTermino ? `<div class="cub-delivered-res">Res. Término ${escA(entry.resTermino)}${fechaResTFmt ? ' / ' + fechaResTFmt : ''}</div>` : ''}
               </div>
               ${espHtml}
             </div>`;
@@ -406,12 +406,12 @@ function renderInvernaderoGrid() {
               ? 'Pdte. Envío Firma Res. Término'
               : _afLib === 'enviado a firma' ? 'Enviado a Firma Res. Término'
               : _afLib === 'firmada' ? 'Con Firma' : '';
-            inner += `<div onclick="goStageFromAlert('${entry.key.replace(/'/g,"\'")}','LIBERACIÓN')">
+            inner += `<div onclick="goStageFromAlert(${jsq(entry.key)},'LIBERACIÓN')">
               <div class="cub-reg">${entry.reg}</div>
-              <div class="cub-imp">${entry.imp || '—'}</div>
+              <div class="cub-imp">${escA(entry.imp) || '—'}</div>
               <div class="cub-delivered-info" style="margin-top:4px">
                 ${firmaTextoLib ? `<div style="font-size:12px;color:var(--g600);font-weight:500;margin-bottom:2px">${firmaTextoLib}</div>` : ''}
-                ${entry.resTermino ? `<div class="cub-delivered-res">Res. Término ${entry.resTermino}${fechaResTFmt ? ' / ' + fechaResTFmt : ''}</div>` : ''}
+                ${entry.resTermino ? `<div class="cub-delivered-res">Res. Término ${escA(entry.resTermino)}${fechaResTFmt ? ' / ' + fechaResTFmt : ''}</div>` : ''}
               </div>
               ${espHtml}
             </div>`;
@@ -431,11 +431,11 @@ function renderInvernaderoGrid() {
               return d.toLocaleDateString('es-CL', {day:'numeric', month:'long', year:'numeric'});
             })();
 
-            inner += `<div onclick="goStageFromAlert('${entry.key.replace(/'/g,"\'")}','${worstTag}')">
+            inner += `<div onclick="goStageFromAlert(${jsq(entry.key)},${jsq(worstTag)})">
               <div class="cub-reg" style="padding-right:60px">${entry.reg}</div>
-              <div class="cub-imp">${entry.imp || '—'}</div>
+              <div class="cub-imp">${escA(entry.imp) || '—'}</div>
               <div class="cub-delivered-info" style="margin-top:4px">
-                ${entry.resTermino ? `<div class="cub-delivered-res">Res. Término ${entry.resTermino}${fechaResTLarga ? ' / ' + fechaResTLarga : ''}</div>` : ''}
+                ${entry.resTermino ? `<div class="cub-delivered-res">Res. Término ${escA(entry.resTermino)}${fechaResTLarga ? ' / ' + fechaResTLarga : ''}</div>` : ''}
                 ${fechaEntLarga ? `<div class="cub-delivered-date">Fecha de Entrega: ${fechaEntLarga}</div>` : ''}
               </div>
               ${espHtml}
@@ -456,9 +456,9 @@ function renderInvernaderoGrid() {
             ? `<div style="font-size:12px;color:var(--g600);margin-top:2px;font-weight:500">${firmaTexto}</div>`
             : '';
 
-          inner += `<div onclick="goStageFromAlert('${entry.key.replace(/'/g,"\'")}','${worstTag}')">
+          inner += `<div onclick="goStageFromAlert(${jsq(entry.key)},${jsq(worstTag)})">
             <div class="cub-reg">${entry.reg}</div>
-            <div class="cub-imp">${entry.imp || '—'}</div>
+            <div class="cub-imp">${escA(entry.imp) || '—'}</div>
             <div class="cub-meta">
               ${entry.origen ? `<span>${entry.origen}</span>` : ''}
               ${entry.origen && fechaEstFmt ? `<span class="cub-meta-sep">·</span>` : ''}
