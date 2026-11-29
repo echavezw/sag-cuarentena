@@ -1011,18 +1011,18 @@ function renderPropuestasVoz() {
   let html = '';
   Object.keys(porRegistro).forEach(key=>{
     const grupo = porRegistro[key];
-    html += `<div style="font-size:12px;color:var(--g400);letter-spacing:.06em;text-transform:uppercase;margin:14px 0 8px">${key} — ${grupo[0]['Importador']||''}</div>`;
+    html += `<div style="font-size:12px;color:var(--g400);letter-spacing:.06em;text-transform:uppercase;margin:14px 0 8px">${esc(key)} — ${esc(grupo[0]['Importador']||'')}</div>`;
     grupo.forEach(r=>{
-      const variedadTxt = r['Variedad'] ? ` · Variedad ${r['Variedad']}` : ' · Todas las variedades';
+      const variedadTxt = r['Variedad'] ? ` · Variedad ${esc(r['Variedad'])}` : ' · Todas las variedades';
       html += `<div class="bit-entry">
         <div class="bit-dot" style="background:var(--gd)"></div>
         <div style="flex:1">
-          <div style="display:flex;justify-content:space-between"><span style="font-size:13px;font-weight:600">${r['Campo']}${r['Hoja']==='Material'?variedadTxt:''}</span></div>
-          <div style="font-size:14px;color:var(--g600);margin-top:3px">Valor propuesto: <b>${(r['Valor Propuesto']||'').replace(/</g,'&lt;')}</b></div>
-          <div style="font-size:12px;color:var(--g400);margin-top:4px;font-style:italic">"${(r['Texto Original']||'').replace(/</g,'&lt;')}"</div>
+          <div style="display:flex;justify-content:space-between"><span style="font-size:13px;font-weight:600">${esc(r['Campo'])}${r['Hoja']==='Material'?variedadTxt:''}</span></div>
+          <div style="font-size:14px;color:var(--g600);margin-top:3px">Valor propuesto: <b>${esc(r['Valor Propuesto']||'')}</b></div>
+          <div style="font-size:12px;color:var(--g400);margin-top:4px;font-style:italic">"${esc(r['Texto Original']||'')}"</div>
           <div style="margin-top:8px;display:flex;gap:8px">
-            <button class="btn btn-gd btn-sm" onclick="resolverPropuestaVoz(${r._fila},'Aprobado')">Aprobar</button>
-            <button class="btn btn-gh btn-sm" onclick="resolverPropuestaVoz(${r._fila},'Rechazado')">Rechazar</button>
+            <button class="btn btn-gd btn-sm" onclick="resolverPropuestaVoz(${Number(r._fila)},'Aprobado')">Aprobar</button>
+            <button class="btn btn-gh btn-sm" onclick="resolverPropuestaVoz(${Number(r._fila)},'Rechazado')">Rechazar</button>
           </div>
         </div></div>`;
     });
@@ -1060,6 +1060,17 @@ async function _filasDetallePorFolio(res, sol) {
   return filas;
 }
 
+// Valor propuesto por voz: texto externo. Evita que una celda se interprete como fórmula.
+function _pvValor(v) {
+  const s = String(v == null ? '' : v);
+  return /^[=+@]/.test(s.trim()) ? "'" + s : s;
+}
+async function _pvFetch(url, opts) {
+  const r = await fetch(url, opts);
+  if (!r.ok) throw new Error('Sheets respondió ' + r.status);
+  return r;
+}
+
 async function resolverPropuestaVoz(filaSheet, accion) {
   const item = _propuestasVozRows.find(r=>r._fila===filaSheet);
   if (!item) return;
@@ -1072,9 +1083,9 @@ async function resolverPropuestaVoz(filaSheet, accion) {
         const letra = await getColumnLetter(SHEET_DETALLE, item['Campo']);
         const objetivo = scope === 'todas' ? filas : filas.filter(f=>f.esPrimera);
         for (const f of objetivo) {
-          await fetch(`${BASE_URL}/${GS.sheetId}/values/${SHEET_DETALLE}!${letra}${f.fila}?valueInputOption=USER_ENTERED`,
+          await _pvFetch(`${BASE_URL}/${GS.sheetId}/values/${SHEET_DETALLE}!${letra}${f.fila}?valueInputOption=USER_ENTERED`,
             {method:'PUT', headers:{Authorization:`Bearer ${accessToken}`,'Content-Type':'application/json'},
-             body:JSON.stringify({values:[[item['Valor Propuesto']]]})});
+             body:JSON.stringify({values:[[_pvValor(item['Valor Propuesto'])]]})});
         }
       } else if (item['Hoja'] === 'Material') {
         const matRows = await fetchSheetRows(SHEET_MATERIAL);
@@ -1090,9 +1101,9 @@ async function resolverPropuestaVoz(filaSheet, accion) {
           if (!match) continue;
           if (variedadFiltro && String(row[iVar]||'').trim() !== variedadFiltro) continue;
           const filaSheetMat = i+1;
-          await fetch(`${BASE_URL}/${GS.sheetId}/values/${SHEET_MATERIAL}!${letraCampo}${filaSheetMat}?valueInputOption=USER_ENTERED`,
+          await _pvFetch(`${BASE_URL}/${GS.sheetId}/values/${SHEET_MATERIAL}!${letraCampo}${filaSheetMat}?valueInputOption=USER_ENTERED`,
             {method:'PUT', headers:{Authorization:`Bearer ${accessToken}`,'Content-Type':'application/json'},
-             body:JSON.stringify({values:[[item['Valor Propuesto']]]})});
+             body:JSON.stringify({values:[[_pvValor(item['Valor Propuesto'])]]})});
           // Al marcar Recibida, copia Cantidad → Cant. Real si aún está vacía —
           // "llegaron con las cantidades indicadas" implica recibido = esperado.
           if (item['Campo'] === 'Recibida') {
@@ -1100,7 +1111,7 @@ async function resolverPropuestaVoz(filaSheet, accion) {
             const yaTiene = iCantReal>=0 ? String(row[iCantReal]||'').trim() : '';
             if (!yaTiene && iCant>=0 && row[iCant]) {
               const letraCR = await getColumnLetter(SHEET_MATERIAL, 'Cant. Real');
-              await fetch(`${BASE_URL}/${GS.sheetId}/values/${SHEET_MATERIAL}!${letraCR}${filaSheetMat}?valueInputOption=USER_ENTERED`,
+              await _pvFetch(`${BASE_URL}/${GS.sheetId}/values/${SHEET_MATERIAL}!${letraCR}${filaSheetMat}?valueInputOption=USER_ENTERED`,
                 {method:'PUT', headers:{Authorization:`Bearer ${accessToken}`,'Content-Type':'application/json'},
                  body:JSON.stringify({values:[[row[iCant]]]})});
             }
@@ -1113,7 +1124,7 @@ async function resolverPropuestaVoz(filaSheet, accion) {
     const letraUsuario = await getColumnLetter(SHEET_PROPUESTAS_VOZ, 'Usuario Resolución');
     const letraFechaRes = await getColumnLetter(SHEET_PROPUESTAS_VOZ, 'Fecha Hora Resolución');
     const usuario = await _obtenerUsuarioActual();
-    await fetch(`${BASE_URL}/${GS.sheetId}/values:batchUpdate`,
+    await _pvFetch(`${BASE_URL}/${GS.sheetId}/values:batchUpdate`,
       {method:'POST', headers:{Authorization:`Bearer ${accessToken}`,'Content-Type':'application/json'},
        body:JSON.stringify({valueInputOption:'USER_ENTERED', data:[
          {range:`${SHEET_PROPUESTAS_VOZ}!${letraEstado}${filaSheet}`, values:[[accion]]},
