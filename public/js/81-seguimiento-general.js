@@ -780,7 +780,7 @@ function sggDetalleHtml(x){
     '<span style="font-family:var(--font);font-size:12.5px;font-weight:400;color:#5a6a7a">' +
       (x.resolucion ? 'Solicitud N° ' + _sggE(x.solicitud) + (x.fechaSolicitud ? ' del ' + _sggE(x.fechaSolicitud) : '') : '') + '</span></h2>' +
     '<div style="font-size:13.5px;margin:-6px 0 12px;color:#333">' + _sggE(x.material) + '</div>' +
-    '<div style="margin:-4px 0 12px"><button type="button" class="btn btn-gh btn-sm" onclick="_rzAbrirRS(\'' + _sggE(x.resolucion||'') + '\',\'' + ((String(x.fechaResolucion||'').match(/(\d{4})/)||['',''])[1]) + '\',\'' + _sggE(x.resolucion ? '' : (x.solicitud||'')) + '\')">Ver resumen del expediente</button></div>';
+    '<div style="margin:-4px 0 12px"><button type="button" class="btn btn-gh btn-sm" onclick="_rzAbrirRS(' + jsq(x.resolucion||'') + ',' + jsq((String(x.fechaResolucion||'').match(/(\d{4})/)||['',''])[1]) + ',' + jsq(x.resolucion ? '' : (x.solicitud||'')) + ')">Ver resumen del expediente</button></div>';
 
   const gris = x.tono === 'gris';
   h += '<div class="sgg-steps">' + x.pasos.map(function(_, i){
