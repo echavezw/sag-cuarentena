@@ -49,7 +49,23 @@ let _refLoaded       = false;  // prevent reloading if already done
 const BASE_URL = 'https://sheets.googleapis.com/v4/spreadsheets';
 
 // ── STATE ──
-const GS = { sheetId:'', apiKey:'', oauthClientId:'', anthropicKey:'' };
+const GS = { sheetId:'', apiKey:'', oauthClientId:'' };
+
+// ── Claude vía proxy del Worker: la clave de Anthropic NO está en el navegador ──
+function claudeDisponible(){
+  const u = CFG_ENTORNO.claudeProxy;
+  return !!u && !/^PEGAR_/.test(u);
+}
+async function claudeFetch(body){
+  if(!claudeDisponible()) throw new Error('El proxy de Claude no está configurado.');
+  await ensureToken();
+  if(!accessToken) throw new Error('Inicie sesión con Google para usar esta función.');
+  return fetch(CFG_ENTORNO.claudeProxy, {
+    method:'POST',
+    headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer '+accessToken },
+    body: JSON.stringify(body)
+  });
+}
 let gsData = [];          // all rows from Sheets
 let _matData = [];        // all rows from Material sheet (cache)
 let anRows = {};          // analysis rows by type {V:[], H:[], B:[], F:[], E:[], N:[]}
@@ -1300,10 +1316,9 @@ function loadSavedConfig() {
   GS.sheetId       = localStorage.getItem('gs_v2_sheet_id')  || V2_SHEET_ID;
   GS.apiKey        = FIXED_API_KEY;
   GS.oauthClientId = FIXED_OAUTH_ID;
-  GS.anthropicKey  = localStorage.getItem('anthropic_key')    || '';
+  try { localStorage.removeItem('anthropic_key'); } catch(e) {}  // clave antigua: ya no se guarda en el navegador
   if(GS.sheetId)       sv('cfg-sheet-id', GS.sheetId);
   if(!localStorage.getItem('gs_v2_sheet_id')) sv('cfg-sheet-id', V2_SHEET_ID);
-  if(GS.anthropicKey)  sv('cfg-anthropic-key', GS.anthropicKey);
   if(GS.sheetId && GS.apiKey) setTimeout(async ()=>{ await recargar(); }, 600);
 }
 
@@ -1311,9 +1326,7 @@ function guardarConfig() {
   GS.sheetId       = v('cfg-sheet-id');
   GS.apiKey        = FIXED_API_KEY;
   GS.oauthClientId = FIXED_OAUTH_ID;
-  GS.anthropicKey  = v('cfg-anthropic-key');
   if(GS.sheetId)       localStorage.setItem('gs_v2_sheet_id', GS.sheetId);
-  if(GS.anthropicKey)  localStorage.setItem('anthropic_key', GS.anthropicKey);
   $('cfg-result').innerHTML='<span style="color:var(--ok)">Configuracion guardada.</span>';
 }
 

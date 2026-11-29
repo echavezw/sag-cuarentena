@@ -78,9 +78,8 @@ Campos a extraer (usa estas claves exactas):
 Incluye en "material" una entrada por CADA fila con datos de la tabla "IDENTIFICACION DEL MATERIAL A INGRESAR" — ignora las filas completamente vacías.`;
 
 async function extraerDatosDocumento(etapaPrefix) {
-  if(!GS.anthropicKey) {
-    setS('Configure su Anthropic API Key en Configuración para usar esta función.', 'warn');
-    goStage('config');
+  if(!claudeDisponible()) {
+    setS('La extracción con IA no está configurada (proxy de Claude).', 'warn');
     return;
   }
   const inputEl = document.getElementById(etapaPrefix+'-extract-input');
@@ -114,23 +113,14 @@ async function extraerDatosDocumento(etapaPrefix) {
           : { type: 'image', source: { type: 'base64', media_type: mediaType, data: base64Data } };
       }
 
-      const response = await fetch('https://api.anthropic.com/v1/messages', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-api-key': GS.anthropicKey,
-          'anthropic-version': '2023-06-01',
-          'anthropic-dangerous-direct-browser-access': 'true'
-        },
-        body: JSON.stringify({
+      const response = await claudeFetch({
           model: 'claude-sonnet-4-6',
           max_tokens: 2000,
           messages: [{
             role: 'user',
             content: [contentBlock, { type: 'text', text: promptUsado }]
           }]
-        })
-      });
+        });
 
       if(!response.ok) {
         const errText = await response.text();

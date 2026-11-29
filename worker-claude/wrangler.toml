@@ -1,0 +1,13 @@
+name = "sag-claude-proxy"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+# Orígenes desde los que se permite llamar al proxy (separados por coma).
+# Para probar en staging, agrega aquí el dominio de staging.
+ALLOWED_ORIGINS = "https://sag-cuarentena.eduardo-chavez.workers.dev,https://weissbox.cl,https://www.weissbox.cl"
+# OAuth client de la app (es público) y planillas cuyo acceso habilita el uso de la IA.
+OAUTH_CLIENT_ID = "328217173040-b0jhb0o6e1jpdfqf7jmm8grh5fdh5cst.apps.googleusercontent.com"
+SHEET_IDS = "1ka9OfuV8lt51mamnwZPcc1Eq_1HwVUa4UR7355LYthg,1oR9zK136qnwkxptuUnFU3DsvneEKPSGv4h2GlYQVYNE"
+MODELOS_PERMITIDOS = "claude-sonnet-4-6,claude-haiku-4-5-20251001"
+# El secreto ANTHROPIC_API_KEY NO va aquí: se carga con "wrangler secret put ANTHROPIC_API_KEY".

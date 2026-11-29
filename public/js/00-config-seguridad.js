@@ -15,14 +15,16 @@ const ENTORNOS = {
     portalEndpoint:       'https://script.google.com/macros/s/AKfycbwxDEFA6OPi-mDYe2eJ9JlWcvA_409E6wfGuCAWxOM58rNzMerCz9tqvdFS2YeBEMp1/exec',
     planMuestreoEndpoint: 'https://script.google.com/macros/s/AKfycbzX0HS0-CgVjutdZ6PINaNWk79czw_UIZBtFVieQJAco4fa9mtIG-mwtucDQ7ctgTTgrw/exec',
     driveCarpeta:         'SAG ECA - Documentos',
-    calendario:           'SAG ECA — Muestreos'
+    calendario:           'SAG ECA — Muestreos',
+    claudeProxy:          'https://sag-claude-proxy.eduardo-chavez.workers.dev'
   },
   staging: {
     sheetId:              '1oR9zK136qnwkxptuUnFU3DsvneEKPSGv4h2GlYQVYNE',
     portalEndpoint:       'https://script.google.com/macros/s/AKfycbwUqNky8nc0JlWEkdaUfb2rNIYiRUycfiz7rCZGJl4N8VkzOfwcMGF0lICI1AaQQdfWkw/exec',
     planMuestreoEndpoint: 'https://script.google.com/macros/s/AKfycbyGtU6b7nGk5KvVkhN5GQk1GhqYcZOx0CkIGAuRrYOqxBUGTV3zaiVXbMnVVwI_QcJ5/exec',
     driveCarpeta:         'SAG ECA - Documentos STAGING',
-    calendario:           'SAG ECA — Muestreos (STAGING)'
+    calendario:           'SAG ECA — Muestreos (STAGING)',
+    claudeProxy:          'https://sag-claude-proxy.eduardo-chavez.workers.dev'
   }
 };
 const DOMINIOS_PROD = ['sag-cuarentena.eduardo-chavez.workers.dev', 'weissbox.cl', 'www.weissbox.cl'];

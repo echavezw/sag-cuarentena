@@ -751,8 +751,7 @@ function subirDoc(stage) {
 
 async function procesarDocumento(stage,input) {
   const file=input.files[0]; if(!file) return;
-  const apiKey=GS.anthropicKey||localStorage.getItem('anthropic_key')||'';
-  if(!apiKey){ setS('Configure la Anthropic API Key en Configuracion.','warn'); goStage('config'); return; }
+  if(!claudeDisponible()){ setS('La extracción con IA no está configurada (proxy de Claude).','warn'); return; }
   setS(`Leyendo ${file.name}...`,'');
   try {
     const b64=await fileToB64(file); const ext=file.name.split('.').pop().toLowerCase();
@@ -770,7 +769,7 @@ async function procesarDocumento(stage,input) {
       messages=[{role:'user',content:`${prompt}\n\nCONTENIDO:\n${txt.substring(0,15000)}`}];
     }
     setS('Claude analizando documento...','');
-    const resp=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-haiku-4-5-20251001',max_tokens:8000,messages})});
+    const resp=await claudeFetch({model:'claude-haiku-4-5-20251001',max_tokens:8000,messages});
     if(!resp.ok) throw new Error(`API error ${resp.status}`);
     const data=await resp.json();
     const txt2=data.content?.filter(b=>b.type==='text').map(b=>b.text).join('');
