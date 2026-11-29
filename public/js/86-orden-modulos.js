@@ -56,8 +56,8 @@
       if(!editando) return;
       const k = keyDe(t);
       t.insertAdjacentHTML('beforeend', '<span class="ord-gp">' + ico('grip') + '</span>'
-        + '<span class="ord-ar"><button type="button" title="Subir" aria-label="Subir" onclick="_ordPaso(\'' + esc(k).replace(/'/g,"\\'") + '\',-1);event.stopPropagation()">' + ico('chev-u') + '</button>'
-        + '<button type="button" title="Bajar" aria-label="Bajar" onclick="_ordPaso(\'' + esc(k).replace(/'/g,"\\'") + '\',1);event.stopPropagation()">' + ico('chev-d') + '</button></span>');
+        + '<span class="ord-ar"><button type="button" title="Subir" aria-label="Subir" onclick="_ordPaso(' + jsq(k) + ',-1);event.stopPropagation()">' + ico('chev-u') + '</button>'
+        + '<button type="button" title="Bajar" aria-label="Bajar" onclick="_ordPaso(' + jsq(k) + ',1);event.stopPropagation()">' + ico('chev-d') + '</button></span>');
     });
     barra();
   }

@@ -128,14 +128,14 @@ function _ihTareasHtml(d){
       const dias = Math.round((hoy - x.f)/864e5);
       items.push({ sev:'r', t:`Muestreo vencido · ${x.res ? 'Res. ' + x.res : 'Sol. ' + x.sol} ` + x.an.map(a=>`<i class="prog-an prog-${a}">${a}</i>`).join(''),
         s:`Cub. ${e(x.cub||'—')} · ${e(x.imp||'')} · hace ${dias} día${dias===1?'':'s'}${x.mue && x.mue.nVar ? ' · ' + x.mue.total + ' muestra' + (x.mue.total===1?'':'s') : ''}`,
-        b:'Abrir', p:true, a:`_ihAbrir('${e(x.res)}','${e(x.sol)}',4)` });
+        b:'Abrir', p:true, a:`_ihAbrir(${jsq(x.res||'')},${jsq(x.sol||'')},4)` });
     });
     if(venc.length > 3) items.push({ sev:'r', t:`${venc.length - 3} muestreo${venc.length-3===1?'':'s'} vencido${venc.length-3===1?'':'s'} más`, s:'Seguimiento · vencidos', b:'Ver', a:"_ihIr('venc')" });
   }
   if(d.condMal) items.push({ sev:'r', t:`${d.condMal} cubículo${d.condMal===1?'':'s'} fuera de condición`, s:d.condProx ? d.condProx + ' cambian en 7 días' : 'Capacidad › Condición ambiental', b:'Ver', a:"_ihIr('cond')" });
   if(ok('alerts')){
     try { (_alerts||[]).filter(a=>a.tag==='RECEPCIÓN' && a.severity==='vencido').slice(0,2).forEach(a=>{
-      items.push({ sev:'a', t:`Recepción atrasada · ${e(a.reg||'')}`, s:`${e(a.imp||'')}${a.cub ? ' · Cub. ' + e(a.cub) : ''}`, b:'Abrir', a:`_ihAbrirClave('${e(a.key||'')}',3)` }); }); } catch(err){}
+      items.push({ sev:'a', t:`Recepción atrasada · ${e(a.reg||'')}`, s:`${e(a.imp||'')}${a.cub ? ' · Cub. ' + e(a.cub) : ''}`, b:'Abrir', a:`_ihAbrirClave(${jsq(a.key||'')},3)` }); }); } catch(err){}
   }
   if(d.sps) items.push({ sev:'a', t:`${d.sps} muestreo${d.sps===1?'':'s'} con SPS sin CORE`, s:'Bitácora › Muestreos', b:'Ver', a:"_ihIr('sps')" });
   if(d.spsAviso) items.push({ sev:'a', t:`${d.spsAviso} SPS sin aviso enviado`, s:'Correo con el cupón pendiente · Bitácora › Muestreos', b:'Ver', a:"_ihIr('aviso')" });
