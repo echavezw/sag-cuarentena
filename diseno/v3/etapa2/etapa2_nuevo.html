@@ -1,0 +1,121 @@
+<!-- Etapa II · Resolución de Internación · contenedor nuevo (rediseño v3, Solicitud C).
+     Sin estilos ni scripts. Textos de ejemplo anónimos. Ver etapa2_cambios.md antes de integrar.
+     ATRIBUTOS NO VERIFICADOS (copiar del original index_v2.html:817-928 si difieren): ver sección 2 de etapa2_cambios.md -->
+<div class="stage v3-res" id="stage-2">
+
+  <header class="v3-res__head">
+    <div class="v3-res__title">
+      <h1>Resolución de Internación</h1>
+      <p>Datos de la resolución, vigencia y estado</p>
+    </div>
+    <div class="v3-res__actions">
+      <button type="button" class="v3-res__btn" onclick="mostrarPegarJSON(2)">Pegar JSON</button>
+      <button type="button" class="v3-res__btn v3-res__btn--primary" onclick="subirDoc(2)">Subir doc</button>
+    </div>
+  </header>
+
+  <nav class="v3-res__tabs" role="tablist">
+    <button type="button" class="v3-res__tab active" role="tab" onclick="showTab(2,0)">Resolución</button>
+    <button type="button" class="v3-res__tab" role="tab" onclick="showTab(2,1)">Especies (traslado)</button>
+  </nav>
+
+  <!-- Pestaña 0 · Resolución -->
+  <div class="tab-panel active" id="t2-0">
+    <div class="v3-res__layout">
+      <div class="v3-res__main">
+
+        <section class="v3-res__card">
+          <div class="v3-res__card-hd"><h2>Datos de la resolución</h2><p>Número, emisión, vigencia y estado.</p></div>
+          <div class="v3-res__grid">
+            <label class="v3-res__f v3-res__f--3"><span>N° Resolución</span><input id="f2-nres" class="v3-res__in v3-res__in--mono" placeholder="ej. 1234"></label>
+            <label class="v3-res__f v3-res__f--2"><span>Año emisión</span><input id="f2-anio-res" class="v3-res__in v3-res__in--mono" placeholder="aaaa"></label>
+            <label class="v3-res__f v3-res__f--3"><span>Fecha emisión</span><input id="f2-fres" class="v3-res__in v3-res__in--mono" placeholder="dd-mm-aaaa"></label>
+            <label class="v3-res__f v3-res__f--2"><span>Vigencia desde</span><input id="f2-vigdesde" class="v3-res__in v3-res__in--mono" placeholder="dd-mm-aaaa"></label>
+            <label class="v3-res__f v3-res__f--2"><span>Vigencia hasta</span><input id="f2-vighasta" class="v3-res__in v3-res__in--mono" placeholder="dd-mm-aaaa"></label>
+
+            <label class="v3-res__f v3-res__f--3"><span>Prórroga</span><input id="f2-prorroga" class="v3-res__in v3-res__in--mono"></label>
+            <label class="v3-res__f v3-res__f--3"><span>N° Res. modificación</span><input id="f2-res-mod" class="v3-res__in v3-res__in--mono"></label>
+            <label class="v3-res__f v3-res__f--3"><span>Fec. modificación</span><input id="f2-fres-mod" class="v3-res__in v3-res__in--mono" placeholder="dd-mm-aaaa"></label>
+            <label class="v3-res__f v3-res__f--3"><span>Vigencia final desde</span><input id="f2-vfin-desde" class="v3-res__in v3-res__in--mono" placeholder="dd-mm-aaaa"></label>
+            <label class="v3-res__f v3-res__f--3"><span>Vigencia final hasta</span><input id="f2-vfin-hasta" class="v3-res__in v3-res__in--mono" placeholder="dd-mm-aaaa"></label>
+
+            <label class="v3-res__f v3-res__f--4"><span>Estado Res.</span>
+              <select id="f2-estado" class="v3-res__in"><option value=""></option></select>
+            </label>
+            <label class="v3-res__f v3-res__f--2"><span>Recibida</span>
+              <select id="f2-recibida" class="v3-res__in"><option value=""></option></select>
+            </label>
+            <label class="v3-res__f v3-res__f--3"><span>Proceso</span>
+              <select id="f2-proceso" class="v3-res__in"><option value=""></option></select>
+            </label>
+          </div>
+          <p class="v3-res__msg" id="v3-res-msg" role="status" aria-live="polite" hidden></p>
+        </section>
+
+        <section class="v3-res__card">
+          <div class="v3-res__card-hd"><h2>Solicitud asociada</h2><p>Solo lectura. Se copia desde la Etapa I.</p></div>
+          <div class="v3-res__ro">
+            <label class="v3-res__f"><span>N° Solicitud</span><input id="r-nsol" class="v3-res__in v3-res__in--ro v3-res__in--mono" readonly></label>
+            <label class="v3-res__f"><span>Fecha solicitud</span><input id="r-fsol" class="v3-res__in v3-res__in--ro v3-res__in--mono" readonly></label>
+            <label class="v3-res__f"><span>Tránsito</span><input id="r-transito" class="v3-res__in v3-res__in--ro" readonly></label>
+            <label class="v3-res__f"><span>Uso</span><input id="r-uso" class="v3-res__in v3-res__in--ro" readonly></label>
+            <label class="v3-res__f v3-res__f--wide"><span>Importador</span><input id="r-imp" class="v3-res__in v3-res__in--ro" readonly></label>
+            <label class="v3-res__f"><span>RUT</span><input id="r-rut" class="v3-res__in v3-res__in--ro v3-res__in--mono" readonly></label>
+            <label class="v3-res__f"><span>Cód. vivero</span><input id="r-vivero" class="v3-res__in v3-res__in--ro v3-res__in--mono" readonly></label>
+            <label class="v3-res__f v3-res__f--wide"><span>País de origen</span><input id="r-pais" class="v3-res__in v3-res__in--ro" readonly></label>
+            <label class="v3-res__f v3-res__f--wide"><span>Proveedor</span><input id="r-prov" class="v3-res__in v3-res__in--ro" readonly></label>
+          </div>
+        </section>
+      </div>
+
+      <aside class="v3-res__aside" aria-label="Resumen de la resolución">
+        <section class="v3-res__card v3-res__card--aside">
+          <div class="v3-res__card-hd"><h2>Resolución</h2></div>
+          <p class="v3-res__ref"><span id="v3-res-sum-ref" class="v3-res__in--mono">—</span></p>
+          <dl class="v3-res__sum">
+            <div><dt>Estado</dt><dd id="v3-res-sum-estado">—</dd></div>
+            <div><dt>Emisión</dt><dd id="v3-res-sum-fres" class="v3-res__in--mono">—</dd></div>
+            <div><dt>Proceso</dt><dd id="v3-res-sum-proceso">—</dd></div>
+          </dl>
+          <div class="v3-res__side-actions">
+            <button type="button" class="v3-res__btn" onclick="document.getElementById('f2-doc-input').click()">Adjuntar resolución</button>
+            <button type="button" class="v3-res__btn" id="v3-res-ver" disabled>Ver resolución</button>
+            <button type="button" class="v3-res__btn" onclick="document.getElementById('f2-extract-input').click()">Extraer datos del documento</button>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <!-- Entradas de documento (ocultas, ya existen hoy; copiar type/onchange del original) -->
+    <input id="f2-doc-input" type="file" hidden>
+    <input id="f2-extract-input" type="file" hidden>
+    <input id="f2-doc-link-hidden" type="hidden">
+  </div>
+
+  <!-- Pestaña 1 · Especies (traslado) -->
+  <div class="tab-panel" id="t2-1">
+    <p class="v3-res__note">Datos trasladados desde la Etapa I. Son informativos: lo que se guarda es la tabla de material de la Etapa I.</p>
+    <div class="v3-res__tw">
+      <table id="res-esp-tbl" class="v3-res__tbl">
+        <thead>
+          <tr>
+            <th>Especie / Híbrido</th>
+            <th>Variedad(es)</th>
+            <th>Tipo material</th>
+            <th>Cantidad</th>
+            <th>Uso</th>
+          </tr>
+        </thead>
+        <tbody id="res-esp-body">
+          <tr><td colspan="5" class="v3-res__empty">Complete la tabla de material en la Etapa I.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer class="v3-res__nav stage-nav">
+    <button type="button" class="v3-res__btn" onclick="goStage(1)">Anterior</button>
+    <span class="v3-res__in--mono">2 / 7</span>
+    <button type="button" class="v3-res__btn v3-res__btn--primary" onclick="goStage(3)">Siguiente</button>
+  </footer>
+</div>

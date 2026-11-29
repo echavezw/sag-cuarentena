@@ -52,3 +52,10 @@ Las barras `.res-bar` de las etapas III–VI se ocultan (`display:none`): la Res
   }
 }
 ```
+
+## 7. Controles que faltaban en la versión anterior de esta referencia (verificado contra index_v2.html:817-928)
+- **Tipos reales:** `f2-nres` y `f2-anio-res` son `type="number"`; `f2-fres`, `f2-vigdesde`, `f2-vighasta`, `f2-prorroga`, `f2-fres-mod`, `f2-vfin-desde`, `f2-vfin-hasta` son `type="date"` (el JS lee y escribe fechas ISO). `f2-vighasta` es `readonly` (calculada). `f2-res-mod` es texto.
+- **Manejadores:** `f2-nres` → `onchange="onRes();autoEstadoRes()"` y Enter; `f2-anio-res` → `oninput="onRes()"`; `f2-fres` → `onFRes();autoSetVigDesde()`; `f2-vigdesde` → `this.dataset.autoSet='0';calcVigencia()`; `f2-prorroga` → `onProrroga()`; `f2-vfin-hasta` → `onVfinHasta()`; `r-prov` → `sv('f1-prov', this.value); cacheField('f1-prov')`.
+- **Botones:** «+30d» / «+15d» bajo Prórroga (`aplicarProrroga(30|15)`); «Adjuntar Resolución» `#f2-doc-btn` → `adjuntarResolucionPDF()` (registra `onchange` en `#f2-doc-input` y lo abre; el JS cambia el texto del botón mientras sube); «Ver Resolución» `#f2-doc-view` (oculto hasta que hay enlace; `_renderDocLinkUI` le pone `display:inline-flex` y su `onclick`); «Extraer datos del documento» → `extraerDatosDocumento('f2')` (registra `onchange` en `#f2-extract-input`; resultado en `#f2-extract-result`); lápiz junto a Proveedor → `habilitarEdicionProveedor()` (quita `readonly`, fondo ámbar, muestra `#prov-edit-hint`). **No basta con llamar `.click()` en los `input type=file`: sin la función no se registra el `onchange`.**
+- **Opciones:** `f2-estado`: —, Sin Firma, Enviada a Firma Res. Ingreso, Vencida, Vigente · `f2-recibida`: —, Si, No · `f2-proceso`: Sin Res., Con Res. (sin opción vacía; AUTO).
+- **Estructura usada por el JS:** `showTab` busca `#stage-2 .tab` y `#stage-2 .tab-panel`; `.sec-h` es el ancla donde se insertan los avisos (`sus-e2`, `#ctx-etapa`); el aviso de sustitución se inserta tras `.sec-h`.
