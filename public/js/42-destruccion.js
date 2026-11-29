@@ -187,9 +187,11 @@ async function doSave(rows,isUpdate,res,nsol,eventoSAG) {
   // hoja (INSERT_ROWS sobre A1:append), así que no desplaza los índices de
   // las filas existentes que vamos a borrar más abajo.
   let toDelete=[];
-  let tabId=0;
+  let tabId=null;
+  let delSigs=[];      // firma de identidad de cada fila a borrar (se verifica antes del borrado)
+  let idCols=[];       // índices de columnas de identidad (Solicitud, Res., Fecha Res.)
   if(isUpdate) {
-    const allRows=await fetchAllRows(); // Always fresh read from Sheet for delete index calculation
+    const allRows=await fetchAllRowsStrict(); // Lectura fresca ESTRICTA: si falla, aborta sin tocar nada
     // Determine column indices from actual sheet header row (don't assume positions)
     const hdr = allRows[0]||[];
     const iRes  = hdr.indexOf('Res.');
@@ -225,15 +227,16 @@ async function doSave(rows,isUpdate,res,nsol,eventoSAG) {
       }
     });
     if(toDelete.length) {
-      // Get sheet ID (tab id, not spreadsheet id) — need it for batchUpdate
-      const sheetMeta = await fetch(`${BASE_URL}/${GS.sheetId}?fields=sheets.properties&key=${GS.apiKey}`);
-      const sheetMetaJson = await sheetMeta.json();
-      const detailSheet = (sheetMetaJson.sheets||[]).find(s=>s.properties?.title===SHEET_DETALLE);
-      tabId = detailSheet?.properties?.sheetId ?? 0;
+      // Get sheet ID (tab id, not spreadsheet id) — need it for batchUpdate.
+      // Falla si no existe la pestaña (antes caía a 0 = primera pestaña).
+      tabId = await getTabIdStrict(SHEET_DETALLE);
+      idCols = [iSol,iRes,iFRes];
+      const _sig = row => idCols.map(ix=> ix>=0 ? String(row?.[ix]||'').trim() : '').join('|');
+      delSigs = toDelete.map(i=>_sig(allRows[i]));
     }
   }
   // Append at true end of data — use CANONICAL_HEADERS for column order
-  let sheetHeaders = await getHeaders();
+  let sheetHeaders = (await fetchAllRowsStrict())[0]||[];
   // Nunca se reescribe la fila de encabezados completa: si no se pudo leer, se aborta el guardado.
   if(!sheetHeaders || sheetHeaders.length < 20) {
     throw new Error('No se pudo leer el encabezado de Detalle; guardado cancelado para proteger los datos.');
@@ -246,11 +249,12 @@ async function doSave(rows,isUpdate,res,nsol,eventoSAG) {
   const missingHeaders = CANONICAL_HEADERS.filter(h => !sheetHeaders.includes(h));
   if(missingHeaders.length) {
     const extendedHeaders = sheetHeaders.concat(missingHeaders);
-    await fetch(
+    const extResp = await sheetsFetch(
       `${BASE_URL}/${GS.sheetId}/values/${SHEET_DETALLE}!A1?valueInputOption=USER_ENTERED`,
       {method:'PUT',
        headers:{Authorization:`Bearer ${accessToken}`,'Content-Type':'application/json'},
        body:JSON.stringify({values:[extendedHeaders]})});
+    if(!extResp.ok) throw new Error(`No se pudo extender el encabezado de Detalle (${extResp.status}).`);
     sheetHeaders = extendedHeaders;
   }
   // Use sheetHeaders to write values in the actual Sheet column order (prevents misalignment
@@ -276,7 +280,7 @@ async function doSave(rows,isUpdate,res,nsol,eventoSAG) {
   // (token vencido, error de red, error de la API), la fila antigua queda
   // intacta en vez de perderse. Peor caso posible ahora: fila duplicada
   // (recuperable a mano), nunca pérdida de datos.
-  const appendResp = await fetch(
+  const appendResp = await sheetsFetch(
     `${BASE_URL}/${GS.sheetId}/values/${SHEET_DETALLE}!A1:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`,
     {method:'POST',
      headers:{Authorization:`Bearer ${accessToken}`,'Content-Type':'application/json'},
@@ -293,6 +297,7 @@ async function doSave(rows,isUpdate,res,nsol,eventoSAG) {
   // ── Paso 3: append confirmado — ahora sí se borra la fila antigua. Los
   // índices de toDelete siguen siendo válidos porque el append solo agregó
   // filas al final, sin desplazar las filas anteriores.
+  let _delWarn='';
   if(isUpdate && toDelete.length) {
     const sortedDesc = [...toDelete].sort((a,b)=>b-a);
     const deleteRequests = sortedDesc.map(rowIdx => ({
@@ -306,20 +311,31 @@ async function doSave(rows,isUpdate,res,nsol,eventoSAG) {
       }
     }));
     try {
-      const delResp = await fetch(`${BASE_URL}/${GS.sheetId}:batchUpdate`,
+      // Verificación previa: si otra persona (o el portal) insertó/borró filas desde que
+      // se calcularon los índices, las filas ya no son las mismas → NO borrar (peor caso:
+      // fila duplicada recuperable a mano, nunca borrar filas ajenas).
+      const _fresh = await fetchAllRowsStrict();
+      const _sigF = row => idCols.map(ix=> ix>=0 ? String(row?.[ix]||'').trim() : '').join('|');
+      const _ok = toDelete.every((ri,k)=> _fresh[ri] && _sigF(_fresh[ri])===delSigs[k]);
+      if(!_ok) {
+        _delWarn='Guardado OK, pero la hoja cambió mientras se guardaba: no se borró la fila anterior (queda duplicada, revisar manualmente).';
+      } else {
+      const delResp = await sheetsFetch(`${BASE_URL}/${GS.sheetId}:batchUpdate`,
         {method:'POST',
          headers:{Authorization:`Bearer ${accessToken}`,'Content-Type':'application/json'},
          body:JSON.stringify({requests:deleteRequests})});
       if(!delResp.ok) {
         const delErrTxt = await delResp.text();
-        setS(`Guardado OK, pero no se pudo limpiar la fila anterior (queda duplicada, revisar manualmente): ${delErrTxt.substring(0,150)}`,'warn');
+        _delWarn=`Guardado OK, pero no se pudo limpiar la fila anterior (queda duplicada, revisar manualmente): ${delErrTxt.substring(0,150)}`;
+      }
       }
     } catch(delErr) {
       // El guardado ya está a salvo (append confirmado); solo avisa del duplicado.
-      setS('Guardado OK, pero no se pudo limpiar la fila anterior (queda duplicada, revisar manualmente).','warn');
+      _delWarn='Guardado OK, pero no se pudo limpiar la fila anterior (queda duplicada, revisar manualmente).';
     }
   }
   setS(`Guardado correctamente (${rows.length} filas).`,'ok');
+  if(_delWarn) setS(_delWarn,'warn'); // antes este aviso se sobrescribía al instante
   // Update snapshot to match what was just saved — prevents false alarms on next save
   window._anRowsSnapshot = JSON.parse(JSON.stringify(anRows));
   clearDirty();
@@ -340,13 +356,74 @@ async function doSave(rows,isUpdate,res,nsol,eventoSAG) {
       const avEl=document.getElementById('est-aviso-0');
       if(avEl) { _lastLoadedRow['Fecha Aviso SPS Estadía']=avEl.value||''; }
     }
-  } catch(e){ console.warn('saveMaterial error:',e); }
+  } catch(e){
+    console.warn('saveMaterial error:',e);
+    setS('Detalle guardado, pero NO se pudo guardar Material (especies/variedades): '+(e&&e.message||e)+'. Vuelva a guardar.','warn');
+  }
   window._recargarTimer = setTimeout(()=>{ window._recargarTimer=null; recargar(); },1200);
 }
 
 async function fetchAllRows() {
   const r=await fetch(`${BASE_URL}/${GS.sheetId}/values/${SHEET_DETALLE}?key=${GS.apiKey}`);
   const d=await r.json(); return d.values||[];
+}
+
+// ── FASE 0 (robustez de datos) ──────────────────────────────────────────────
+// fetch con timeout y reintentos con backoff. Reintenta solo lo seguro:
+//  - 429 (la API rechazó la petición): cualquier método.
+//  - 5xx / error de red: solo GET y PUT (idempotentes). Un POST (append,
+//    batchUpdate) que no se sabe si se aplicó NO se reintenta para no duplicar.
+async function sheetsFetch(url, opts, cfg) {
+  opts = opts || {}; cfg = cfg || {};
+  const timeoutMs = cfg.timeout ?? 20000;
+  const maxRetries = cfg.retries ?? 2;
+  const method = (opts.method||'GET').toUpperCase();
+  const safeRetry = method==='GET' || method==='PUT';
+  const wait = ms => new Promise(res=>setTimeout(res,ms));
+  let lastErr;
+  for(let attempt=0; attempt<=maxRetries; attempt++) {
+    const ctl = new AbortController();
+    const timer = setTimeout(()=>ctl.abort(), timeoutMs);
+    try {
+      const r = await fetch(url, {...opts, signal: ctl.signal});
+      clearTimeout(timer);
+      const retryable = r.status===429 || (safeRetry && r.status>=500);
+      if(retryable && attempt<maxRetries) { await wait(800*Math.pow(2,attempt)); continue; }
+      return r;
+    } catch(e) {
+      clearTimeout(timer);
+      lastErr = e && e.name==='AbortError'
+        ? new Error('Tiempo de espera agotado ('+Math.round(timeoutMs/1000)+' s) al comunicarse con Google Sheets.')
+        : e;
+      if(!safeRetry || attempt>=maxRetries) throw lastErr;
+      await wait(800*Math.pow(2,attempt));
+    }
+  }
+  throw lastErr;
+}
+
+// Lectura ESTRICTA: lanza error si la API no responde 200 (429, 5xx, red caída).
+// Nunca devuelve [] por un error: [] significa solo "hoja realmente vacía".
+async function fetchSheetRowsStrict(sheet) {
+  const r = await sheetsFetch(`${BASE_URL}/${GS.sheetId}/values/${sheet}?key=${GS.apiKey}`);
+  if(!r.ok) {
+    const t = await r.text().catch(()=> '');
+    throw new Error(`No se pudo leer la hoja ${sheet} (${r.status}). No se modificó nada. ${t.substring(0,120)}`);
+  }
+  const d = await r.json();
+  return d.values||[];
+}
+function fetchAllRowsStrict() { return fetchSheetRowsStrict(SHEET_DETALLE); }
+
+// Obtiene el sheetId (id de pestaña) por nombre. Lanza error si no existe:
+// nunca usar un valor por defecto (0 = primera pestaña, borraría filas ajenas).
+async function getTabIdStrict(title) {
+  const r = await sheetsFetch(`${BASE_URL}/${GS.sheetId}?fields=sheets.properties&key=${GS.apiKey}`);
+  if(!r.ok) throw new Error(`No se pudo leer la estructura del libro (${r.status}). No se modificó nada.`);
+  const j = await r.json();
+  const tab = (j.sheets||[]).find(x=>x.properties?.title===title);
+  if(!tab) throw new Error(`No se encontró la pestaña "${title}". No se modificó nada.`);
+  return tab.properties.sheetId;
 }
 
 async function getHeaders() {
@@ -468,10 +545,17 @@ async function saveMaterial(nsol, imp, res) {
   ];
 
   // Read existing state BEFORE touching anything
-  const allMat = await fetchSheetRows(SHEET_MATERIAL);
+  // Lectura ESTRICTA: un error de red/cuota ya no se interpreta como "hoja vacía".
+  const allMat = await fetchSheetRowsStrict(SHEET_MATERIAL);
   const currentHeaders = allMat[0]||[];
 
-  // 1. Fix header row if needed
+  // 1. Fix header row if needed — solo si la hoja está vacía o su encabezado es un
+  // prefijo del esperado (migración: se agregan columnas al final). Nunca pisar un
+  // encabezado distinto.
+  const _hdrIsPrefix = currentHeaders.every((h,i)=>h===MAT_HEADERS[i]);
+  if(currentHeaders.length < MAT_HEADERS.length && !_hdrIsPrefix) {
+    throw new Error('El encabezado de la hoja Material no coincide con el esperado; no se modificó.');
+  }
   if(currentHeaders.length < MAT_HEADERS.length) {
     // La hoja puede tener menos COLUMNAS que encabezados (caso de la columna
     // nueva al final): hay que ampliar la grilla antes de escribir, o el PUT
@@ -487,26 +571,28 @@ async function saveMaterial(nsol, imp, res) {
            body:JSON.stringify({requests:[{appendDimension:{sheetId:matProp.sheetId, dimension:'COLUMNS', length:MAT_HEADERS.length-colsActuales}}]})});
       }
     } catch(e){ console.warn('No se pudo ampliar la grilla de Material:', e); }
-    await fetch(
+    const mhResp = await sheetsFetch(
       `${BASE_URL}/${GS.sheetId}/values/${SHEET_MATERIAL}!A1?valueInputOption=USER_ENTERED`,
       {method:'PUT',
        headers:{Authorization:`Bearer ${accessToken}`,'Content-Type':'application/json'},
        body:JSON.stringify({values:[MAT_HEADERS]})});
+    if(!mhResp.ok) throw new Error(`No se pudo actualizar el encabezado de Material (${mhResp.status}).`);
   }
 
   // 2. APPEND new rows FIRST — data safe before any delete
-  const matAppendResp = await fetch(
+  const matAppendResp = await sheetsFetch(
     `${BASE_URL}/${GS.sheetId}/values/${SHEET_MATERIAL}!A1:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`,
     {method:'POST',headers:{Authorization:`Bearer ${accessToken}`,'Content-Type':'application/json'},
      body:JSON.stringify({values:matRows})});
+  if(!matAppendResp.ok) {
+    const mt = await matAppendResp.text().catch(()=> '');
+    throw new Error(`Error guardando Material (${matAppendResp.status}): ${mt.substring(0,150)}`);
+  }
 
   // 3. Only delete old rows if append succeeded
-  if(matAppendResp.ok && allMat.length > 1) {
-    const sheetMeta = await fetch(`${BASE_URL}/${GS.sheetId}?fields=sheets.properties&key=${GS.apiKey}`);
-    const sheetMetaJson = await sheetMeta.json();
-    const matSheet = (sheetMetaJson.sheets||[]).find(s=>s.properties?.title===SHEET_MATERIAL);
-    const tabId = matSheet?.properties?.sheetId ?? null;
-    if(tabId !== null) {
+  if(allMat.length > 1) {
+    const tabId = await getTabIdStrict(SHEET_MATERIAL);
+    {
       const toDelete = [];
       allMat.slice(1).forEach((row,i) => {
         const rowRes = String(row[0]||'').trim();
@@ -518,9 +604,10 @@ async function saveMaterial(nsol, imp, res) {
         const reqs = [...toDelete].sort((a,b)=>b-a).map(idx=>({
           deleteDimension:{range:{sheetId:tabId,dimension:'ROWS',startIndex:idx,endIndex:idx+1}}
         }));
-        await fetch(`${BASE_URL}/${GS.sheetId}:batchUpdate`,
+        const matDelResp = await sheetsFetch(`${BASE_URL}/${GS.sheetId}:batchUpdate`,
           {method:'POST',headers:{Authorization:`Bearer ${accessToken}`,'Content-Type':'application/json'},
            body:JSON.stringify({requests:reqs})});
+        if(!matDelResp.ok) throw new Error(`Material guardado, pero no se pudo limpiar filas anteriores (${matDelResp.status}); pueden quedar duplicadas.`);
       }
     }
   }

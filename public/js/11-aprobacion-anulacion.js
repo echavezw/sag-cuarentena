@@ -216,10 +216,14 @@ async function _filaDetallePorSolicitud(nSol) {
 async function _escribirCeldaDetalle(rowIndex1, colNombre, valor) {
   const colLetter = await getColumnLetter(SHEET_DETALLE, colNombre);
   if(!colLetter) throw new Error('Columna no encontrada: '+colNombre);
-  await fetch(`${BASE_URL}/${GS.sheetId}/values/${SHEET_DETALLE}!${colLetter}${rowIndex1}?valueInputOption=USER_ENTERED`,
+  const wr = await sheetsFetch(`${BASE_URL}/${GS.sheetId}/values/${SHEET_DETALLE}!${colLetter}${rowIndex1}?valueInputOption=USER_ENTERED`,
     {method:'PUT',
      headers:{Authorization:`Bearer ${accessToken}`,'Content-Type':'application/json'},
      body:JSON.stringify({values:[[_cubOut(colNombre, valor)]]})});
+  if(!wr.ok) {
+    const wt = await wr.text().catch(()=> '');
+    throw new Error(`No se pudo escribir "${colNombre}" en la hoja (${wr.status}): ${wt.substring(0,120)}`);
+  }
 }
 
 // Registra en HistorialEventos el resultado del envío de un correo (no el

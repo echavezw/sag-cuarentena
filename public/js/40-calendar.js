@@ -290,6 +290,7 @@ async function guardarTodo() {
       try {
         await ensureToken();
         window._retriedAfter401 = false;
+        window._saving = false; // si no, el reintento responde "Guardado en curso" y no hace nada
         return guardarTodo(); // retry the whole save
       } catch(e2) {
         window._retriedAfter401 = false;
