@@ -1,0 +1,51 @@
+<!-- Etapa V · Cobro SPS / CORE · contenedor nuevo (rediseño v3). Sin estilos ni scripts. Ejemplos anónimos.
+     Ids y manejadores tomados de controles/etapa5_controles.md. Ver etapa5_cambios.md. -->
+<div class="stage v3-cob" id="stage-5">
+
+  <div class="sec-h v3-cob__head">
+    <div class="v3-cob__title">
+      <h1>Cobro SPS / CORE</h1>
+      <p>Cobro por análisis y por estadía en ECA</p>
+    </div>
+  </div>
+
+  <nav class="v3-cob__tabs" role="tablist">
+    <button type="button" class="tab v3-cob__tab active" role="tab" onclick="showTab(5,0)">Cobro Análisis</button>
+    <button type="button" class="tab v3-cob__tab" role="tab" onclick="showTab(5,1);renderEstimacionCobro()">Estimación Análisis</button>
+  </nav>
+
+  <!-- Pestaña 0 · Cobro Análisis -->
+  <div class="tab-panel active" id="t5-0">
+    <section class="v3-cob__card v3-cob__card--table">
+      <div class="v3-cob__tw">
+        <table class="tbl v3-cob__tbl" id="cobro-tbl">
+          <thead>
+            <tr id="cobro-thead-row">
+              <th data-cobro-col="chk" class="v3-cob__chk"></th>
+              <th data-cobro-col="mu">Muestreo</th>
+              <th data-cobro-col="plaga" class="v3-cob__l">Patógeno / plaga</th>
+              <th data-cobro-col="nan">N° An.</th>
+              <th data-cobro-col="sps">N° SPS</th>
+              <th data-cobro-col="aviso">Aviso</th>
+              <th data-cobro-col="core">N° CORE</th>
+              <th data-cobro-col="estado">Estado</th>
+            </tr>
+          </thead>
+          <tbody id="cobro-body"></tbody>
+        </table>
+      </div>
+    </section>
+    <div class="v3-cob__total" id="cobro-total"></div>
+  </div>
+
+  <!-- Pestaña 1 · Estimación Análisis -->
+  <div class="tab-panel" id="t5-1">
+    <div id="estimacion-cobro-body" class="v3-cob__estim"></div>
+  </div>
+
+  <footer class="v3-cob__nav stage-nav">
+    <button type="button" class="v3-cob__btn" onclick="goStage(4)">← IV. Análisis</button>
+    <span class="v3-cob__mono">5 / 7</span>
+    <button type="button" class="v3-cob__btn v3-cob__btn--primary" onclick="goStage(6)">VI. Recuento →</button>
+  </footer>
+</div>

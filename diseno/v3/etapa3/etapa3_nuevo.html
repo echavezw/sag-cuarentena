@@ -1,0 +1,134 @@
+<!-- Etapa III · Ingreso y Establecimiento ECA · contenedor nuevo (rediseño v3). Sin estilos ni scripts. Ejemplos anónimos.
+     Ids, tipos y manejadores tomados de controles/etapa3_controles.md. Ver etapa3_cambios.md (sección «Copiar del original»). -->
+<div class="stage v3-ing" id="stage-3">
+
+  <div class="sec-h v3-ing__head">
+    <div class="v3-ing__title">
+      <h1>Ingreso y Establecimiento ECA</h1>
+      <p>Recepción, establecimiento y verificación del material ingresado</p>
+    </div>
+  </div>
+
+  <div class="res-bar" id="res-bar-3" hidden>
+    <div class="rb-val" id="rb3-res"></div>
+    <div class="rb-txt" id="rb3-imp"></div>
+    <div class="rb-txt" id="rb3-sol"></div>
+  </div>
+
+  <nav class="v3-ing__tabs" role="tablist">
+    <button type="button" class="tab v3-ing__tab active" role="tab" onclick="showTab(3,0)">Verificación y Establecimiento del Material</button>
+    <button type="button" class="tab v3-ing__tab" role="tab" onclick="showTab(3,1);renderConsolidadoEspecies()">Consolidado por Especie</button>
+  </nav>
+
+  <!-- Pestaña 0 -->
+  <div class="tab-panel active" id="t3-0">
+
+    <div class="v3-ing__layout">
+      <section class="v3-ing__card">
+        <div class="v3-ing__card-hd"><h2>Datos de ingreso</h2><p>Recepción en la estación, cubículo y fechas del establecimiento.</p></div>
+        <div class="v3-ing__grid">
+          <label class="v3-ing__f v3-ing__f--3"><span>Fecha Ingreso ECA</span><input type="date" id="f3-fing" class="v3-ing__in" oninput="calcAnioIng()"></label>
+          <label class="v3-ing__f v3-ing__f--2"><span>Año Ingreso <em>auto</em></span><input type="text" id="f3-anio" class="v3-ing__in v3-ing__mono" readonly></label>
+          <label class="v3-ing__f v3-ing__f--2"><span>Cubículo</span><select id="f3-cub" class="v3-ing__in"><option value="">— Seleccionar —</option></select></label>
+          <label class="v3-ing__f v3-ing__f--2"><span>Cubículo 2 (opcional)</span><select id="f3-cub2" class="v3-ing__in"><option value="">—</option></select></label>
+          <label class="v3-ing__f v3-ing__f--3"><span>Estado</span>
+            <select id="f3-estado" class="v3-ing__in" onchange="onS3Estado()">
+              <option value="">—</option><option>Injertada</option><option>No Recibida</option><option>No Recibida/Destruida en Punto de Ingreso</option><option>Plantada</option><option>Recibida</option>
+            </select></label>
+
+          <label class="v3-ing__f v3-ing__f--3"><span>Fecha Injertación / Plantación</span><input type="date" id="f3-finj" class="v3-ing__in" oninput="calcLev()"></label>
+          <label class="v3-ing__f v3-ing__f--3"><span>Fecha Levantamiento Est. <em>calc</em></span><input type="date" id="f3-flev" class="v3-ing__in" readonly></label>
+          <label class="v3-ing__f v3-ing__f--3"><span>Fecha Brotación 1 <em>día 30–45</em></span><input type="date" id="f3-frc1" class="v3-ing__in" oninput="evaluarRecuento();markDirty()"></label>
+          <label class="v3-ing__f v3-ing__f--3"><span>Fecha Brotación 2 <em>antes del muestreo</em></span><input type="date" id="f3-frc2" class="v3-ing__in" oninput="evaluarRecuento();markDirty()"></label>
+
+          <label class="v3-ing__f v3-ing__f--2"><span>N° Plantas Estab.</span><input type="number" id="f3-nplan" class="v3-ing__in v3-ing__mono" min="0"></label>
+          <label class="v3-ing__f v3-ing__f--2"><span>N° Variedades</span><input type="number" id="f3-nvar" class="v3-ing__in v3-ing__mono" min="0"></label>
+          <label class="v3-ing__f v3-ing__f--4"><span>N° Res. Destrucción/Eliminación</span><input type="text" id="f3-resdestr" class="v3-ing__in v3-ing__mono" placeholder="ej. 300/2026" oninput="cacheField('f3-resdestr')"></label>
+          <label class="v3-ing__f v3-ing__f--4"><span>Fecha Res. Destrucción/Eliminación</span><input type="date" id="f3-fresdestr" class="v3-ing__in" oninput="cacheField('f3-fresdestr')"></label>
+        </div>
+        <input type="hidden" id="f3-aviso">
+      </section>
+
+      <aside class="v3-ing__aside" aria-label="Recuento y documentos">
+        <section class="v3-ing__card v3-ing__card--aside">
+          <div class="v3-ing__card-hd"><h2>Recuento de brotación</h2></div>
+          <div id="recuento-estado" class="v3-ing__recuento"></div>
+        </section>
+        <section class="v3-ing__card v3-ing__card--aside">
+          <div class="v3-ing__card-hd"><h2>Documentos</h2></div>
+          <div class="v3-ing__side-actions">
+            <button type="button" class="v3-ing__btn" onclick="generarActaRecepcion()">Acta Recepción</button>
+            <button type="button" class="v3-ing__btn" onclick="generarActaInjertacion()">Acta Injertación</button>
+            <button type="button" class="v3-ing__btn" onclick="generarFichaCPE()">Ficha CPE</button>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <section class="v3-ing__card v3-ing__card--table">
+      <div class="v3-ing__card-hd v3-ing__tablehd">
+        <div><h2>Verificación y Establecimiento del Material</h2><p>Verifique el material recibido y registre las plantas establecidas y brotadas.</p></div>
+        <button type="button" class="v3-ing__btn v3-ing__btn--primary" onclick="addVerifRow()">+ Agregar fila</button>
+      </div>
+
+      <div class="vb-tb v3-ing__tb" id="vb-tb">
+        <input type="search" id="vb-q" class="v3-ing__in v3-ing__search" placeholder="Buscar variedad o especie…" autocomplete="off" oninput="_vbFiltrar()" onkeydown="_vbFiltrar();_vbIrPrimera();event.preventDefault()">
+        <span class="vb-seg v3-ing__seg" id="vb-seg">
+          <button type="button" onclick="_vbOrdenar('m')">Hoja de terreno / TDM (M)</button>
+          <button type="button" onclick="_vbOrdenar('alfa')">Alfabético</button>
+          <button type="button" onclick="_vbOrdenar('orig')">Original</button>
+        </span>
+        <span class="vb-cnt v3-ing__cnt" id="vb-cnt"></span>
+        <span class="v3-ing__sp"></span>
+        <button type="button" class="v3-ing__btn v3-ing__btn--sm" onclick="_vbPegarAyuda()">Pegar columna</button>
+        <button type="button" class="v3-ing__btn v3-ing__btn--sm" onclick="_vbAtajos()">Atajos</button>
+      </div>
+
+      <div class="vmue-res v3-ing__mue" id="vmue-resumen"></div>
+
+      <div class="v3-ing__tw">
+        <table class="tbl v3-ing__tbl" id="verif-tbl">
+          <thead>
+            <tr>
+              <th rowspan="2" class="v3-ing__c"><span id="ok-all-icon" title="Marcar todos" onclick="toggleAllVerifChecks()">✓</span> todos</th>
+              <th rowspan="2" class="v3-ing__c">M</th>
+              <th rowspan="2">Especie / Híbrido</th>
+              <th rowspan="2">Variedad(es)</th>
+              <th rowspan="2">Tipo Material</th>
+              <th colspan="2" class="v3-ing__g">Verificación del Material Recibido</th>
+              <th colspan="4" class="v3-ing__g v3-ing__g--est">Establecimiento del Material</th>
+              <th rowspan="2">Muestreo</th>
+              <th rowspan="2" class="v3-ing__l">Observaciones</th>
+              <th rowspan="2"></th>
+            </tr>
+            <tr>
+              <th class="v3-ing__c">Cant. Decl.</th>
+              <th class="v3-ing__c">Cant. Real</th>
+              <th class="v3-ing__c v3-ing__est">N° Plantas Establ. <button type="button" class="v3-ing__lnk">↓ Llenar</button></th>
+              <th class="v3-ing__c v3-ing__est" title="Brotación 1: día 30–45">Brotadas R1 <span class="v3-ing__sub">día 30–45</span>
+                <button type="button" class="v3-ing__lnk o" onclick="_vbIgualEstab('vbr1')">= Establ.</button>
+                <button type="button" class="v3-ing__lnk" onclick="_vbLlenarAbrir('vbr1',this)">↓ Llenar</button></th>
+              <th class="v3-ing__c v3-ing__est" title="Brotación 2: antes de la primera toma de muestra">Brotadas R2 <span class="v3-ing__sub">antes del muestreo</span>
+                <button type="button" class="v3-ing__lnk o" onclick="_vbIgualCol('vbr2','vbr1')">= R1</button>
+                <button type="button" class="v3-ing__lnk" onclick="_vbLlenarAbrir('vbr2',this)">↓ Llenar</button></th>
+              <th class="v3-ing__c v3-ing__est" title="Valor vigente: R2 si existe; si no, R1">N° Plantas Brotadas <span class="v3-ing__sub">vigente</span>
+                <button type="button" class="v3-ing__lnk" onclick="_vbLlenarAbrir('vbrot',this)">↓ Llenar</button></th>
+            </tr>
+          </thead>
+          <tbody id="verif-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- Pestaña 1 -->
+  <div class="tab-panel" id="t3-1">
+    <div id="esp-consolidado"></div>
+  </div>
+
+  <footer class="v3-ing__nav stage-nav">
+    <button type="button" class="v3-ing__btn" onclick="goStage(2)">← II. Resolución</button>
+    <span class="v3-ing__mono">3 / 7</span>
+    <button type="button" class="v3-ing__btn v3-ing__btn--primary" onclick="goStage(4)">IV. Análisis →</button>
+  </footer>
+</div>

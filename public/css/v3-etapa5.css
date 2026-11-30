@@ -1,0 +1,88 @@
+/* Etapa V · Cobro SPS / CORE · estilos nuevos (rediseño v3). Prefijo .v3-cob en todos los selectores.
+   No redefine .card, .btn, .tbl ni otras globales. Los elementos que genera el JS (filas, insignias, tarjetas de estimación)
+   se estilan SOLO dentro de .v3-cob #cobro-body / #estimacion-cobro-body. Variables: ver etapa5_cambios.md. */
+
+/* BASE acotada a la pantalla (prefijo .v3-cob) */
+.v3-cob{
+  --v3-blue:#005691; --v3-blue2:#006cb8; --v3-blue-s:#EAF3FA;
+  --v3-red:#c9302c; --v3-red-s:#FDEDED; --v3-amb:#b45309; --v3-amb-s:#FEF4E6; --v3-ok:#15803d; --v3-ok-s:#E9F6EE;
+  --v3-line:var(--g200,#E2E8F0); --v3-soft:var(--g50,#F8FAFC); --v3-mute:var(--g600,#475569); --v3-faint:var(--g400,#94A3B8);
+  --v3-ink:var(--ink,#0F172A); --v3-r:10px; --v3-rs:6px; color:var(--v3-ink);
+}
+.v3-cob *,.v3-cob *::before,.v3-cob *::after{box-sizing:border-box}
+.v3-cob h1,.v3-cob h2,.v3-cob p,.v3-cob dl,.v3-cob dd{margin:0}
+.v3-cob .sec-h{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 16px;padding:0;border:0;background:none}
+.v3-cob .v3-cob__title h1{font-size:20px;font-weight:600;line-height:1.25;letter-spacing:-.1px}
+.v3-cob .v3-cob__title p{font-size:13px;color:var(--v3-mute);margin-top:2px}
+.v3-cob .v3-cob__btn{height:34px;padding:0 14px;border:1px solid #CBD5E1;border-radius:var(--v3-rs);background:#fff;color:var(--v3-ink);font:inherit;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap}
+.v3-cob .v3-cob__btn:hover:not(:disabled){background:var(--v3-soft);border-color:var(--v3-faint)}
+.v3-cob .v3-cob__btn:focus-visible,.v3-cob .v3-cob__tab:focus-visible{outline:2px solid var(--v3-blue2);outline-offset:2px}
+.v3-cob .v3-cob__btn:disabled{opacity:.5;cursor:not-allowed}
+.v3-cob .v3-cob__btn--primary{background:var(--v3-blue);border-color:var(--v3-blue);color:#fff}
+.v3-cob .v3-cob__btn--primary:hover:not(:disabled){background:var(--v3-blue2);border-color:var(--v3-blue2)}
+.v3-cob .v3-cob__btn--sm{height:28px;padding:0 10px;font-size:12px}
+.v3-cob .v3-cob__tabs{display:flex;gap:4px;border-bottom:1px solid var(--v3-line);margin-bottom:18px;overflow-x:auto}
+.v3-cob .v3-cob__tab{border:0;background:none;padding:10px 14px;font:inherit;font-size:13px;font-weight:500;color:var(--v3-mute);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.v3-cob .v3-cob__tab:hover{color:var(--v3-ink)}
+.v3-cob .v3-cob__tab.active{color:var(--v3-blue);border-bottom-color:var(--v3-blue)}
+.v3-cob .v3-cob__card{background:#fff;border:1px solid var(--v3-line);border-radius:var(--v3-r);padding:18px 20px}
+.v3-cob .v3-cob__card-hd{margin-bottom:16px}
+.v3-cob .v3-cob__card-hd h2{font-size:14px;font-weight:600}
+.v3-cob .v3-cob__card-hd p{font-size:12px;color:var(--v3-mute);margin-top:3px}
+.v3-cob .v3-cob__nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:22px;padding-top:16px;border-top:1px solid var(--v3-line);font-size:12px;color:var(--v3-mute)}
+.v3-cob .v3-cob__mono{font-family:var(--mono,'IBM Plex Mono',monospace);font-variant-numeric:tabular-nums}
+
+/* Tabla de cobro */
+.v3-cob .v3-cob__card--table{padding:0;overflow:hidden}
+.v3-cob .v3-cob__tw{overflow:auto}
+.v3-cob .v3-cob__tbl{width:100%;min-width:900px;border-collapse:collapse}
+.v3-cob .v3-cob__tbl th{font-size:11px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;color:var(--v3-mute);background:var(--v3-soft);padding:10px 10px;border-bottom:1px solid var(--v3-line);text-align:center;white-space:nowrap}
+.v3-cob .v3-cob__tbl th.v3-cob__l{text-align:left}
+.v3-cob .v3-cob__tbl th.v3-cob__chk{width:36px}
+.v3-cob #cobro-body td{padding:6px 8px;border-bottom:1px solid var(--g100,#F1F5F9);vertical-align:middle}
+/* Fila de grupo (por tipo de análisis) y fila de total: las genera el JS con colspan */
+.v3-cob #cobro-body td[colspan="8"]{background:var(--v3-soft);font-size:12px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;color:var(--v3-ink);padding:9px 10px;border-top:1px solid var(--v3-line)}
+.v3-cob #cobro-body td[id^="cobro-total-nan-"]{font-family:var(--mono,'IBM Plex Mono',monospace);font-weight:600}
+.v3-cob #cobro-body tr:last-child td{border-bottom:0}
+/* Celdas */
+.v3-cob #cobro-body .cb-mu{font-family:var(--mono,'IBM Plex Mono',monospace);font-size:12px;color:var(--v3-mute);white-space:nowrap;text-align:center}
+.v3-cob #cobro-body .cb-mu-n{color:var(--v3-blue);font-weight:600}
+.v3-cob #cobro-body .cb-pat{font-size:13px;min-width:180px}
+.v3-cob #cobro-body .cb-nan{width:54px;height:30px;text-align:center;font-family:var(--mono,'IBM Plex Mono',monospace);font-size:13px;border:1px solid transparent;border-radius:var(--v3-rs);background:transparent}
+.v3-cob #cobro-body .cb-in{height:30px;min-width:96px;padding:0 8px;border:1px solid #CBD5E1;border-radius:var(--v3-rs);background:#fff;font:inherit;font-family:var(--mono,'IBM Plex Mono',monospace);font-size:12px;color:var(--v3-ink);text-align:center}
+.v3-cob #cobro-body .cb-nan:hover,.v3-cob #cobro-body .cb-nan:focus,.v3-cob #cobro-body .cb-in:focus{outline:none;border-color:var(--v3-blue2);box-shadow:0 0 0 3px rgba(0,108,184,.14);background:#fff}
+.v3-cob #cobro-body .cb-na{height:26px;margin-left:4px;padding:0 8px;border:1px solid var(--v3-line);border-radius:var(--v3-rs);background:#fff;color:var(--v3-mute);font:inherit;font-size:11px;font-weight:500;cursor:pointer}
+.v3-cob #cobro-body .cb-na:hover{background:var(--v3-soft);border-color:var(--v3-faint)}
+.v3-cob #cobro-body .cb-av{display:inline-flex;align-items:center;gap:8px}
+.v3-cob #cobro-body .cb-mail{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid var(--v3-line);border-radius:var(--v3-rs);background:#fff;color:var(--v3-blue2);cursor:pointer}
+.v3-cob #cobro-body .cb-mail:hover{background:var(--v3-blue-s)}
+.v3-cob #cobro-body .ic{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* Insignias de estado (sustituyen los colores globales solo dentro de esta pantalla) */
+.v3-cob #cobro-body .badge{display:inline-block;padding:2px 8px;border-radius:var(--v3-rs);font-size:12px;font-weight:500;white-space:nowrap}
+.v3-cob #cobro-body .badge-ok{background:#EAF3DE;color:#27500A}
+.v3-cob #cobro-body .badge-warn{background:#FAEEDA;color:#854F0B}
+.v3-cob #cobro-body .badge-err{background:#FCEBEB;color:#791F1F}
+.v3-cob .v3-cob__total{margin-top:10px;font-size:13px;color:var(--v3-mute);text-align:right}
+.v3-cob .v3-cob__total:empty{display:none}
+
+/* Pestaña Estimación (la genera renderEstimacionCobro con estilos en línea) */
+.v3-cob .v3-cob__estim{display:grid;gap:16px}
+.v3-cob #estimacion-cobro-body table{width:100%;border-collapse:collapse}
+.v3-cob #estimacion-cobro-body th{text-align:left;font-size:11px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;color:var(--v3-mute);background:var(--v3-soft);border-bottom:1px solid var(--v3-line);padding:8px 10px}
+.v3-cob #estimacion-cobro-body th:nth-child(n+3){text-align:center}
+.v3-cob #estimacion-cobro-body td{border-bottom:1px solid var(--g100,#F1F5F9);padding:6px 10px}
+.v3-cob #estimacion-cobro-body .estim-chk-icon{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border:1.5px solid #CBD5E1;border-radius:6px;background:#fff;color:transparent;font-size:12px;cursor:pointer}
+.v3-cob #estimacion-cobro-body .estim-chk-icon.on,.v3-cob #estimacion-cobro-body .estim-chk-icon.checked{background:var(--v3-blue);border-color:var(--v3-blue);color:#fff}
+.v3-cob #estim-grand-total{font-family:var(--mono,'IBM Plex Mono',monospace)}
+
+/* Responsive: oficina ≥1100 px; iPad 768–1099 px; la tabla de cobro hace scroll horizontal dentro de su tarjeta (mínimo 900 px) */
+@media (max-width:899px){
+  .v3-cob .v3-cob__total{text-align:left}
+}
+
+/* ── Integración (Claude Code): conserva el redimensionado de columnas y los textos de ayuda ── */
+.v3-cob .v3-cob__tbl{table-layout:fixed;width:100%}
+.v3-cob .v3-cob__tbl th{position:relative}
+.v3-cob .v3-cob__note{font-size:12px;color:var(--v3-mute);margin:0 0 12px}
+.v3-cob .cobro-col-resize{width:8px;background:transparent}
+.v3-cob .cobro-col-resize:hover{background:rgba(0,108,184,.25)}
