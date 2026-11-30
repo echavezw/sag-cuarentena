@@ -1,0 +1,102 @@
+/* Etapa IV · Análisis · estilos nuevos (rediseño v3). Prefijo .v3-ana en todos los selectores.
+   La barra, el encabezado y las filas de la tabla los genera el JS en #an-body-N (renderAnTable / makeAnRow): se estilan solo
+   dentro de .v3-ana .tab-body. No redefine .card, .btn, .tbl ni .dd globalmente. Variables: ver etapa4_cambios.md. */
+
+/* BASE acotada a la pantalla (prefijo .v3-ana) */
+.v3-ana{
+  --v3-blue:#005691; --v3-blue2:#006cb8; --v3-blue-s:#EAF3FA;
+  --v3-red:#c9302c; --v3-red-s:#FDEDED; --v3-amb:#b45309; --v3-amb-s:#FEF4E6; --v3-ok:#15803d; --v3-ok-s:#E9F6EE;
+  --v3-line:var(--g200,#E2E8F0); --v3-soft:var(--g50,#F8FAFC); --v3-mute:var(--g600,#475569); --v3-faint:var(--g400,#94A3B8);
+  --v3-ink:var(--ink,#0F172A); --v3-r:10px; --v3-rs:6px; color:var(--v3-ink);
+}
+.v3-ana *,.v3-ana *::before,.v3-ana *::after{box-sizing:border-box}
+.v3-ana h1,.v3-ana h2,.v3-ana p,.v3-ana dl,.v3-ana dd{margin:0}
+.v3-ana .sec-h{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 16px;padding:0;border:0;background:none}
+.v3-ana .v3-ana__title h1{font-size:20px;font-weight:600;line-height:1.25;letter-spacing:-.1px}
+.v3-ana .v3-ana__title p{font-size:13px;color:var(--v3-mute);margin-top:2px}
+.v3-ana .v3-ana__btn{height:34px;padding:0 14px;border:1px solid #CBD5E1;border-radius:var(--v3-rs);background:#fff;color:var(--v3-ink);font:inherit;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap}
+.v3-ana .v3-ana__btn:hover:not(:disabled){background:var(--v3-soft);border-color:var(--v3-faint)}
+.v3-ana .v3-ana__btn:focus-visible,.v3-ana .v3-ana__tab:focus-visible{outline:2px solid var(--v3-blue2);outline-offset:2px}
+.v3-ana .v3-ana__btn:disabled{opacity:.5;cursor:not-allowed}
+.v3-ana .v3-ana__btn--primary{background:var(--v3-blue);border-color:var(--v3-blue);color:#fff}
+.v3-ana .v3-ana__btn--primary:hover:not(:disabled){background:var(--v3-blue2);border-color:var(--v3-blue2)}
+.v3-ana .v3-ana__btn--sm{height:28px;padding:0 10px;font-size:12px}
+.v3-ana .v3-ana__tabs{display:flex;gap:4px;border-bottom:1px solid var(--v3-line);margin-bottom:18px;overflow-x:auto}
+.v3-ana .v3-ana__tab{border:0;background:none;padding:10px 14px;font:inherit;font-size:13px;font-weight:500;color:var(--v3-mute);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.v3-ana .v3-ana__tab:hover{color:var(--v3-ink)}
+.v3-ana .v3-ana__tab.active{color:var(--v3-blue);border-bottom-color:var(--v3-blue)}
+.v3-ana .v3-ana__card{background:#fff;border:1px solid var(--v3-line);border-radius:var(--v3-r);padding:18px 20px}
+.v3-ana .v3-ana__card-hd{margin-bottom:16px}
+.v3-ana .v3-ana__card-hd h2{font-size:14px;font-weight:600}
+.v3-ana .v3-ana__card-hd p{font-size:12px;color:var(--v3-mute);margin-top:3px}
+.v3-ana .v3-ana__nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:22px;padding-top:16px;border-top:1px solid var(--v3-line);font-size:12px;color:var(--v3-mute)}
+.v3-ana .v3-ana__mono{font-family:var(--mono,'IBM Plex Mono',monospace);font-variant-numeric:tabular-nums}
+
+/* Cabecera con acciones */
+.v3-ana .v3-ana__actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.v3-ana .ic{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.v3-ana .v3-ana__btn{display:inline-flex;align-items:center;gap:6px}
+.v3-ana .v3-ana__badge{font-size:12px;font-weight:500;padding:3px 9px;border-radius:var(--v3-rs);background:var(--v3-blue-s);color:var(--v3-blue)}
+/* Menú «Muestreo»: solo aspecto; la visibilidad y la posición siguen siendo las de .dd / .dd-menu globales */
+.v3-ana .v3-ana__menu{background:#fff;border:1px solid var(--v3-line);border-radius:var(--v3-r);box-shadow:0 8px 24px rgba(15,23,42,.10);padding:6px;min-width:260px}
+.v3-ana .v3-ana__menu button,.v3-ana .tab-body .dd-menu button{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border:0;border-radius:var(--v3-rs);background:none;font:inherit;font-size:13px;color:var(--v3-ink);text-align:left;cursor:pointer}
+.v3-ana .v3-ana__menu button:hover,.v3-ana .tab-body .dd-menu button:hover{background:var(--v3-soft)}
+.v3-ana .v3-ana__menu hr,.v3-ana .tab-body .dd-menu hr{border:0;border-top:1px solid var(--v3-line);margin:4px 0}
+.v3-ana .tab-body .dd-menu{background:#fff;border:1px solid var(--v3-line);border-radius:var(--v3-r);box-shadow:0 8px 24px rgba(15,23,42,.10);padding:6px;min-width:190px}
+.v3-ana .tab-body .dd-menu button.danger{color:var(--v3-red)}
+.v3-ana .tab-body .dd-menu button.danger:hover{background:var(--v3-red-s)}
+
+/* Bitácora de condiciones ambientales (plegable) */
+.v3-ana .v3-ana__bit{margin-bottom:14px;background:#fff;border:1px solid var(--v3-line);border-radius:var(--v3-r)}
+.v3-ana .v3-ana__bit-hd{display:flex;align-items:center;gap:8px;padding:10px 14px;cursor:pointer;user-select:none}
+.v3-ana .v3-ana__bit-hd:hover{background:var(--v3-soft);border-radius:var(--v3-r)}
+.v3-ana .v3-ana__bit-ic{font-size:12px;color:var(--v3-faint);transition:transform .15s}
+.v3-ana .v3-ana__bit-t{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--v3-ink)}
+.v3-ana .v3-ana__bit-n{font-size:12px;color:var(--v3-faint)}
+.v3-ana .v3-ana__bit-body{margin:0 14px 12px;border:1px solid var(--v3-line);border-radius:var(--v3-rs);overflow:auto;max-height:260px}
+.v3-ana .v3-ana__bit-tbl{width:100%;border-collapse:collapse}
+.v3-ana .v3-ana__bit-tbl th{font-size:11px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;color:var(--v3-mute);background:var(--v3-soft);padding:8px 10px;border-bottom:1px solid var(--v3-line);text-align:left;position:sticky;top:0}
+.v3-ana .v3-ana__bit-tbl td{padding:7px 10px;border-bottom:1px solid var(--g100,#F1F5F9);font-size:12px}
+.v3-ana .v3-ana__bit-empty{text-align:center;color:var(--v3-faint);padding:12px !important}
+
+/* Pestañas de tipo de análisis (el JS puede agregar contadores dentro del botón) */
+.v3-ana .v3-ana__tabs{display:flex;gap:4px;border-bottom:1px solid var(--v3-line);margin-bottom:16px;overflow-x:auto}
+.v3-ana .v3-ana__tab{border:0;background:none;padding:10px 14px;font:inherit;font-size:13px;font-weight:500;color:var(--v3-mute);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.v3-ana .v3-ana__tab:hover{color:var(--v3-ink)}
+.v3-ana .v3-ana__tab.active{color:var(--v3-blue);border-bottom-color:var(--v3-blue)}
+.v3-ana .v3-ana__tab *{font-weight:400}
+
+/* Banner de complementarios (lo rellena _complBanner) */
+.v3-ana .v3-ana__compl{margin:0 0 14px}
+
+/* ── Contenido que genera el JS en cada pestaña (#an-body-N) ── */
+.v3-ana .tab-body{min-width:0}
+/* Barra superior: texto a la izquierda, botones a la derecha (estilos en línea del JS se mantienen) */
+.v3-ana .tab-body .btn{height:30px;padding:0 12px;border:1px solid #CBD5E1;border-radius:var(--v3-rs);background:#fff;color:var(--v3-ink);font:inherit;font-size:12px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.v3-ana .tab-body .btn:hover{background:var(--v3-soft);border-color:var(--v3-faint)}
+.v3-ana .tab-body .dd{position:relative;display:inline-block}
+/* Tabla */
+.v3-ana .tab-body .tbl-wrap{background:#fff;border:1px solid var(--v3-line);border-radius:var(--v3-r);overflow:auto}
+.v3-ana .tab-body .tbl{width:100%;border-collapse:collapse}
+.v3-ana .tab-body .tbl th{font-size:11px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;color:var(--v3-mute);background:var(--v3-soft);padding:9px 6px;border-bottom:1px solid var(--v3-line);white-space:nowrap}
+.v3-ana .tab-body .tbl td{padding:4px 6px;border-bottom:1px solid var(--g100,#F1F5F9);vertical-align:middle}
+.v3-ana .tab-body .tbl tbody tr:last-child td{border-bottom:0}
+.v3-ana .tab-body .tbl tbody tr:hover td{background-color:rgba(248,250,252,.9)}
+.v3-ana .tab-body .tbl input:not([type=checkbox]):not([type=hidden]),.v3-ana .tab-body .tbl select{height:30px;padding:0 6px;border:1px solid transparent;border-radius:var(--v3-rs);background-color:transparent;font:inherit;font-size:12px;color:var(--v3-ink)}
+.v3-ana .tab-body .tbl input:not([type=checkbox]):not([type=hidden]):hover,.v3-ana .tab-body .tbl select:hover{border-color:var(--v3-line)}
+.v3-ana .tab-body .tbl input:not([type=checkbox]):not([type=hidden]):focus,.v3-ana .tab-body .tbl select:focus{outline:none;border-color:var(--v3-blue2);box-shadow:0 0 0 3px rgba(0,108,184,.14);background-color:#fff}
+.v3-ana .tab-body .tbl select{padding:0 2px;min-width:88px}
+.v3-ana .tab-body .tbl input[type=date]{font-family:var(--mono,'IBM Plex Mono',monospace);font-size:11.5px}
+/* Casilla «marcar todas» del encabezado: el JS la dibuja con borde blanco (pensado para encabezado oscuro) */
+.v3-ana .tab-body .tbl th [id^="an-all-icon-"]{border-color:var(--v3-faint) !important}
+.v3-ana .tab-body .tbl .an-row-chk,.v3-ana .tab-body .tbl input[type=checkbox]{accent-color:var(--v3-blue)}
+/* Resumen en línea bajo la tabla */
+.v3-ana .tab-body [id^="an-rs-"]{margin-top:10px;font-size:12px;color:var(--v3-mute)}
+.v3-ana .tab-body [id^="an-rs-"]:empty{display:none}
+
+/* Responsive: la tabla de análisis hace scroll horizontal dentro de .tbl-wrap (≈1300 px de ancho útil);
+   oficina y iPad usan el mismo diseño de una columna */
+@media (max-width:899px){
+  .v3-ana .v3-ana__actions{width:100%}
+  .v3-ana .v3-ana__menu{min-width:220px}
+}

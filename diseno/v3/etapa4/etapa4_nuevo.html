@@ -1,0 +1,81 @@
+<!-- Etapa IV · Análisis · contenedor nuevo (rediseño v3). Sin estilos ni scripts en línea, salvo los 4 «display:none» de estado inicial
+     que el JS lee o cambia (ver etapa4_cambios.md §1). Atributos copiados literal de controles/etapa4_controles.md v2 (index_v2.html:1088-1163).
+     Textos que no estaban en el inventario: marcados «COPIAR» (ver etapa4_cambios.md §9). La tabla, su barra y su encabezado los pinta el JS en #an-body-N. -->
+<div class="stage v3-ana" id="stage-4">
+
+  <div class="sec-h v3-ana__head">
+    <div class="v3-ana__title">
+      <h1><!-- COPIAR título original (.sec-t, index_v2.html:1092) --></h1>
+      <p><!-- COPIAR subtítulo original (.sec-s, index_v2.html:1093) --></p>
+    </div>
+    <div class="v3-ana__actions">
+      <button class="v3-ana__btn v3-ana__btn--primary" onclick="autoCargarAnalisis()">Auto-cargar plagas</button>
+      <div class="dd v3-ana__dd">
+        <button type="button" class="v3-ana__btn" aria-haspopup="menu" aria-expanded="false" onclick="ddToggle(this,event)">Muestreo<svg class="ic" aria-hidden="true"><use href="#i-chev-d"/></svg></button>
+        <div class="dd-menu v3-ana__menu" role="menu">
+          <button type="button" role="menuitem" onclick="ddClose();sugerirFechasMuestreo()" title="Calcula y completa fechas estimadas de muestreo vacías según lógica estacional">Sugerir fechas de muestreo</button>
+          <button type="button" role="menuitem" onclick="ddClose();abrirHojaTerrenoRegistro()" title="Hoja de terreno solo de esta resolución: tabla de variedades por N° M y resumen SISVEG / SPS de cada fecha de muestreo"><svg class="ic" aria-hidden="true"><use href="#i-printer"/></svg>Hoja de terreno de esta resolución</button>
+          <button type="button" role="menuitem" onclick="ddClose();abrirEtiquetasMuestreoEtapa4()" title="Etiquetas para las bolsas de muestra, antes de tener folio y correlativo">Etiquetas de muestreo</button>
+          <button type="button" role="menuitem" onclick="ddClose();abrirMuestrasTomadas()" title="Marcar qué muestras (N° M) se tomaron">Marcar muestras tomadas</button>
+          <button type="button" role="menuitem" onclick="ddClose();abrirPostergarMuestreo()" title="Reprogramar un muestreo (p.ej. brotación insuficiente); corre en cascada FEM y CCAA de los análisis siguientes">Postergar muestreo</button>
+          <button type="button" role="menuitem" onclick="ddClose();abrirComplementario()" title="Registrar variedades que quedaron sin muestrear: crea análisis complementarios con sus propias fechas de cambio de condiciones (CCAA) y muestreo (TDM)">Registrar variedades sin muestrear</button>
+          <button type="button" role="menuitem" onclick="ddClose();abrirResumenSisveg()" title="Muestras, plagas y análisis por tipo y especie, con totales, para SISVEG y la SPS">Resumen SISVEG / SPS</button>
+          <button type="button" role="menuitem" onclick="ddClose();abrirPlagasPorVariedad()" title="Cuadro de qué plagas se analizan en cada variedad, según brotación; filtro por análisis, impresión y Excel">Plagas por variedad</button>
+          <hr>
+          <button type="button" role="menuitem" onclick="ddClose();abrirFichaTdm()" title="Ficha para archivo en papel: plagas a analizar, muestreos con folio y correlativos SISVEG, fechas de ingreso e injertación"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>Ficha bitácora TDM (Word / PDF)</button>
+        </div>
+      </div>
+      <button class="v3-ana__btn" onclick="abrirModalCondiciones(document.getElementById('f1-nsol')?.value||'')" title="Solicitar cambio de condiciones ambientales para esta solicitud"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Cambio Condiciones</button>
+      <span id="cond-badge-ficha" class="badge badge-gd v3-ana__badge" style="display:none"></span>
+    </div>
+  </div>
+
+  <!-- Bitácora de condiciones ambientales (plegable) -->
+  <div id="cond-bitacora-wrap" class="v3-ana__bit">
+    <div class="v3-ana__bit-hd" onclick="_toggleBitacoraCondiciones()">
+      <span id="cond-bit-toggle-icon" class="v3-ana__bit-ic"><!-- COPIAR carácter original del ícono (index_v2.html:1118) --></span>
+      <span class="v3-ana__bit-t"><svg class="ic" aria-hidden="true"><use href="#i-thermo"/></svg><!-- COPIAR texto original (index_v2.html:1119) --></span>
+      <span id="cond-bit-count" class="v3-ana__bit-n"></span>
+    </div>
+    <div id="cond-bitacora-body" class="v3-ana__bit-body" style="display:none">
+      <table class="tbl v3-ana__bit-tbl">
+        <thead><tr><!-- COPIAR los 6 <th> originales (index_v2.html:1124-1126) --></tr></thead>
+        <tbody id="cond-bitacora-tbody"><tr><td colspan="6" class="v3-ana__bit-empty"><!-- COPIAR texto original de la fila vacía (index_v2.html:1127) --></td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="tabs v3-ana__tabs" id="tabs-4">
+    <button class="tab v3-ana__tab active" onclick="showTab(4,0)">Virológico</button>
+    <button class="tab v3-ana__tab" onclick="showTab(4,1)">Micológico</button>
+    <button class="tab v3-ana__tab" onclick="showTab(4,2)">Bacteriológico</button>
+    <button class="tab v3-ana__tab" onclick="showTab(4,3)">Fitoplasma</button>
+    <button class="tab v3-ana__tab" onclick="showTab(4,4)">Entomológico</button>
+    <button class="tab v3-ana__tab" onclick="showTab(4,5)">Nematológico</button>
+  </div>
+
+  <div id="res-bar-4" class="res-bar" style="display:none">
+    <div class="rb-lbl"><!-- COPIAR texto original (index_v2.html:1141) --></div>
+    <div class="rb-val" id="rb4-res"></div>
+    <div class="rb-sep"></div>
+    <div class="rb-lbl"><!-- COPIAR texto original (index_v2.html:1143) --></div>
+    <div class="rb-txt" id="rb4-imp"></div>
+  </div>
+
+  <div id="compl-banner" class="v3-ana__compl" style="display:none"></div>
+
+  <div id="an-tabs-wrap">
+    <div class="tab-panel active" id="t4-0"><div class="tab-body" id="an-body-0"></div></div>
+    <div class="tab-panel" id="t4-1"><div class="tab-body" id="an-body-1"></div></div>
+    <div class="tab-panel" id="t4-2"><div class="tab-body" id="an-body-2"></div></div>
+    <div class="tab-panel" id="t4-3"><div class="tab-body" id="an-body-3"></div></div>
+    <div class="tab-panel" id="t4-4"><div class="tab-body" id="an-body-4"></div></div>
+    <div class="tab-panel" id="t4-5"><div class="tab-body" id="an-body-5"></div></div>
+  </div>
+
+  <div class="stage-nav v3-ana__nav">
+    <button class="v3-ana__btn" onclick="goStage(3)">← III. ECA</button>
+    <span class="stage-pg v3-ana__mono">4 / 7</span>
+    <button class="v3-ana__btn v3-ana__btn--primary" onclick="goStage(5)">V. Cobro →</button>
+  </div>
+</div>
