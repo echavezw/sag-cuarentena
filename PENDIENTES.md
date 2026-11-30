@@ -22,3 +22,7 @@ Hallazgos sobre la versión desplegada (workers.dev, archivos js/*.js). No verif
 
 ## Revisar el mockup de pago contra módulos existentes
 La versión desplegada ya tiene `js/60-core-bloqueante.js` (bloquea TDM y SPS si falta CORE en un análisis anterior) y `js/92-sps-sin-pago.js` (alerta a los 15 días sin CORE). Ajustar `mockups/mockup_pago_analisis.html` contra eso antes de pasarlo al chat de diseño.
+
+## Cambios de diseño entregados por el chat de diseño
+- Pendiente de recibir. Al llegar: revisarlos contra la versión desplegada (workers.dev, `js/*.js` y `css/*.css`) y no contra el repo de GitHub, que está desactualizado.
+- Aplicar junto con los demás pendientes en un solo deploy desde el PC del trabajo, para evitar choques entre cambios.
