@@ -1,0 +1,81 @@
+/* Etapa VI · Recuento Final · estilos nuevos (rediseño v3). Prefijo .v3-pla en todos los selectores.
+   No redefine .card, .btn, .tbl, .info-box ni otras globales: todo va acotado a .v3-pla. Variables: ver etapa6_cambios.md. */
+
+/* BASE acotada a la pantalla (prefijo .v3-pla) */
+.v3-pla{
+  --v3-blue:#005691; --v3-blue2:#006cb8; --v3-blue-s:#EAF3FA;
+  --v3-red:#c9302c; --v3-red-s:#FDEDED; --v3-amb:#b45309; --v3-amb-s:#FEF4E6; --v3-ok:#15803d; --v3-ok-s:#E9F6EE;
+  --v3-line:var(--g200,#E2E8F0); --v3-soft:var(--g50,#F8FAFC); --v3-mute:var(--g600,#475569); --v3-faint:var(--g400,#94A3B8);
+  --v3-ink:var(--ink,#0F172A); --v3-r:10px; --v3-rs:6px; color:var(--v3-ink);
+}
+.v3-pla *,.v3-pla *::before,.v3-pla *::after{box-sizing:border-box}
+.v3-pla h1,.v3-pla h2,.v3-pla p,.v3-pla dl,.v3-pla dd{margin:0}
+.v3-pla .sec-h{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 16px;padding:0;border:0;background:none}
+.v3-pla .v3-pla__title h1{font-size:20px;font-weight:600;line-height:1.25;letter-spacing:-.1px}
+.v3-pla .v3-pla__title p{font-size:13px;color:var(--v3-mute);margin-top:2px}
+.v3-pla .v3-pla__btn{height:34px;padding:0 14px;border:1px solid #CBD5E1;border-radius:var(--v3-rs);background:#fff;color:var(--v3-ink);font:inherit;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap}
+.v3-pla .v3-pla__btn:hover:not(:disabled){background:var(--v3-soft);border-color:var(--v3-faint)}
+.v3-pla .v3-pla__btn:focus-visible,.v3-pla .v3-pla__tab:focus-visible{outline:2px solid var(--v3-blue2);outline-offset:2px}
+.v3-pla .v3-pla__btn:disabled{opacity:.5;cursor:not-allowed}
+.v3-pla .v3-pla__btn--primary{background:var(--v3-blue);border-color:var(--v3-blue);color:#fff}
+.v3-pla .v3-pla__btn--primary:hover:not(:disabled){background:var(--v3-blue2);border-color:var(--v3-blue2)}
+.v3-pla .v3-pla__btn--sm{height:28px;padding:0 10px;font-size:12px}
+.v3-pla .v3-pla__tabs{display:flex;gap:4px;border-bottom:1px solid var(--v3-line);margin-bottom:18px;overflow-x:auto}
+.v3-pla .v3-pla__tab{border:0;background:none;padding:10px 14px;font:inherit;font-size:13px;font-weight:500;color:var(--v3-mute);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.v3-pla .v3-pla__tab:hover{color:var(--v3-ink)}
+.v3-pla .v3-pla__tab.active{color:var(--v3-blue);border-bottom-color:var(--v3-blue)}
+.v3-pla .v3-pla__card{background:#fff;border:1px solid var(--v3-line);border-radius:var(--v3-r);padding:18px 20px}
+.v3-pla .v3-pla__card-hd{margin-bottom:16px}
+.v3-pla .v3-pla__card-hd h2{font-size:14px;font-weight:600}
+.v3-pla .v3-pla__card-hd p{font-size:12px;color:var(--v3-mute);margin-top:3px}
+.v3-pla .v3-pla__nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:22px;padding-top:16px;border-top:1px solid var(--v3-line);font-size:12px;color:var(--v3-mute)}
+.v3-pla .v3-pla__mono{font-family:var(--mono,'IBM Plex Mono',monospace);font-variant-numeric:tabular-nums}
+
+.v3-pla .v3-pla__body{display:grid;gap:16px}
+.v3-pla .v3-pla__btn .ic{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px;margin-right:4px}
+.v3-pla .v3-pla__nav{flex-wrap:wrap}
+.v3-pla .v3-pla__nav .v3-pla__btn{white-space:nowrap}
+
+/* Nota informativa (.info-box) */
+.v3-pla .v3-pla__note{font-size:12px;color:var(--v3-mute);background:var(--v3-blue-s);border:1px solid #CFE3F3;border-radius:var(--v3-rs);padding:10px 12px}
+.v3-pla .v3-pla__note:empty{display:none}
+
+/* Tabla de plantas finales */
+.v3-pla .v3-pla__card--table{padding:0;overflow:hidden}
+.v3-pla .v3-pla__tw{overflow:auto}
+.v3-pla .v3-pla__tbl{width:100%;min-width:1000px;border-collapse:collapse}
+.v3-pla .v3-pla__tbl th{font-size:11px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;color:var(--v3-mute);background:var(--v3-soft);padding:10px 8px;border-bottom:1px solid var(--v3-line);text-align:center;white-space:nowrap}
+.v3-pla .v3-pla__tbl th.v3-pla__l{text-align:left;padding-left:12px}
+.v3-pla .v3-pla__tbl th.v3-pla__w60{width:60px}
+.v3-pla .v3-pla__tbl th.v3-pla__w80{width:80px}
+/* Filas que genera renderCierreTabs (traen estilos en línea: aquí solo bordes, foco y controles) */
+.v3-pla #plantas-body td{border-bottom:1px solid var(--g100,#F1F5F9);vertical-align:middle}
+.v3-pla #plantas-body tr:last-child td{border-bottom:0}
+.v3-pla #plantas-body tr:hover td{background-color:var(--v3-soft)}
+.v3-pla #plantas-body input:not([type=checkbox]):not([type=hidden]){height:30px;padding:0 8px;border:1px solid transparent;border-radius:var(--v3-rs);background:transparent;font:inherit;font-size:13px;color:var(--v3-ink)}
+.v3-pla #plantas-body input:not([type=checkbox]):not([type=hidden]):hover{border-color:var(--v3-line);background:#fff}
+.v3-pla #plantas-body input:not([type=checkbox]):not([type=hidden]):focus{outline:none;border-color:var(--v3-blue2);box-shadow:0 0 0 3px rgba(0,108,184,.14);background:#fff}
+.v3-pla #plantas-body input[type=checkbox]{width:16px;height:16px;accent-color:var(--v3-blue);cursor:pointer}
+.v3-pla #plantas-body td[id^="pf-total"]{font-family:var(--mono,'IBM Plex Mono',monospace);font-weight:600}
+.v3-pla #plantas-body .est-aviso-icon{border-color:var(--v3-faint)}
+.v3-pla #plantas-body .badge{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:var(--v3-rs);font-size:11px;font-weight:500;line-height:1.4;white-space:normal;text-align:left}
+.v3-pla #plantas-body .badge-warn{background:#FAEEDA;color:#854F0B}
+
+/* Recuadro de variedades pendientes de entrega */
+.v3-pla .v3-pla__pend{background:var(--gold-bg,#FDF6E3);border-color:var(--gold-bd,#F3E2B3)}
+.v3-pla .v3-pla__pend-t{font-size:13px;font-weight:600;margin-bottom:6px}
+.v3-pla .v3-pla__pend-t:empty{display:none}
+.v3-pla .v3-pla__pend-list{font-family:var(--mono,'IBM Plex Mono',monospace);font-size:12px;margin-bottom:10px;color:var(--v3-ink)}
+.v3-pla .v3-pla__pend-list:empty{display:none}
+.v3-pla .v3-pla__f{display:flex;flex-direction:column;gap:4px}
+.v3-pla .v3-pla__f>span{font-size:12px;font-weight:500;color:var(--v3-mute)}
+.v3-pla .v3-pla__f>span em{font-style:normal;font-weight:400;color:var(--v3-faint)}
+.v3-pla .v3-pla__ta{width:100%;min-height:64px;padding:8px 10px;border:1px solid #CBD5E1;border-radius:var(--v3-rs);background:#fff;font:inherit;font-size:13px;color:var(--v3-ink);resize:vertical}
+.v3-pla .v3-pla__ta:focus{outline:none;border-color:var(--v3-blue2);box-shadow:0 0 0 3px rgba(0,108,184,.14)}
+
+/* Responsive: la tabla hace scroll horizontal dentro de su tarjeta (mínimo 1000 px); sin columnas laterales */
+@media (max-width:899px){.v3-pla .v3-pla__nav{gap:10px}}
+
+/* ── Integración (Claude Code): evita la tarjeta doble y alinea la etiqueta del recuadro de pendientes ── */
+.v3-pla .tab-body.v3-pla__body{background:transparent;border:none;box-shadow:none;padding:0}
+.v3-pla .v3-pla__f{display:flex;flex-direction:column;align-items:flex-start;text-align:left}

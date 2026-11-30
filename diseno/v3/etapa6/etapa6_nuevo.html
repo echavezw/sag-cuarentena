@@ -1,0 +1,61 @@
+<!-- Etapa VI · Recuento Final · contenedor nuevo (rediseño v3). Sin estilos ni scripts. Ejemplos anónimos.
+     Atributos copiados literal de controles/etapa6_controles.md (v2, index_v2.html:1223-1271). Ver etapa6_cambios.md.
+     TEXTOS QUE FALTAN (no están en el inventario; copiar del original): ver sección 9 de etapa6_cambios.md -->
+<div class="stage v3-pla" id="stage-6">
+
+  <div class="sec-h v3-pla__head">
+    <div class="v3-pla__title">
+      <h1>Recuento Final</h1>
+      <p>Plantas finales con cobro estadía</p>
+    </div>
+  </div>
+
+  <div class="tabs v3-pla__tabs">
+    <button class="tab v3-pla__tab active" onclick="showTab(6,0)">Plantas Finales</button>
+  </div>
+
+  <div class="tab-panel active" id="t6-0">
+    <div class="tab-body v3-pla__body">
+
+      <div class="info-box v3-pla__note"><!-- COPIAR el texto original de .info-box (index_v2.html:1240) --></div>
+
+      <section class="v3-pla__card v3-pla__card--table">
+        <div class="tbl-wrap v3-pla__tw">
+          <table class="tbl v3-pla__tbl" id="plantas-tbl">
+            <thead>
+              <tr>
+                <th class="v3-pla__l">Especie / Híbrido</th>
+                <th>Variedad</th>
+                <th>N° Plantas Estab.</th>
+                <th>N° Plantas Finales</th>
+                <th class="v3-pla__w60">Entregar</th>
+                <th>N° SPS Estadía</th>
+                <th class="v3-pla__w80">Aviso</th>
+                <th>N° CORE Estadía</th>
+                <th>Observaciones</th>
+              </tr>
+            </thead>
+            <tbody id="plantas-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="v3-pla__card v3-pla__pend" id="pend-entrega-box">
+        <h2 class="v3-pla__pend-t"><!-- COPIAR el título original del recuadro (index_v2.html:1258) --></h2>
+        <div class="v3-pla__pend-list" id="pend-var-list"></div>
+        <label class="lbl v3-pla__f">
+          <span>Observaciones / Motivo <em>(se guarda con el registro, para gestionar resolución complementaria)</em></span>
+          <textarea id="f6-var-pend" class="v3-pla__ta" oninput="cacheField('f6-var-pend')" rows="2" placeholder="Ej: Variedad X queda pendiente por análisis de Xylella fastidiosa; se tramitará resolución complementaria una vez recibido el resultado."></textarea>
+        </label>
+      </section>
+
+    </div>
+  </div>
+
+  <div class="stage-nav v3-pla__nav">
+    <button class="v3-pla__btn" onclick="goStage(5)">← V. Cobro</button>
+    <span class="stage-pg v3-pla__mono">6 / 7</span>
+    <button class="v3-pla__btn" onclick="generarRecuentoPlantas()" title="PDF"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg> Recuento Plantas</button>
+    <button class="v3-pla__btn v3-pla__btn--primary" onclick="goStage(7)">VII. Término →</button>
+  </div>
+</div>
