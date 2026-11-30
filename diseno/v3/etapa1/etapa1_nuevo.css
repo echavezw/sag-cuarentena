@@ -1,0 +1,166 @@
+/* Etapa I · Solicitud de Ingreso · estilos nuevos (rediseño v3, variante C). Prefijo .v3-sol en todos los selectores.
+   No redefine .card, .btn, .tbl, .tab ni .dd globalmente. Las filas de #esp-body, el badge fitosanitario y el timbre los escribe el JS:
+   se estilan solo con selectores acotados (.v3-sol #esp-body …, .v3-sol .timbre-*). Variables nuevas: ver etapa1_cambios.md. */
+
+/* BASE acotada a la pantalla */
+.v3-sol{
+  --v3-blue:#005691; --v3-blue2:#006cb8; --v3-blue-s:#EAF3FA;
+  --v3-red:#c9302c; --v3-red-s:#FDEDED; --v3-amb:#b45309; --v3-amb-s:#FEF4E6; --v3-ok:#15803d; --v3-ok-s:#E9F6EE;
+  --v3-line:var(--g200,#E2E8F0); --v3-soft:var(--g50,#F8FAFC); --v3-mute:var(--g600,#475569); --v3-faint:var(--g400,#94A3B8);
+  --v3-ink:var(--ink,#0F172A); --v3-r:10px; --v3-rs:6px; color:var(--v3-ink);
+}
+.v3-sol *,.v3-sol *::before,.v3-sol *::after{box-sizing:border-box}
+.v3-sol h1,.v3-sol h2,.v3-sol p,.v3-sol dl,.v3-sol dd,.v3-sol dt{margin:0}
+.v3-sol .ic{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.v3-sol .v3-sol__mono{font-family:var(--mono,'IBM Plex Mono',monospace);font-variant-numeric:tabular-nums}
+
+/* Cabecera */
+.v3-sol .sec-h{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 16px;padding:0;border:0;background:none}
+.v3-sol .v3-sol__title h1{font-size:20px;font-weight:600;line-height:1.25;letter-spacing:-.1px}
+.v3-sol .v3-sol__title p{font-size:13px;color:var(--v3-mute);margin-top:2px}
+.v3-sol .v3-sol__actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* Botones propios */
+.v3-sol .v3-sol__btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 14px;border:1px solid #CBD5E1;border-radius:var(--v3-rs);background:#fff;color:var(--v3-ink);font:inherit;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap}
+.v3-sol .v3-sol__btn:hover:not(:disabled){background:var(--v3-soft);border-color:var(--v3-faint)}
+.v3-sol .v3-sol__btn:focus-visible,.v3-sol .v3-sol__tab:focus-visible,.v3-sol .v3-sol__ibtn:focus-visible{outline:2px solid var(--v3-blue2);outline-offset:2px}
+.v3-sol .v3-sol__btn:disabled{opacity:.5;cursor:not-allowed}
+.v3-sol .v3-sol__btn--sm{height:30px;padding:0 10px;font-size:12px}
+.v3-sol .v3-sol__btn--primary{background:var(--v3-blue);border-color:var(--v3-blue);color:#fff}
+.v3-sol .v3-sol__btn--primary:hover:not(:disabled){background:var(--v3-blue2);border-color:var(--v3-blue2)}
+.v3-sol .v3-sol__btn--blue{color:var(--v3-blue);border-color:#B6D3EA;background:var(--v3-blue-s)}
+.v3-sol .v3-sol__btn--blue:hover:not(:disabled){background:#DCEBF7;border-color:var(--v3-blue2)}
+.v3-sol .v3-sol__btn--gold{background:var(--v3-amb-s);border-color:#F2D3A6;color:var(--v3-amb)}
+.v3-sol .v3-sol__btn--gold:hover:not(:disabled){background:#FCE8CC;border-color:var(--v3-amb)}
+.v3-sol .v3-sol__btn--danger{color:var(--v3-red);border-color:#F1C4C2}
+.v3-sol .v3-sol__btn--danger:hover:not(:disabled){background:var(--v3-red-s);border-color:var(--v3-red)}
+.v3-sol .v3-sol__ibtn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border:1px solid #CBD5E1;border-radius:var(--v3-rs);background:#fff;color:var(--v3-mute);cursor:pointer}
+.v3-sol .v3-sol__ibtn:hover{background:var(--v3-soft);color:var(--v3-ink)}
+
+/* Pestañas */
+.v3-sol .v3-sol__tabs{display:flex;gap:4px;border-bottom:1px solid var(--v3-line);margin:0 0 16px;overflow-x:auto}
+.v3-sol .v3-sol__tab{border:0;background:none;padding:10px 14px;font:inherit;font-size:13px;font-weight:500;color:var(--v3-mute);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.v3-sol .v3-sol__tab:hover{color:var(--v3-ink)}
+.v3-sol .v3-sol__tab.active{color:var(--v3-blue);border-bottom-color:var(--v3-blue)}
+
+/* Disposición: formulario + panel de acción */
+.v3-sol .v3-sol__lay{display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:20px;align-items:start}
+.v3-sol .v3-sol__main{min-width:0}
+.v3-sol .v3-sol__cards{display:flex;flex-direction:column;gap:16px;padding:0;margin:0}
+.v3-sol .v3-sol__card{background:#fff;border:1px solid var(--v3-line);border-radius:var(--v3-r);padding:18px 20px;margin:0;box-shadow:none}
+.v3-sol .v3-sol__card-t{font-family:inherit;font-size:14px;font-weight:600;color:var(--v3-ink);margin:0 0 14px;padding:0 0 10px;border-bottom:1px solid var(--v3-line)}
+.v3-sol .v3-sol__sub{font-size:12px;font-weight:600;color:var(--v3-mute);margin:0 0 10px}
+.v3-sol .v3-sol__hr{border:0;border-top:1px solid var(--v3-line);margin:18px 0 14px;height:0}
+
+/* Rejilla de 12 columnas */
+.v3-sol .v3-sol__grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px 14px;align-items:start}
+.v3-sol .v3-sol__grid>.v3-sol__s3{grid-column:span 3}
+.v3-sol .v3-sol__grid>.v3-sol__s4{grid-column:span 4}
+.v3-sol .v3-sol__grid>.v3-sol__s5{grid-column:span 5}
+.v3-sol .v3-sol__grid>.v3-sol__s6{grid-column:span 6}
+.v3-sol .v3-sol__grid>.v3-sol__s8{grid-column:span 8}
+.v3-sol .v3-sol__grid>.v3-sol__s12{grid-column:span 12}
+
+/* Campos (se anulan las reglas globales de .ff / .lbl solo dentro de la pantalla) */
+.v3-sol .ff{display:flex;flex-direction:column;gap:5px;min-width:0;margin:0;padding:0;grid-column:auto}
+.v3-sol .lbl{display:flex;align-items:center;gap:6px;margin:0;min-height:18px;font-size:12px;font-weight:500;color:var(--v3-mute);letter-spacing:0;text-transform:none;white-space:nowrap}
+.v3-sol .lbl .req{color:var(--v3-red);font-weight:600}
+.v3-sol .lbl .auto{font-size:10px;font-weight:600;letter-spacing:.4px;color:var(--v3-faint);background:var(--v3-soft);border:1px solid var(--v3-line);border-radius:4px;padding:0 5px;line-height:15px}
+.v3-sol .ff input,.v3-sol .ff select{width:100%;height:34px;padding:0 10px;border:1px solid #CBD5E1;border-radius:var(--v3-rs);background:#fff;color:var(--v3-ink);font:inherit;font-size:13px;min-width:0}
+.v3-sol .ff input[type="date"]{padding:0 8px}
+.v3-sol .ff input:focus,.v3-sol .ff select:focus{outline:2px solid var(--v3-blue2);outline-offset:-1px;border-color:var(--v3-blue2)}
+.v3-sol .ff input[readonly]{background:var(--v3-soft);color:var(--v3-mute)}
+.v3-sol .ff input::placeholder{color:var(--v3-faint)}
+.v3-sol #f1-nsol{font-size:17px;font-weight:700;font-family:var(--mono,'IBM Plex Mono',monospace)}
+.v3-sol #f1-cda,.v3-sol #f1-cert-fito,.v3-sol #f1-vivero,.v3-sol #f1-horas-frio,.v3-sol #f1-rut,.v3-sol #f1-tel,.v3-sol #f1-fech-rec,.v3-sol #f1-fing{font-family:var(--mono,'IBM Plex Mono',monospace)}
+.v3-sol .v3-sol__with{display:flex;gap:6px;align-items:center}
+.v3-sol .v3-sol__with>input,.v3-sol .v3-sol__with>select{flex:1;width:auto}
+.v3-sol .v3-sol__with>.v3-sol__btn{flex:none;width:34px;height:34px;padding:0;font-size:16px;line-height:1}
+.v3-sol .v3-sol__warn{font-size:12px;color:var(--v3-amb);margin-top:2px}
+
+/* Estado (timbre) y badge fitosanitario: los textos y clases los pone el JS */
+.v3-sol .v3-sol__status{flex-direction:row;align-items:center;gap:8px}
+.v3-sol .v3-sol__sp{display:none}
+.v3-sol .timbre-wrap{display:inline-flex;margin:0}
+.v3-sol .timbre-aprob{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:var(--v3-rs);font-size:12px;font-weight:600;background:var(--v3-soft);color:var(--v3-mute);border:1px solid var(--v3-line)}
+.v3-sol .timbre-gris{background:var(--v3-soft);color:var(--v3-mute);border-color:var(--v3-line)}
+.v3-sol .timbre-verde{background:var(--v3-ok-s);color:var(--v3-ok);border-color:#BFE3CC}
+.v3-sol .timbre-rojo{background:var(--v3-red-s);color:var(--v3-red);border-color:#F1C4C2}
+.v3-sol .timbre-anulada{background:#F3E8FF;color:#6B21A8;border-color:#DDC4F5}
+.v3-sol #f1-fito-wrap{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px}
+.v3-sol #f1-fito-badge{font-size:12px;font-weight:500;border-radius:var(--v3-rs);padding:3px 9px;background:var(--v3-blue-s);color:var(--v3-blue);line-height:1.5}
+
+/* Documento de la solicitud */
+.v3-sol .v3-sol__docs{margin-top:16px;padding-top:14px;border-top:1px solid var(--v3-line)}
+.v3-sol .v3-sol__row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.v3-sol .v3-sol__extract:empty{display:none}
+.v3-sol .v3-sol__extract{margin-top:8px;font-size:12px}
+
+/* Pestaña Material */
+.v3-sol .v3-sol__matbody{padding:0}
+.v3-sol .v3-sol__bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}
+.v3-sol .v3-sol__bar p{font-size:12px;color:var(--v3-mute)}
+.v3-sol .tbl-wrap{background:#fff;border:1px solid var(--v3-line);border-radius:var(--v3-r);overflow:auto}
+.v3-sol #esp-tbl{width:100%;min-width:780px;border-collapse:collapse;font-size:13px}
+.v3-sol #esp-tbl th{position:static;padding:9px 8px;background:var(--v3-soft);color:var(--v3-mute);font-size:12px;font-weight:600;text-align:center;border-bottom:1px solid var(--v3-line);white-space:nowrap}
+.v3-sol #esp-tbl th:nth-child(1),.v3-sol #esp-tbl th:nth-child(2),.v3-sol #esp-tbl th:nth-child(3),.v3-sol #esp-tbl th:nth-child(5){text-align:left}
+.v3-sol #esp-tbl th:nth-child(3){min-width:150px}
+.v3-sol #esp-tbl th:nth-child(4){min-width:104px}
+.v3-sol #esp-tbl th:nth-child(6){min-width:96px}
+.v3-sol #esp-tbl .v3-sol__chk{font-family:inherit;font-size:13px;color:var(--v3-blue)}
+.v3-sol #esp-body td{padding:6px 8px;border-bottom:1px solid var(--v3-line);vertical-align:middle}
+.v3-sol #esp-body tr:last-child td{border-bottom:0}
+.v3-sol #esp-body tr:hover td{background:var(--v3-soft)}
+.v3-sol #esp-body input,.v3-sol #esp-body select{width:100%;height:30px;padding:0 8px;border:1px solid #CBD5E1;border-radius:var(--v3-rs);background:#fff;color:var(--v3-ink);font:inherit;font-size:13px;min-width:0}
+.v3-sol #esp-body input[type="number"]{text-align:center;font-family:var(--mono,'IBM Plex Mono',monospace)}
+.v3-sol #esp-body input:focus,.v3-sol #esp-body select:focus{outline:2px solid var(--v3-blue2);outline-offset:-1px;border-color:var(--v3-blue2)}
+.v3-sol #esp-body td button:not(.del-btn){height:30px;min-width:24px;padding:0 6px;border:1px solid #CBD5E1;border-radius:var(--v3-rs);background:#fff;color:var(--v3-mute);font:inherit;font-size:12px;cursor:pointer}
+.v3-sol #esp-body td button:not(.del-btn):hover{background:var(--v3-soft);color:var(--v3-ink)}
+.v3-sol #esp-body .del-btn{width:28px;height:28px;padding:0;border:0;border-radius:var(--v3-rs);background:none;color:var(--v3-faint);font-size:16px;line-height:1;cursor:pointer}
+.v3-sol #esp-body .del-btn:hover{background:var(--v3-red-s);color:var(--v3-red)}
+.v3-sol #esp-body .badge{font-size:11px;border-radius:var(--v3-rs);padding:2px 7px}
+.v3-sol #esp-body td:nth-child(7),.v3-sol #esp-body td:last-child{text-align:center}
+
+/* Panel de acción */
+.v3-sol .v3-sol__aside{display:flex;flex-direction:column;gap:12px;position:sticky;top:12px}
+.v3-sol .v3-sol__panel{background:#fff;border:1px solid var(--v3-line);border-radius:var(--v3-r);padding:14px 16px}
+.v3-sol .v3-sol__k{font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--v3-faint);margin:0 0 8px}
+.v3-sol .v3-sol__big{font-family:var(--mono,'IBM Plex Mono',monospace);font-size:26px;font-weight:600;line-height:1.1;margin:0 0 10px}
+.v3-sol .v3-sol__sum dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:12px}
+.v3-sol .v3-sol__sum dt{color:var(--v3-mute)}
+.v3-sol .v3-sol__sum dd{text-align:right;font-weight:500;overflow-wrap:anywhere}
+.v3-sol .v3-sol__stack{display:flex;flex-direction:column;gap:8px}
+.v3-sol .v3-sol__stack+.v3-sol__stack{margin-top:8px}
+.v3-sol .v3-sol__stack>.v3-sol__btn{width:100%;justify-content:flex-start}
+.v3-sol .aprob-actions,.v3-sol .anular-actions{margin:0;padding:0}
+.v3-sol .aprob-actions button,.v3-sol .anular-actions button{display:inline-flex;align-items:center;justify-content:flex-start;gap:6px;width:100%;height:34px;padding:0 14px;border-radius:var(--v3-rs);font:inherit;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;border:1px solid #CBD5E1;background:#fff;color:var(--v3-ink)}
+.v3-sol .btn-aprobar{background:var(--v3-blue)!important;border-color:var(--v3-blue)!important;color:#fff!important}
+.v3-sol .btn-aprobar:hover{background:var(--v3-blue2)!important;border-color:var(--v3-blue2)!important}
+.v3-sol .btn-rechazar,.v3-sol .btn-anular{background:#fff!important;border-color:#F1C4C2!important;color:var(--v3-red)!important}
+.v3-sol .btn-rechazar:hover,.v3-sol .btn-anular:hover{background:var(--v3-red-s)!important;border-color:var(--v3-red)!important}
+.v3-sol .v3-sol__motivo{margin-top:10px;padding:10px 12px;border:1px solid #F1C4C2;border-radius:var(--v3-rs);background:var(--v3-red-s);font-size:12px}
+.v3-sol .v3-sol__motivo .anul-motivo-lbl{font-size:11px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--v3-red);margin-bottom:4px}
+.v3-sol .v3-sol__motivo .anul-motivo-txt{color:var(--v3-ink);margin-bottom:8px;overflow-wrap:anywhere}
+.v3-sol .v3-sol__panel--danger{background:var(--v3-soft)}
+
+/* Panel «Aprobación»: se oculta solo cuando el JS oculta sus dos bloques (necesita :has; si no hay soporte queda con solo el título) */
+.v3-sol .v3-sol__panel--auto:not(:has(> [id]:not([style*="display:none"]):not([style*="display: none"]))){display:none}
+
+/* Pie */
+.v3-sol .v3-sol__nav{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;padding-top:16px;border-top:1px solid var(--v3-line);font-size:12px;color:var(--v3-mute)}
+
+/* Responsive: bajo 1000 px el panel de acción pasa debajo del formulario */
+@media (max-width:1000px){
+  .v3-sol .v3-sol__lay{grid-template-columns:minmax(0,1fr)}
+  .v3-sol .v3-sol__aside{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .v3-sol .v3-sol__aside .v3-sol__sum{grid-column:1/-1}
+}
+@media (max-width:900px){
+  .v3-sol .v3-sol__grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .v3-sol .v3-sol__grid>.v3-sol__s3,.v3-sol .v3-sol__grid>.v3-sol__s4,.v3-sol .v3-sol__grid>.v3-sol__s5,.v3-sol .v3-sol__grid>.v3-sol__s6{grid-column:span 3}
+  .v3-sol .v3-sol__grid>.v3-sol__s8,.v3-sol .v3-sol__grid>.v3-sol__s12{grid-column:span 6}
+}
+@media (max-width:640px){
+  .v3-sol .v3-sol__aside{grid-template-columns:minmax(0,1fr)}
+  .v3-sol .v3-sol__grid>*{grid-column:span 6!important}
+}

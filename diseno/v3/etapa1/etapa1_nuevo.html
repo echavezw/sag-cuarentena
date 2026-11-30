@@ -1,0 +1,315 @@
+<!-- Etapa I · Solicitud de Ingreso · contenedor nuevo (rediseño v3, variante C aprobada: formulario + panel de acción).
+     Sin scripts. Estilos en línea solo los «display:none» de estado inicial que el JS cambia o lee (ver etapa1_cambios.md §1).
+     Atributos copiados LITERAL de controles/etapa1_controles.md v2 (index_v2.html:636-814), incluidos los dos errores documentados
+     en etapa1_referencia.md §6 (los dos «oninput» de #f1-prov y el «onclick» de la columna ✓ de #esp-tbl): NO se corrigieron.
+     Textos que no estaban en el inventario: marcados «COPIAR» (ver etapa1_cambios.md §9). -->
+<div class="stage v3-sol" id="stage-1">
+
+  <div class="sec-h v3-sol__head">
+    <div class="v3-sol__title">
+      <h1>Solicitud de Ingreso</h1>
+      <p>Información, importador, contrapartes, origen y material</p>
+    </div>
+    <div class="v3-sol__actions">
+      <button class="v3-sol__btn" onclick="mostrarPegarJSON(1)">Pegar JSON</button>
+      <button class="v3-sol__btn v3-sol__btn--primary" onclick="subirDoc(1)">Subir doc</button>
+    </div>
+  </div>
+
+  <div class="v3-sol__lay">
+
+    <div class="v3-sol__main">
+
+      <div class="tabs v3-sol__tabs" id="tabs-1">
+        <button class="tab v3-sol__tab active" onclick="showTab(1,0)">Solicitud</button>
+        <button class="tab v3-sol__tab" onclick="showTab(1,1)">Material</button>
+      </div>
+
+      <!-- ===================== Pestaña Solicitud ===================== -->
+      <div class="tab-panel active" id="t1-0">
+        <div class="tab-body cards v3-sol__cards">
+
+          <!-- Información ECA -->
+          <div class="card v3-sol__card">
+            <h2 class="v3-sol__card-t"><!-- COPIAR texto original (index_v2.html:659); la referencia dice «Info ECA» -->Info ECA</h2>
+            <div class="v3-sol__grid">
+              <div class="ff ff-primary v3-sol__s3">
+                <label class="lbl"><span class="req">*</span> N° Solicitud</label>
+                <div class="v3-sol__with">
+                  <input id="f1-nsol" readonly placeholder="ej. 253 o 253.1">
+                  <button id="nsol-lock" onclick="toggleSolLock()" title="Desbloquear" class="v3-sol__ibtn"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></button>
+                </div>
+                <div id="nsol-warn" class="v3-sol__warn" style="display:none"><!-- COPIAR texto original (index_v2.html:667); la referencia dice «Modo manual — ingrese el número histórico correcto» -->Modo manual — ingrese el número histórico correcto</div>
+              </div>
+              <div class="ff v3-sol__s3">
+                <label class="lbl">Fecha Recepción</label>
+                <input type="date" id="f1-fech-rec">
+              </div>
+              <div class="ff ff-secondary v3-sol__s3">
+                <label class="lbl">Oficina <span class="auto">FIJO</span></label>
+                <input id="f1-oficina" readonly value="Red Laboratorios SAG - ECA">
+              </div>
+              <div class="ff ff-secondary v3-sol__s3">
+                <label class="lbl">Región</label>
+                <input id="f1-region" value="Metropolitana">
+              </div>
+
+              <div class="ff v3-sol__s12 v3-sol__status">
+                <label class="lbl v3-sol__sp">Estado</label>
+                <span class="timbre-wrap" id="f1-timbre-wrap" style="display:none"><span id="f1-timbre" class="timbre-aprob timbre-alto"></span></span>
+              </div>
+              <div class="ff v3-sol__s12" id="f1-fito-wrap" style="display:none">
+                <span class="badge badge-nv" id="f1-fito-badge" title="Cruce Especie + País de Origen contra RequisitosFitosanitarios"></span>
+              </div>
+            </div>
+
+            <!-- Documento de la solicitud -->
+            <div class="v3-sol__docs">
+              <p class="v3-sol__sub">Documento de la solicitud</p>
+              <div class="v3-sol__row">
+                <input type="file" id="f1-doc-input" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png" style="display:none">
+                <button class="v3-sol__btn v3-sol__btn--sm" id="f1-doc-btn" onclick="adjuntarSolicitudPDF()"><svg class="ic" aria-hidden="true"><use href="#i-clip"/></svg>Adjuntar Solicitud</button>
+                <button class="v3-sol__btn v3-sol__btn--sm" id="f1-doc-view" onclick="" style="display:none"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>Ver Solicitud</button>
+                <button class="v3-sol__btn v3-sol__btn--sm" id="f1-timbre-view" onclick="" style="display:none" title="Abrir el comprobante de recepción (PDF anexo generado por el sistema)"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg>Ver Timbre</button>
+                <input type="hidden" id="f1-doc-link-hidden">
+                <input type="file" id="f1-extract-input" accept=".pdf,.jpg,.jpeg,.png,.docx" style="display:none">
+                <button class="v3-sol__btn v3-sol__btn--sm v3-sol__btn--blue" onclick="extraerDatosDocumento('f1')" title="Acepta PDF, imagen o Word (.docx) — si es el formulario oficial de solicitud, también rellena la tabla de Material"><svg class="ic" aria-hidden="true"><use href="#i-file-in"/></svg>Extraer datos del documento</button>
+              </div>
+              <div id="f1-extract-result" class="v3-sol__extract"></div>
+            </div>
+          </div>
+
+          <!-- Importador -->
+          <div class="card v3-sol__card">
+            <h2 class="v3-sol__card-t"><!-- COPIAR texto original (index_v2.html:697) -->Importador</h2>
+            <div class="v3-sol__grid">
+              <div class="ff ff-primary v3-sol__s8">
+                <label class="lbl"><span class="req">*</span> Nombre Importador</label>
+                <div class="v3-sol__with">
+                  <select id="f1-imp" onchange="onImp()">
+                    <option value="">— Seleccionar —</option>
+                  </select>
+                  <button class="v3-sol__btn v3-sol__btn--sm" onclick="agregarNuevo('importador')" title="Agregar nuevo importador">+</button>
+                </div>
+              </div>
+              <div class="ff ff-secondary v3-sol__s4">
+                <label class="lbl">RUT <span class="auto">AUTO</span></label>
+                <input id="f1-rut">
+              </div>
+              <div class="ff ff-secondary v3-sol__s5">
+                <label class="lbl">Dirección <span class="auto">AUTO</span></label>
+                <input id="f1-dir" placeholder="Calle y número">
+              </div>
+              <div class="ff ff-secondary v3-sol__s3">
+                <label class="lbl">Comuna <span class="auto">AUTO</span></label>
+                <input id="f1-comuna">
+              </div>
+              <div class="ff ff-secondary v3-sol__s4">
+                <label class="lbl">Región <span class="auto">AUTO</span></label>
+                <input id="f1-reg-imp">
+              </div>
+              <div class="ff ff-secondary v3-sol__s4">
+                <label class="lbl">Teléfono <span class="auto">AUTO</span></label>
+                <input id="f1-tel" type="tel" placeholder="+56 9 XXXX XXXX">
+              </div>
+              <div class="ff ff-secondary v3-sol__s8">
+                <label class="lbl">Correo Electrónico <span class="auto">AUTO</span></label>
+                <input id="f1-email" type="email">
+              </div>
+            </div>
+
+            <hr class="divider v3-sol__hr">
+            <p class="v3-sol__sub"><!-- COPIAR texto original (index_v2.html:716); provisional -->Contrapartes</p>
+            <div class="v3-sol__grid">
+              <div class="ff c3 v3-sol__s6">
+                <label class="lbl">Contraparte Importación</label>
+                <input id="f1-cp1-nombre" list="cp-dl">
+              </div>
+              <div class="ff c1 ff-secondary v3-sol__s3">
+                <label class="lbl">Teléfono</label>
+                <input id="f1-cp1-tel">
+              </div>
+              <div class="ff c2 ff-secondary v3-sol__s3">
+                <label class="lbl">Email</label>
+                <input id="f1-cp1-email" type="email">
+              </div>
+              <div class="ff c3 v3-sol__s6">
+                <label class="lbl">Contraparte Cuarentena</label>
+                <input id="f1-cp2-nombre" list="cp-dl">
+              </div>
+              <div class="ff c1 ff-secondary v3-sol__s3">
+                <label class="lbl">Teléfono</label>
+                <input id="f1-cp2-tel">
+              </div>
+              <div class="ff c2 ff-secondary v3-sol__s3">
+                <label class="lbl">Email</label>
+                <input id="f1-cp2-email" type="email">
+              </div>
+            </div>
+            <datalist id="cp-dl"></datalist>
+          </div>
+
+          <!-- Origen / Uso -->
+          <div class="card v3-sol__card">
+            <h2 class="v3-sol__card-t"><!-- COPIAR texto original (index_v2.html:731); la referencia dice «Origen / Uso» -->Origen / Uso</h2>
+            <div class="v3-sol__grid">
+              <div class="ff c2 v3-sol__s6">
+                <label class="lbl">Nombre Proveedor</label>
+                <div class="v3-sol__with">
+                  <input id="f1-prov" oninput="cacheField('f1-prov')" list="prov-dl" placeholder="Ingrese o seleccione" oninput="onProv()">
+                  <button class="v3-sol__btn v3-sol__btn--sm" onclick="agregarNuevo('proveedor')" title="Agregar nuevo proveedor">+</button>
+                </div>
+                <datalist id="prov-dl"></datalist>
+              </div>
+              <div class="ff c1 ff-secondary v3-sol__s3">
+                <label class="lbl">Ciudad</label>
+                <input id="f1-prov-ciudad">
+              </div>
+              <div class="ff c1 ff-primary v3-sol__s3">
+                <label class="lbl"><span class="req">*</span> País de Origen</label>
+                <select id="f1-pais" onchange="onPais()">
+                  <option value="">— Seleccionar —</option>
+                </select>
+              </div>
+              <div class="ff c1 ff-secondary v3-sol__s3">
+                <label class="lbl">Zona CE <span class="auto">AUTO</span></label>
+                <input id="f1-zona-ce" readonly>
+              </div>
+              <div class="ff c1 v3-sol__s3">
+                <label class="lbl">Uso Propuesto</label>
+                <select id="f1-uso">
+                  <option value="">—</option>
+                  <option>Investigación</option>
+                  <option>Otro</option>
+                  <option>Propagación</option>
+                </select>
+              </div>
+              <div class="ff c1 ff-secondary v3-sol__s3">
+                <label class="lbl">N° Reg. Vivero</label>
+                <input id="f1-vivero">
+              </div>
+              <div class="ff c1 v3-sol__s3">
+                <label class="lbl">N° CDA</label>
+                <input id="f1-cda" oninput="cacheField('f1-cda')" placeholder="ej. 1234/2025">
+              </div>
+              <div class="ff c1 v3-sol__s3">
+                <label class="lbl">N° Cert. Fitosanitario</label>
+                <input id="f1-cert-fito" oninput="cacheField('f1-cert-fito')" placeholder="ej. 5678/2025">
+              </div>
+              <div class="ff c1 v3-sol__s3">
+                <label class="lbl">Pto. Ingreso</label>
+                <select id="f1-pto">
+                  <option value="">—</option>
+                  <option>Aeropuerto Internacional CAMB</option>
+                  <option>AMB</option>
+                  <option>Maritimo</option>
+                  <option>Otro</option>
+                  <option>Terrestre</option>
+                </select>
+              </div>
+              <div class="ff c1 v3-sol__s3">
+                <label class="lbl">Fecha Est. Ingreso</label>
+                <input type="date" id="f1-fing" oninput="autoFillFingAsig(this.value)">
+              </div>
+              <div class="ff c1 v3-sol__s3">
+                <label class="lbl">Req. Frío</label>
+                <select id="f1-frio">
+                  <option value="">—</option>
+                  <option>Si</option>
+                  <option>No</option>
+                </select>
+              </div>
+              <div class="ff c1 ff-secondary v3-sol__s3">
+                <label class="lbl">N° Horas Frío</label>
+                <input type="number" id="f1-horas-frio" min="0" placeholder="0">
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ===================== Pestaña Material ===================== -->
+      <div class="tab-panel" id="t1-1">
+        <div class="tab-body v3-sol__matbody">
+          <div class="v3-sol__bar">
+            <p>Identificación del material a ingresar. Hasta 40 registros.</p>
+            <button class="v3-sol__btn v3-sol__btn--sm" onclick="addEspRow()">+ Agregar fila</button>
+          </div>
+          <div class="tbl-wrap">
+            <table class="tbl" id="esp-tbl">
+              <thead>
+                <tr>
+                  <th style="width:160px"><!-- COPIAR texto original (index_v2.html:770); la referencia dice «Especie/Híbrido» -->Especie/Híbrido</th>
+                  <th style="width:130px"><!-- COPIAR (:771) «Variedad(es)» -->Variedad(es)</th>
+                  <th style="width:110px"><!-- COPIAR (:772) «Tipo Material» -->Tipo Material</th>
+                  <th style="width:70px"><!-- COPIAR (:773) «Cantidad» -->Cantidad</th>
+                  <th style="width:110px"><!-- COPIAR (:774) «Portainjerto» -->Portainjerto</th>
+                  <th style="width:80px"><!-- COPIAR (:775) «N° Plantas Estab.» -->N° Plantas Estab.</th>
+                  <th style="width:110px"><!-- COPIAR (:776) «Fitosanitario» -->Fitosanitario</th>
+                  <th style="width:30px;cursor:pointer" onclick="toggleAllAnChecks('${key}')" title="Marcar/desmarcar todos"><span class="v3-sol__chk"><!-- COPIAR carácter original (:779) -->✓</span></th>
+                </tr>
+              </thead>
+              <tbody id="esp-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ===================== Panel de acción ===================== -->
+    <aside class="v3-sol__aside">
+
+      <div class="v3-sol__panel v3-sol__sum">
+        <p class="v3-sol__k">Solicitud</p>
+        <p class="v3-sol__big" id="v3-sum-nsol">—</p>
+        <dl>
+          <dt>Importador</dt><dd id="v3-sum-imp">—</dd>
+          <dt>Recepción</dt><dd id="v3-sum-rec">—</dd>
+          <dt>País</dt><dd id="v3-sum-pais">—</dd>
+          <dt>Estado</dt><dd id="v3-sum-estado">—</dd>
+        </dl>
+      </div>
+
+      <div class="v3-sol__panel v3-sol__panel--auto">
+        <p class="v3-sol__k">Aprobación</p>
+        <div class="aprob-actions v3-sol__stack" id="f1-aprob-actions" style="display:none">
+          <button type="button" class="btn-aprobar" onclick="aprobarSolicitud()">✓ Aprobar solicitud</button>
+          <button type="button" class="btn-rechazar" onclick="rechazarSolicitud()">✗ Rechazar solicitud</button>
+        </div>
+        <div id="f1-anul-motivo-wrap" class="anul-motivo-box v3-sol__motivo" style="display:none">
+          <div class="anul-motivo-lbl"><!-- COPIAR texto original (index_v2.html:799) -->Motivo de anulación</div>
+          <div id="f1-anul-motivo-txt" class="anul-motivo-txt"></div>
+          <button type="button" class="v3-sol__btn v3-sol__btn--sm" onclick="editarMotivoAnulacion()" title="Registrar o corregir el motivo de anulación"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>Editar motivo</button>
+        </div>
+      </div>
+
+      <div class="v3-sol__panel">
+        <p class="v3-sol__k">Documentos</p>
+        <div class="v3-sol__stack">
+          <button type="button" class="v3-sol__btn" onclick="generarBorradorResolucion()" title="Genera borrador Word de Resolución de Internación"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>Generar Borrador Res.</button>
+          <button type="button" class="v3-sol__btn" onclick="generarTimbreRecepcion()" title="Genera un PDF de timbre de recepción con la fecha de recepción, anexo a la solicitud"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg>Generar Timbre Recepción</button>
+          <button type="button" class="v3-sol__btn v3-sol__btn--gold" onclick="abrirEnvioResolucionIngreso()" title="Envía por correo al importador la Resolución de Ingreso firmada, adjuntando el documento"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Enviar Resolución al Importador</button>
+        </div>
+      </div>
+
+      <div class="v3-sol__panel v3-sol__panel--danger">
+        <p class="v3-sol__k">Anulación</p>
+        <div class="anular-actions v3-sol__stack" id="f1-anular-wrap" style="display:none">
+          <button type="button" class="btn-anular" onclick="anularSolicitud()">⊗ Anular solicitud</button>
+        </div>
+        <div class="v3-sol__stack">
+          <button type="button" class="v3-sol__btn v3-sol__btn--danger" onclick="anularSolicitudDirecto()" title="Marca como Anulada en el registro (solo cambia el Status, sin correo al importador)">⊗ Anular registro</button>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+
+  <div class="stage-nav v3-sol__nav">
+    <span class="stage-pg">1 / 7</span>
+    <button class="v3-sol__btn v3-sol__btn--primary" onclick="goStage(2)">II. Resolución &#8594;</button>
+  </div>
+
+</div>
