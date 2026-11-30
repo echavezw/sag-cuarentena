@@ -10,11 +10,15 @@
 - Incluido en el mockup (pantalla 3). Mínimo de días por tipo ya existe en `MIN_COND` (V:60, H:30, B:30/15, F:30, N:30, E:15).
 - Falta definir por tipo: tejido a muestrear, N° de plantas por muestra, temperatura/fotoperiodo y técnica.
 
-## Solicitud de cambio de condiciones no se refleja como «solicitada»
-Hallazgos (revisión de código, sin probar con datos reales):
-1. `recargar()` (index_v2.html ~5831) reconstruye `anRows` sin `condSolicitada`; el siguiente Guardar escribe '' en `Cond Ambiental Solicitada` (~11333) y borra la marca.
-2. `_dedupAnByType` (~6552) no incluye `condSolicitada` en los campos que fusiona.
-3. Etapa IV (tabla de análisis) no muestra en ninguna columna que el cambio fue solicitado (solo CCAA est. y CCAA real).
-4. Alerta R2 «CCAA vencida sin registrar» (~14378) ignora `Cond Ambiental Solicitada`.
-5. Seguimiento solo marca «Solicitada» si la etiqueta guardada coincide con la condición requerida (una sola por fila; la siguiente solicitud la sobrescribe). La bitácora `CambiosCondicionAmbiental` guarda todas pero ninguna vista la lee.
-Pendiente: confirmar qué pantalla es «Detalle por cubículo» y corregir.
+## Capacidad › Detalle por cubículo: solicitud de cambio aparece como no solicitada
+Hallazgos sobre la versión desplegada (workers.dev, archivos js/*.js). No verificado con la planilla real. El repo de GitHub está desactualizado (monolito antiguo): no usarlo como fuente.
+1. `js/80-inicio.js:764`: toma la `Cond Ambiental Solicitada` de la primera fila con valor (`break`). La columna solo se escribe en las filas del análisis solicitado, así que otras filas pueden tener valores viejos. Corregir: usar la solicitud más reciente que coincida con el análisis que toca (como ya hace el badge de Etapa IV en `js/43-cond-ambiental.js`).
+2. `js/10-core.js:1528`: la recarga post-guardado no incluye `condSolicitada`; el siguiente Guardar escribe vacío (`js/40-calendar.js:523`) y borra la marca.
+3. Capacidad no lee la hoja `CambiosCondicionAmbiental` (guarda todas las solicitudes). Usarla como respaldo.
+4. Alerta «CCAA vencida sin registrar» y Etapa IV: revisar que muestren «Solicitada».
+- Caso a comprobar: Res. 9356 y 9358 (cubículos 6.2 y 6.6): ¿existe la solicitud en `CambiosCondicionAmbiental`?
+- Entrega: archivos completos en .zip con SHA-256 y script PowerShell de deploy (wrangler) desde el PC del trabajo, partiendo de `cf-deploy\public`.
+- **Bloqueado:** el deploy requiere el PC del trabajo. Hacerlo allí.
+
+## Revisar el mockup de pago contra módulos existentes
+La versión desplegada ya tiene `js/60-core-bloqueante.js` (bloquea TDM y SPS si falta CORE en un análisis anterior) y `js/92-sps-sin-pago.js` (alerta a los 15 días sin CORE). Ajustar `mockups/mockup_pago_analisis.html` contra eso antes de pasarlo al chat de diseño.
