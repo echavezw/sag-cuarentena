@@ -440,7 +440,7 @@ async function anularSolicitudDirecto() {
   if(String(stActual).trim() === _ST_ANULADA){
     setS('Este registro ya está marcado como Anulada.','warn'); return;
   }
-  const nRes = (document.getElementById('f1-nres')?.value||'').trim();
+  const nRes = (document.getElementById('f1-nres')?.value||document.getElementById('f2-nres')?.value||'').trim();
   const etiqueta = nRes ? `Res. N° ${nRes}` : `Solicitud N° ${nSol}`;
   const motivoTxt = await _pedirMotivoAnulacion('');
   if(motivoTxt===null) return;        // canceló

@@ -32,7 +32,7 @@ Generado automáticamente de `public/index_v2.html` (producción 2026-11-29; el 
 | `f1-cp2-nombre` | Contraparte Cuarentena | input text | list="cp-dl" | — | — |
 | `f1-cp2-tel` | Teléfono | input text | — | — | — |
 | `f1-cp2-email` | Email | input email | — | — | — |
-| `f1-prov` | Nombre Proveedor | input text | placeholder="Ingrese o seleccione" list="prov-dl" | `oninput`→onProv | — |
+| `f1-prov` | Nombre Proveedor | input text | placeholder="Ingrese o seleccione" list="prov-dl" | `oninput`→cacheField, onProv | — |
 | `f1-prov-ciudad` | Ciudad | input text | — | — | — |
 | `f1-pais` | * Pais Origen | select | — | `onchange`→onPais | ⚠ en el HTML solo hay la opción base; el JS agrega el resto · (value vacío)=— Seleccionar — |
 | `f1-zona-ce` | Zona CE AUTO | input text | readonly | — | — |
@@ -218,7 +218,7 @@ Solo se listan las que llevan algún atributo. Los atributos van completos (solo
   733  <div class="ff c2">
   733  <label class="lbl">
   734  <div style="display:flex;gap:6px">
-  735  <input id="f1-prov" oninput="cacheField('f1-prov')" list="prov-dl" placeholder="Ingrese o seleccione" style="flex:1" oninput="onProv()">
+  735  <input id="f1-prov" oninput="cacheField('f1-prov');onProv()" list="prov-dl" placeholder="Ingrese o seleccione" style="flex:1">
   736  <button class="btn btn-gh btn-sm" onclick="agregarNuevo('proveedor')" title="Agregar nuevo proveedor">
   738  <datalist id="prov-dl">
   739  <div class="ff c1 ff-secondary">

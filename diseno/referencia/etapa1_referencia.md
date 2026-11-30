@@ -56,7 +56,7 @@ Texto «Identificación del material a ingresar. Hasta 40 registros.» (**el có
 - `cacheField` en `f1-prov`, `f1-cda`, `f1-cert-fito`.
 - Los avisos usan `setS(texto, 'warn'|'err'|'ok')`.
 
-## 6. Dos errores del HTML actual (conviene corregirlos al rediseñar)
+## 6. Dos errores del HTML que ya se corrigieron (2026-11-30; el index del repo ya los trae corregidos)
 1. `f1-prov` tiene **dos atributos `oninput`** (`cacheField('f1-prov')` y `onProv()`); el navegador usa solo el primero, así que **al escribir el proveedor no se ejecuta `onProv`** (que completa la ciudad). Solo corre si se llama desde otro sitio. Verificado en el HTML (index_v2.html, id `f1-prov`).
 2. `anularSolicitudDirecto` busca `#f1-nres`, que no existe (el N° de resolución está en `#f2-nres`), así que la etiqueta siempre dice «Solicitud N°…». Verificado (0 ocurrencias de `id="f1-nres"`).
 
