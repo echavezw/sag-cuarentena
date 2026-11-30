@@ -8,7 +8,7 @@
 
 ## Estado (verificado en vivo el 2026-11-30)
 - Desplegado y coincidente con el repo: Fases de seguridad 0-1d, Propuestas de voz, proxy de Claude (Worker + app), rediseño v3 de las Etapas I, II, III, IV, V, VI y VII (VII desplegada el 2026-11-30 según el usuario; no verificada en vivo por Code).
-- Rediseño v3 completo (Etapas I-VII). Producción tenía `v3-etapa3.css` después de `v3-etapa1.css` en el `<head>`; el repo `public/` ya replica ese orden. Textos literales restaurados en VII: «Status» y «Datos de Firma».
+- Rediseño v3 completo (Etapas I-VII) y, desde 2026-11-30, **Capacidad** (Prioridad 2, desplegada según el usuario; no verificada en vivo por Code; fuente en `diseno/v3/etapa8_capacidad/`, CSS `public/css/v3-capacidad.css`). Inventarios para el chat de diseño: `referencia/controles/capacidad_controles.md` y `referencia/capacidad_referencia.md`. Aviso: `tema-institucional.css` usa `!important` en `.cap-grid2`, `.cap-linea` y `.cap-plano .cap-cub`; el CSS v3 los neutraliza. Etapas I-VII: Producción tenía `v3-etapa3.css` después de `v3-etapa1.css` en el `<head>`; el repo `public/` ya replica ese orden. Textos literales restaurados en VII: «Status» y «Datos de Firma».
 - Pendiente de prueba con sesión y datos reales (nada de esto se pudo verificar sin sesión de Google): Etapas I-VII v3 con una cuarentena real; extracción con IA; «Anular registro» (ahora anula todas las filas de la resolución); tabla de la Etapa IV con columnas fijas y arrastre.
 
 ## Método de trabajo con el chat de diseño
