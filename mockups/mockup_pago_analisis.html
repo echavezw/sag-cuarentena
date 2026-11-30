@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup — Pago de análisis anterior</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--az:#005691;--az2:#006cb8;--rj:#ef3f44;--am:#b45309;--ok:#16a34a;--tx:#0F172A;--g50:#F5F6F7;--g100:#ECEEF1;--g200:#D4D8DE;--g400:#8C94A0;--g600:#4A5568;--bg:#F6F4EF;--sh:0 2px 12px rgba(0,0,0,.07);--sh2:0 4px 20px rgba(0,0,0,.10)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:13px/1.5 'IBM Plex Sans',sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:18px;margin:0 0 4px}h2{font-size:15px;margin:34px 0 4px;color:var(--az)}
+.sub{color:var(--g600);font-size:12px;margin-bottom:12px}
+.mono{font-family:'IBM Plex Mono',monospace}
+.card{background:#fff;border:1px solid var(--g200);border-radius:10px;box-shadow:var(--sh);padding:14px 16px;margin-bottom:12px}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:500;padding:2px 8px;border-radius:99px;border:1px solid}
+.tag svg{width:12px;height:12px}
+.pag{color:var(--ok);background:#f0fff4;border-color:#86efac}
+.pen{color:#b91c1c;background:#fff0f0;border-color:#fca5a5}
+.nap{color:var(--g600);background:var(--g50);border-color:var(--g200)}
+.adv{color:var(--am);background:#fffbeb;border-color:#fcd34d}
+svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px}
+.btn{font:500 12px 'IBM Plex Sans';border-radius:6px;padding:6px 12px;border:1px solid var(--az);background:var(--az);color:#fff}
+.btn.sec{background:#fff;color:var(--az)}.btn.dis{background:var(--g100);border-color:var(--g200);color:var(--g400)}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{background:var(--g50);text-align:center;font-weight:600;padding:8px;border-bottom:1px solid var(--g200);color:var(--g600)}
+td{padding:8px;border-bottom:1px solid var(--g100);text-align:center;vertical-align:middle}
+td.l,th.l{text-align:left}
+tr.blk td{background:#fff7f7}
+.banner{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#fff0f0;border:1px solid #fca5a5;color:#991b1b;border-radius:6px;padding:9px 12px;font-size:12px;margin-bottom:10px}
+.pill-pend{background:#fffbeb;border:1px dashed #fcd34d;color:var(--am);border-radius:6px;padding:2px 8px;font-size:11px;font-weight:600}
+.tf{height:26px;border:1px dashed var(--g200);border-radius:6px;color:var(--g400);font-size:11px;display:flex;align-items:center;justify-content:center}
+.cuar{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.cuar b{font-size:14px}.chain{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.step{border:1px solid var(--g200);border-radius:6px;padding:5px 9px;font-size:11px;background:var(--g50)}
+.step.now{border-color:var(--az);background:#eaf4fb}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--g600);margin-top:8px}
+.note{font-size:11.5px;color:var(--g600);background:#fff;border-left:3px solid var(--az);padding:8px 12px;border-radius:0 6px 6px 0;margin:10px 0}
+.scroll{overflow-x:auto}
+</style></head><body><div class="wrap">
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+</defs></svg>
+
+<h1>Mockup — Pago del análisis anterior</h1>
+<div class="sub">Propuesta para aprobación. No modifica <span class="mono">index_v2.html</span>. Datos de ejemplo (ficticios). Las 3 pantallas siguen el estilo ECA (IBM Plex, azul #005691, íconos lineales).</div>
+
+<div class="note"><b>Regla propuesta.</b> Para cada análisis, se revisan los análisis anteriores del mismo registro (N° de análisis menor). <b>Pagado</b> = tiene CORE/Factura. <b>Pendiente de pago</b> = fue analizado o enviado y no tiene CORE/Factura. <b>No aplica</b> = es el primer análisis o es Tipo Cuarentena FILTRO. Si hay pendientes, la toma de muestra queda <b>bloqueada</b> y la cuarentena se marca en rojo. Hoy el sistema ya avisa y bloquea TDM/SPS por CORE faltante; esto lo lleva a terreno, a la programación y a Análisis.</div>
+
+<!-- ============ PANTALLA 1 ============ -->
+<h2>1 · Hoja de terreno (muestreos programados)</h2>
+<div class="sub">Cada cuarentena a muestrear muestra la cadena de análisis y el estado de pago de los anteriores. Así se ve antes de salir a terreno.</div>
+
+<div class="card">
+  <div class="banner"><span><svg><use href="#i-lock"/></svg> <b>2 de 5 cuarentenas programadas no se pueden muestrear:</b> tienen CORE pendiente de análisis anteriores.</span><button class="btn sec"><svg><use href="#i-mail"/></svg> Avisar a importadores</button></div>
+
+  <div class="card" style="border-color:#fca5a5">
+    <div class="cuar"><div><b class="mono">Res. 1234|2026</b> · Vivero Los Andes · Cub. <span class="mono">6.10</span> · Prunus persica<br><span class="sub">Muestreo programado: 03-12-2026 · Análisis a tomar: Hongo (N° 3)</span></div>
+    <span class="tag pen"><svg><use href="#i-lock"/></svg> Bloqueada — no muestrear</span></div>
+    <div class="chain">
+      <span class="step">N° 1 Virus <span class="tag pag"><svg><use href="#i-ok"/></svg> Pagado</span> <span class="mono">CORE 88412</span></span>
+      <span class="step">N° 2 Bacteria <span class="tag pen"><svg><use href="#i-x"/></svg> Pendiente de pago</span> <span class="mono">sin CORE</span></span>
+      <span class="step now">N° 3 Hongo <b>(a muestrear)</b></span>
+    </div>
+  </div>
+
+  <div class="card" style="border-color:#fca5a5">
+    <div class="cuar"><div><b class="mono">Sol. 5821</b> · Agrícola Sur · Cub. <span class="mono">2.04</span> · Malus domestica<br><span class="sub">Muestreo programado: 05-12-2026 · Análisis a tomar: Bacteria (N° 2)</span></div>
+    <span class="tag pen"><svg><use href="#i-lock"/></svg> Bloqueada — no muestrear</span></div>
+    <div class="chain">
+      <span class="step">N° 1 Virus <span class="tag pen"><svg><use href="#i-x"/></svg> Pendiente de pago</span> <span class="mono">sin CORE</span></span>
+      <span class="step now">N° 2 Bacteria <b>(a muestrear)</b></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="cuar"><div><b class="mono">Res. 1301|2026</b> · Frutales del Valle · Cub. <span class="mono">3.07</span> · Vitis vinifera<br><span class="sub">Muestreo programado: 04-12-2026 · Análisis a tomar: Virus (N° 1)</span></div>
+    <span class="tag ok pag"><svg><use href="#i-ok"/></svg> Lista para muestrear</span></div>
+    <div class="chain">
+      <span class="step now">N° 1 Virus <b>(a muestrear)</b> <span class="tag nap"><svg><use href="#i-minus"/></svg> Primer análisis</span></span>
+    </div>
+  </div>
+
+  <div class="lg"><span><span class="tag pag"><svg><use href="#i-ok"/></svg> Pagado</span> tiene CORE/Factura</span><span><span class="tag pen"><svg><use href="#i-x"/></svg> Pendiente de pago</span> analizado sin CORE</span><span><span class="tag nap"><svg><use href="#i-minus"/></svg> No aplica</span> primer análisis o FILTRO</span></div>
+</div>
+
+<!-- ============ PANTALLA 2 ============ -->
+<h2>2 · Análisis (Seguimiento de muestreo)</h2>
+<div class="sub">Se agrega la columna «Pago análisis anterior» a la tabla existente y un filtro para ver solo las bloqueadas.</div>
+<div class="card">
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;font-size:12px;align-items:center">
+    <span>Pago anterior:</span><select style="padding:6px 10px;border-radius:6px;border:1px solid var(--g200);font:12px 'IBM Plex Sans'"><option>Todos</option><option>Pendiente de pago</option><option>Pagado</option></select>
+    <label><input type="checkbox" checked> Ocultar cerradas</label>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th class="l">Res./Sol.</th><th class="l">Importador</th><th>Cubículo</th><th class="l">Especie</th><th>Análisis</th><th>Muestreo est.</th><th>Estado muestreo</th><th>Pago análisis anterior</th></tr></thead>
+    <tbody>
+      <tr class="blk"><td class="l mono">1234|2026</td><td class="l">Vivero Los Andes</td><td class="mono">6.10</td><td class="l">Prunus persica</td><td>Hongo</td><td class="mono">03-12-2026</td><td><span class="tag adv"><svg><use href="#i-clock"/></svg> Pendiente</span></td><td><span class="tag pen"><svg><use href="#i-x"/></svg> N° 2 Bacteria sin CORE</span></td></tr>
+      <tr class="blk"><td class="l mono">Sol. 5821</td><td class="l">Agrícola Sur</td><td class="mono">2.04</td><td class="l">Malus domestica</td><td>Bacteria</td><td class="mono">05-12-2026</td><td><span class="tag adv"><svg><use href="#i-clock"/></svg> Pendiente</span></td><td><span class="tag pen"><svg><use href="#i-x"/></svg> N° 1 Virus sin CORE</span></td></tr>
+      <tr><td class="l mono">1301|2026</td><td class="l">Frutales del Valle</td><td class="mono">3.07</td><td class="l">Vitis vinifera</td><td>Virus</td><td class="mono">04-12-2026</td><td><span class="tag adv"><svg><use href="#i-clock"/></svg> Pendiente</span></td><td><span class="tag nap"><svg><use href="#i-minus"/></svg> No aplica</span></td></tr>
+      <tr><td class="l mono">1188|2026</td><td class="l">Agrícola Norte</td><td class="mono">1.02</td><td class="l">Citrus limon</td><td>Hongo</td><td class="mono">10-12-2026</td><td><span class="tag adv"><svg><use href="#i-clock"/></svg> Pendiente</span></td><td><span class="tag pag"><svg><use href="#i-ok"/></svg> Pagado</span></td></tr>
+    </tbody></table></div>
+  <div style="margin-top:12px;display:flex;gap:8px"><button class="btn sec"><svg><use href="#i-mail"/></svg> Avisar CORE pendiente</button><button class="btn dis" disabled>Programar muestreo (bloqueado)</button></div>
+</div>
+
+<!-- ============ PANTALLA 3 (PENDIENTE) ============ -->
+<h2>3 · Cuadro de muestreo y condiciones ambientales por tipo de análisis <span class="pill-pend">PENDIENTE</span></h2>
+<div class="sub">Tabla de referencia para la hoja de terreno. Las celdas en gris punteado están por definir: no las inventé, hay que completarlas con el procedimiento SAG.</div>
+<div class="card scroll"><table>
+  <thead><tr><th class="l">Tipo de análisis</th><th>Mín. días en condiciones ambientales antes del muestreo</th><th>Tejido / órgano a muestrear</th><th>N° de plantas por muestra</th><th>Temperatura / fotoperiodo</th><th>Técnica</th></tr></thead>
+  <tbody>
+    <tr><td class="l"><b>Virus</b></td><td class="mono">60 <span class="tag pag" style="font-size:10px">código</span></td><td><div class="tf">Por definir</div></td><td><div class="tf">Por definir</div></td><td><div class="tf">Por definir</div></td><td><div class="tf">Por definir</div></td></tr>
+    <tr><td class="l"><b>Hongo</b></td><td class="mono">30 <span class="tag pag" style="font-size:10px">código</span></td><td><div class="tf">Por definir</div></td><td><div class="tf">Por definir</div></td><td><div class="tf">Por definir</div></td><td><div class="tf">Por definir</div></td></tr>
+    <tr><td class="l"><b>Bacteria</b></td><td class="mono">30 (15 si hay Hongo) <span class="tag pag" style="font-size:10px">código</span></td><td><div class="tf">Por definir</div></td><td><div class="tf">Por definir</div></td><td><div class="tf">Por definir</div></td><td><div class="tf">Por definir</div></td></tr>
+    <tr><td class="l"><b>Fitoplasma</b></td><td class="mono">30 <span class="tag pag" style="font-size:10px">código</span></td><td><div class="tf">Por definir</div></td><td><div class="tf">Por definir</div></td><td><div class="tf">Por definir</div></td><td><div class="tf">Por definir</div></td></tr>
+    <tr><td class="l"><b>Nematodos</b></td><td class="mono">30 <span class="tag pag" style="font-size:10px">código</span></td><td><div class="tf">Por definir</div></td><td><div class="tf">Por definir</div></td><td><div class="tf">Por definir</div></td><td><div class="tf">Por definir</div></td></tr>
+    <tr><td class="l"><b>Entomológico</b></td><td class="mono">15 <span class="tag pag" style="font-size:10px">código</span></td><td><div class="tf">Por definir</div></td><td><div class="tf">Por definir</div></td><td><div class="tf">Por definir</div></td><td><div class="tf">Por definir</div></td></tr>
+  </tbody></table>
+  <div class="sub" style="margin-top:10px">La etiqueta «código» indica que el valor viene de <span class="mono">MIN_COND</span> en <span class="mono">index_v2.html</span> (V:60, H:30, B:30/15, F:30, N:30, E:15). Esos días son el mínimo entre el cambio de condiciones (CCAA) y el muestreo.</div>
+</div>
+
+<h2>Pendientes de implementación</h2>
+<div class="card"><ol style="margin:0;padding-left:18px">
+<li>Aprobar este mockup (regla de «pagado» y bloqueo).</li>
+<li>Decidir si «pagado» = CORE/Factura ingresado, o se agrega una columna nueva al final del Sheet (ej. «Fecha pago análisis»).</li>
+<li>Completar el cuadro de muestreo y condiciones ambientales (celdas «Por definir»).</li>
+<li>Implementar en hoja de terreno, programación y Análisis.</li>
+</ol></div>
+</div></body></html>
