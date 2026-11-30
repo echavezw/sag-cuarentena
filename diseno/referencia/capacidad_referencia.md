@@ -1,5 +1,5 @@
 # Capacidad (stage-capacidad): referencia de rediseño
-Producción `public/` 2026-11-29. Solo lectura, sin datos reales. Stage en index_v2.html:1694-1739; JS en js/48-capacidad.js (pestaña Ocupación) y js/80-inicio.js (pestaña Condición ambiental). Título «Capacidad de Cubículos», subtítulo «Disponibilidad actual, liberaciones proyectadas y demanda comprometida».
+Producción `public/` 2026-11-30 (revisada de nuevo). Solo lectura, sin datos reales. **Para tipos, atributos, manejadores con argumentos y etiquetas literales usar `controles/capacidad_controles.md`** (exacto, generado del HTML); aquí van los comportamientos. Stage en index_v2.html:1900-1946 (antes decía 1694-1739); JS en js/48-capacidad.js (pestaña Ocupación) y js/80-inicio.js (pestaña Condición ambiental). Título «Capacidad de Cubículos», subtítulo «Disponibilidad actual, liberaciones proyectadas y demanda comprometida».
 
 ## 1. Pestañas y barra
 Cabecera: «Actualizar» → `capRender();capCargarRecepcion()` · «Excel» → `capExportarExcel()`. Pestañas `#cap-tabs` (`capTab(k)`, js/80-inicio.js:820; botón activo por `dataset.k`): **Ocupación y proyección** (`capTab('ocup')` → `#cap-p-ocup`) y **Condición ambiental** (`capTab('cond')` → `#cap-p-cond`, nace `hidden` y lo llena `condRender()`).
@@ -85,3 +85,67 @@ Cada control recalcula todo (`capRender`); chips de invernaderos activos/inactiv
   // Mapa por invernadero
   const porInv = {};
 ```
+
+---
+## 7. Qué calcula cada vista y de dónde saca los datos
+**Ocupación y proyección** (`_capCalcular`, js/48-capacidad.js:88): lee `gsData` (hoja Detalle) y `_matData` (Material, solo para sumar plantas si el Detalle no trae «N° Plantas») a través de `_capRegistros()` (:25), que agrupa filas por registro (`R<Res.>`; o `S<Solicitud>` si no hay Res.) y calcula por registro: ingreso, levantamiento, vigencia de la resolución, cubículos (`_cubiculosDeFilas`, js/10-core.js:482), complementario pendiente, `cerrado`, `term` (terminada/liberada y aún no entregada), `filtro`, plantas.
+- *Ocupación hoy:* registros con ingreso y cubículo en un invernadero activo, filtrados por «Registros desde año». Un cubículo se libera el mes de la mayor «Fecha aprox. Levant.» de sus ocupantes; si ya pasó y no está entregada sigue ocupado y se proyecta libre desde el mes siguiente («vencido»). Con muestreos pendientes el levantamiento pasa a ser el último muestreo pendiente (`levExt`). Las terminadas por entregar (`soloTerm`) siguen ocupando.
+- *Demanda comprometida:* registros sin ingreso, no cerrados, resolución no vencida, sin cuarentena de filtro, con referencia de fecha no mayor a 180 días atrás. Cada una ocupa 1 cubículo (o comparte: agrupa por zona de origen y mes de llegada hasta «máx. plantas») durante la permanencia mínima.
+- *Meses:* para cada mes del horizonte: ocupados, comprometidos, libres = capacidad − ocupados − comprometidos; `minM` = mes con menos libres.
+- *Veredicto* (js/48-capacidad.js:191-205): `libres mínimos < umbral` → err; `< 2 × umbral` → warn; si no → ok; sin invernaderos activos → g600.
+**Condición ambiental** (`condRender`, js/80-inicio.js:827; `_condCubiculos`, :791): solo lectura sobre `gsData` vía `_capRegistros()` (excluye cerrados, filtro y sin ingreso) y las funciones `_condGruposAnalisis` (:727), `_condActualDe` (:751) y `_condEstadoRegistro` (:757). «Está en» = condición del último cambio con Fecha Real de CCAA (si no hay, Normal); «Debería estar en» = condición del primer análisis aún sin toma de muestra, desde que llega su fecha estimada de CCAA; estados: ok, vencido, solicitado, proximo (≤ 7 días), conflicto (cuarentenas del mismo cubículo que exigen distinto), normalizar. Prioridad de estado por cubículo: conflicto < vencido < solicitado < próximo < normalizar < ok.
+
+## 8. Parámetros: dónde se editan, cuáles son y quién los lee
+Se editan en `<details class="cap-param">` («Parámetros de cálculo», HTML 1918-1928). Todos llaman `capRender()`.
+| Parámetro | id | Valor inicial | Lo lee |
+|---|---|---|---|
+| Horizonte | `cap-hor` | 12 | `_capCalcular` (:91) |
+| Invernaderos activos | `cap-inv` (el JS pinta los chips; no es un input) | [2,3,6,7] | `_getInvernaderosActivos()` (js/61-invernadero.js:10); se guarda en `localStorage` `eca_inv_activos_v2`; lo comparten Alertas › Disponibilidad y Capacidad. Cambia con `capToggleInv(n)` (js/48-capacidad.js:175) o `toggleInvernaderoActivo(n)` (61-invernadero.js) |
+| Mínimo libres (umbral) | `cap-umb` | 5 | `_capCalcular` (:92); veredicto, KPI «Mínimo proyectado», gráfico (línea y cifra roja) |
+| Permanencia mínima | `cap-perm` | 12 | `_capCalcular` (:93) |
+| Registros desde año | `cap-anio` | 2023 | `_capCalcular` (:94); **también** js/91-consultas-rapidas.js:67 (`anioMin()`) y js/51-importadores.js:57; js/52-seguimiento-herramientas.js:1007 lo **escribe** (si está vacío o en 2023) |
+| Incluir sin resolución | `cap-sinres` | marcado | `_capCalcular` (:95) |
+| Compartir cubículo | `cap-comp` | desmarcado | `_capCalcular` (:96) |
+| Máx. plantas por cubículo | `cap-maxpl` | 80 | `_capCalcular` (:97) |
+**Dependencia a respetar en el rediseño:** `_capCalcular()` lee estos inputs con `document.getElementById(id).value` y se llama también desde fuera de Capacidad: **Inicio** (js/80-inicio.js:352 y :580), **Consultas rápidas** (js/91-consultas-rapidas.js:73) y `capExportarExcel`. Los 7 inputs deben seguir existiendo en el DOM con esos ids (aunque estén en un `<details>` cerrado u ocultos); si falta uno, `_capCalcular` lanza error (Inicio y Consultas lo capturan con `try/catch` y muestran vacío). `capRender` sale sin hacer nada si falta `#cap-kpis`.
+Funciones que usan los resultados: `capRender` (:182), `_capTablaLib` (:289) y `_capTablaPend` (:309), estas dos **reutilizadas por Inicio** (js/80-inicio.js:343-366) con el mismo markup, `capExportarExcel` (:357).
+
+## 9. Habilitación puntual de envío: ya no está en Capacidad
+Hoy vive en **Importadores › pestaña «Acceso al portal»** (`#imp-p-acc`), index_v2.html:1838-1848 (comentario «trasladada desde Capacidad»). Es una `.cap-card` con `#hab-rut` (texto), `#hab-dias` (número 1–60, valor 7), `#hab-motivo` (texto), botón «Habilitar» → `habGuardar()` y la lista `#hab-lista`. Está documentada en `importadores_referencia.md:27`. **Si el plan era moverla, ya está movida.** JS que la usa:
+- `habCargar()` (js/50-tramites.js:309): POST `listarHabilitaciones`; pinta `table.cap-tbl` (RUT, Importador, Hasta, Motivo y botón «Quitar» → `habGuardar(rut,0)`) o `.cap-note` («No hay importadores habilitados.» / error).
+- `habGuardar(rut,dias,motivo)` (:320): POST `habilitarEnvio`; exige RUT y, si días > 0, motivo (avisos con `setS`); limpia `hab-rut` y `hab-motivo` y recarga la lista.
+- Se invocan al abrir la pestaña (js/51-importadores.js:37), desde el botón «Actualizar» del encabezado de Importadores (index_v2.html:1825) y desde la ficha de un importador (js/51-importadores.js:229-233: abre la pestaña, rellena `hab-rut` y enfoca `hab-motivo`).
+- js/84-correos.js:337-356 **envuelve `window.fetch`**: cuando el cuerpo incluye `habilitarEnvio` con días > 0 y la respuesta es ok, ofrece abrir en Outlook el borrador del aviso (`cmailOfrecerBorradorHabilitacion`).
+- El comentario de js/50-tramites.js:308 («se usa desde Capacidad») está obsoleto.
+- Reutiliza clases de Capacidad (`.cap-card`, `.cap-sub`, `.cap-filtros`, `.cap-tbl`, `.cap-note`): si se reestilizan o renombran, hay que cubrir también esta tarjeta.
+
+## 10. Mapa de cubículos: funciones
+`capRender` (js/48-capacidad.js:182) define `_tile(n,i)` (:249, una celda), `_invCard(n)` (un invernadero) y arma `#cap-map` (:277): columna izquierda `[7,6,5]`, derecha `[1,2,3]`, fondo `[4]`, solo los invernaderos activos; los inactivos van como enlaces en `#cap-inact` (dentro de la leyenda del mapa, HTML 1935, no dentro del plano). Cada invernadero tiene 10 cubículos `N.1`–`N.10`: fila «IMP» con 1,3,5,7,9 arriba, `.cap-pasillo` «PASILLO» al centro, fila «PAR» con 2,4,6,8,10 abajo. Estados de celda: libre, ocup, pronto, venc, term (el CSS también define `.off`, que este JS no usa). El contador de la cabecera (`ocupados/10`) cuenta cubículos con ocupante o terminada. Clic en una celda con registro → `capAbrir(clave)` (:322) → resumen de solo lectura (`_rzAbrirFilas`) o, si no existe, `cargarFilaMulti` + `goStage`.
+
+## 11. Colores y badges que viven en el JS (hay que cubrirlos en el CSS)
+**Ocupación** (js/48-capacidad.js)
+- Veredicto: clases CSS variables `--ok/--warn/--err/--g600` y fondos `--ok-bg/--warn-bg/--err-bg/--g100`, aplicadas por `style` en línea.
+- KPIs (borde superior 4 px y número): #005691 · #C2416B (Por llegar) · #ef3f44 (mínimo bajo umbral; vencidos) · #1E3A5F (≤ 90 días) · #64748B (vencidos sin pendientes).
+- Anillo SVG: Ocupados #2B4C7E · Por liberar ≤ 90 d #7C93B5 · Levant. vencido #ef3f44 · Terminadas #2E9E6B · Libres #CFE2F5 · pista #EDF1F5 · cifra central #0F172A.
+- Gráfico SVG: inactiva #f1f5f9 · ocupados #2B4C7E · comprometidos #F4A3AD · libres #CFE2F5 · rejilla #e5e7eb · ejes #94a3b8/#475569 · umbral #005691 · cifra roja #ef3f44.
+- Badges `.cap-bdg` (CSS en tema-institucional.css:99-100): `cap-b-ok` (ok-bg/ok), `cap-b-w` (warn-bg/warn), `cap-b-e` (err-bg/err), `cap-b-i` (gds/nv), `cap-b-g` (g100/g600). Usos: Terminada · a liberar/entregar (ok) · sin fecha (g) · Vencido N d (e) · Muestreo atrasado (w) · N d (w si ≤ 90, si no g) · Estado de solicitud (ok si «vigente», i si «firma», si no w) · comparte (i) · sin ingreso (e).
+- `#cap-recepcion` (`_capPintarRecepcion`): ABIERTA `--ok-bg/--ok`; CERRADA `--err-bg/--err`; sin dato `--g100/--g600`.
+- **Incoherencia en el HTML estático:** la leyenda del gráfico (HTML 1933) pinta «Ocupados (actuales)» con #ef3f44, pero el gráfico y el anillo usan #2B4C7E.
+- Las celdas del mapa se colorean solo por CSS (`.cap-cub.<estado>`, tema-institucional.css:265-279 con `!important`, y reglas antiguas en :88-93 que esas pisan). La leyenda usa `i.lg-ocup/lg-pronto/lg-venc/lg-term/lg-libre` (CSS :274-277 y :345).
+**Condición ambiental** (js/80-inicio.js): `_COND_COLOR` (:717) Virus #CFE3F7/#0C447C · Hongo #DCD9FB/#3C3489 · Bacteria #F6D5C9/#993C1D · Normal #E7E4DA/#444441; KPIs #15803D · #C81E24 (vencido, si > 0) · #B45309 (solicitado, próximo) · #7A2E8E (conflicto) · #005691 (cero y «normalizar»); color del texto de estado en la tabla: vencido #C81E24 · solicitado #B45309 · conflicto #7A2E8E · próximo #B45309 · normalizar #475569 · ok #15803D; pie de cada celda del mapa: conflicto #7A2E8E, vencido color de la condición exigida, solicitado/próximo #B45309, normalizar #64748B, correcto #15803D.
+
+## 12. Estilos en línea que escribe el JS
+- Ocupación: `style` del veredicto (`background:var(--…bg);border-color:var(--…)`), de su ícono (`background`) y título (`color`); `border-top:4px solid <color>` y `color` en cada KPI; atributos SVG (anillo y gráfico); `style="width:<pct>%"` en `.cap-cub .bar`; `#cap-recepcion` (`background` y `color`); botón «Cerrar recepción» con `border-color/color:var(--err)`. **No hay centrado ni anchos de celda en línea** en las tablas de Ocupación (`.cap-tbl`, `td.m` para mono): lo da el CSS. La celda del mapa se centra con CSS (`display:flex!important`).
+- Condición ambiental: `color` en el número de cada KPI; en cada celda del mapa `.a` con `background/color` de `_COND_COLOR` y `.p` con color propio; `cond-chip` con `background/color` y, a veces, `font-weight:600`; cabeceras de la tabla con anchos en línea: Cubículo 80 px, «Está en» 150, «Debería estar en» 150, «Estado» 150, última columna 170 (Cuarentena(s) y «Por qué» sin ancho); celdas `font-weight:600` (cubículo, estado), «Por qué» con `font-size:12.5px;color:#334155`; `margin-bottom:14px` en la tarjeta del mapa, `margin-top:6px` en su nota, `margin:0` en su H3.
+
+## 13. Qué cambió respecto de la referencia anterior y de lo que pidió el chat
+- Líneas del stage: 1900-1946 (la referencia decía 1694-1739); líneas de funciones actualizadas arriba.
+- La **Habilitación puntual ya no está en Capacidad** (ver 9). La referencia anterior no la mencionaba.
+- Incoherencia de color en la leyenda del gráfico (ver 11).
+- Las clases `cap-*` también las usan **Inicio** (js/80-inicio.js:343-366, tarjetas y tablas) e **Importadores** (tarjeta de habilitación); reestilizarlas afecta esas pantallas.
+- `js/91-consultas-rapidas.js` abre Condición ambiental con `goStage('capacidad')` + `capTab('cond')` (:200); Inicio lo hace en js/80-inicio.js:642-643.
+
+## 14. Qué leí y qué no
+**Leí completo:** js/48-capacidad.js; js/80-inicio.js 690-935 (condición ambiental) y las líneas de Inicio citadas por búsqueda; js/61-invernadero.js 1-30; js/50-tramites.js 305-335; js/84-correos.js 345-358; los fragmentos citados de 10-core, 51, 52 y 91; el HTML del stage y el de Habilitación (1838-1848); selectores `.cap-*`, `.cond-*` y `.lg-*` por búsqueda en css/.
+**No leí:** `_condCondicionRequerida`, `_condCodigoAnalisis`, `_complFilaPendiente`, `_progFilaPendiente`, `_condRegistroCerrado`, `_cubiculosDeFilas` (solo sé qué devuelven); `setRecepcionSolicitudes` (js/71-portal-admin.js:124) ni el backend; los CSS completos (tema-institucional.css tiene las reglas, con duplicados y `!important`); el aspecto con datos reales (no hay sesión de Google).
+**No verificado:** que js/ y css/ de `public/` coincidan byte a byte con producción (solo se confirmó el `index_v2.html`, y con el orden de `<link>` ya corregido).
