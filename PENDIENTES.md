@@ -2,8 +2,8 @@
 
 ## Pago del análisis anterior en hoja de terreno y Análisis
 - Mockup: `mockups/mockup_pago_analisis.html` (pendiente de aprobación).
-- Regla propuesta: pagado = CORE/Factura ingresado en análisis anteriores del mismo registro; si hay pendiente, se bloquea la toma de muestra.
-- Decidir: usar CORE/Factura o agregar columna nueva al final de CANONICAL_HEADERS.
+- Regla propuesta: pagado = «Fecha pago análisis» ingresada en análisis anteriores del mismo registro; si hay pendiente, se bloquea la toma de muestra.
+- Decidido: columna nueva «Fecha pago análisis» al final de CANONICAL_HEADERS y del Sheet.
 - Implementar en hoja de terreno, programación y Análisis (Seguimiento de muestreo).
 
 ## Cuadro de muestreo y condiciones ambientales por tipo de análisis

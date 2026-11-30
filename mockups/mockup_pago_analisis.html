@@ -47,7 +47,7 @@ tr.blk td{background:#fff7f7}
 <h1>Mockup — Pago del análisis anterior</h1>
 <div class="sub">Propuesta para aprobación. No modifica <span class="mono">index_v2.html</span>. Datos de ejemplo (ficticios). Las 3 pantallas siguen el estilo ECA (IBM Plex, azul #005691, íconos lineales).</div>
 
-<div class="note"><b>Regla propuesta.</b> Para cada análisis, se revisan los análisis anteriores del mismo registro (N° de análisis menor). <b>Pagado</b> = tiene CORE/Factura. <b>Pendiente de pago</b> = fue analizado o enviado y no tiene CORE/Factura. <b>No aplica</b> = es el primer análisis o es Tipo Cuarentena FILTRO. Si hay pendientes, la toma de muestra queda <b>bloqueada</b> y la cuarentena se marca en rojo. Hoy el sistema ya avisa y bloquea TDM/SPS por CORE faltante; esto lo lleva a terreno, a la programación y a Análisis.</div>
+<div class="note"><b>Regla propuesta.</b> Para cada análisis, se revisan los análisis anteriores del mismo registro (N° de análisis menor). <b>Pagado</b> = tiene «Fecha pago análisis» (columna nueva al final del Sheet; el CORE/Factura sigue siendo el N° del documento). <b>Pendiente de pago</b> = fue analizado o enviado y no tiene «Fecha pago análisis». <b>No aplica</b> = es el primer análisis o es Tipo Cuarentena FILTRO. Si hay pendientes, la toma de muestra queda <b>bloqueada</b> y la cuarentena se marca en rojo. Hoy el sistema ya avisa y bloquea TDM/SPS por CORE faltante; esto agrega el pago real y lo lleva a terreno, a la programación y a Análisis.</div>
 
 <!-- ============ PANTALLA 1 ============ -->
 <h2>1 · Hoja de terreno (muestreos programados)</h2>
@@ -60,8 +60,8 @@ tr.blk td{background:#fff7f7}
     <div class="cuar"><div><b class="mono">Res. 1234|2026</b> · Vivero Los Andes · Cub. <span class="mono">6.10</span> · Prunus persica<br><span class="sub">Muestreo programado: 03-12-2026 · Análisis a tomar: Hongo (N° 3)</span></div>
     <span class="tag pen"><svg><use href="#i-lock"/></svg> Bloqueada — no muestrear</span></div>
     <div class="chain">
-      <span class="step">N° 1 Virus <span class="tag pag"><svg><use href="#i-ok"/></svg> Pagado</span> <span class="mono">CORE 88412</span></span>
-      <span class="step">N° 2 Bacteria <span class="tag pen"><svg><use href="#i-x"/></svg> Pendiente de pago</span> <span class="mono">sin CORE</span></span>
+      <span class="step">N° 1 Virus <span class="tag pag"><svg><use href="#i-ok"/></svg> Pagado</span> <span class="mono">pagado 12-10-2026</span></span>
+      <span class="step">N° 2 Bacteria <span class="tag pen"><svg><use href="#i-x"/></svg> Pendiente de pago</span> <span class="mono">sin fecha de pago</span></span>
       <span class="step now">N° 3 Hongo <b>(a muestrear)</b></span>
     </div>
   </div>
@@ -70,7 +70,7 @@ tr.blk td{background:#fff7f7}
     <div class="cuar"><div><b class="mono">Sol. 5821</b> · Agrícola Sur · Cub. <span class="mono">2.04</span> · Malus domestica<br><span class="sub">Muestreo programado: 05-12-2026 · Análisis a tomar: Bacteria (N° 2)</span></div>
     <span class="tag pen"><svg><use href="#i-lock"/></svg> Bloqueada — no muestrear</span></div>
     <div class="chain">
-      <span class="step">N° 1 Virus <span class="tag pen"><svg><use href="#i-x"/></svg> Pendiente de pago</span> <span class="mono">sin CORE</span></span>
+      <span class="step">N° 1 Virus <span class="tag pen"><svg><use href="#i-x"/></svg> Pendiente de pago</span> <span class="mono">sin fecha de pago</span></span>
       <span class="step now">N° 2 Bacteria <b>(a muestrear)</b></span>
     </div>
   </div>
@@ -83,7 +83,7 @@ tr.blk td{background:#fff7f7}
     </div>
   </div>
 
-  <div class="lg"><span><span class="tag pag"><svg><use href="#i-ok"/></svg> Pagado</span> tiene CORE/Factura</span><span><span class="tag pen"><svg><use href="#i-x"/></svg> Pendiente de pago</span> analizado sin CORE</span><span><span class="tag nap"><svg><use href="#i-minus"/></svg> No aplica</span> primer análisis o FILTRO</span></div>
+  <div class="lg"><span><span class="tag pag"><svg><use href="#i-ok"/></svg> Pagado</span> tiene «Fecha pago análisis»</span><span><span class="tag pen"><svg><use href="#i-x"/></svg> Pendiente de pago</span> analizado sin fecha de pago</span><span><span class="tag nap"><svg><use href="#i-minus"/></svg> No aplica</span> primer análisis o FILTRO</span></div>
 </div>
 
 <!-- ============ PANTALLA 2 ============ -->
@@ -97,12 +97,12 @@ tr.blk td{background:#fff7f7}
   <div class="scroll"><table>
     <thead><tr><th class="l">Res./Sol.</th><th class="l">Importador</th><th>Cubículo</th><th class="l">Especie</th><th>Análisis</th><th>Muestreo est.</th><th>Estado muestreo</th><th>Pago análisis anterior</th></tr></thead>
     <tbody>
-      <tr class="blk"><td class="l mono">1234|2026</td><td class="l">Vivero Los Andes</td><td class="mono">6.10</td><td class="l">Prunus persica</td><td>Hongo</td><td class="mono">03-12-2026</td><td><span class="tag adv"><svg><use href="#i-clock"/></svg> Pendiente</span></td><td><span class="tag pen"><svg><use href="#i-x"/></svg> N° 2 Bacteria sin CORE</span></td></tr>
-      <tr class="blk"><td class="l mono">Sol. 5821</td><td class="l">Agrícola Sur</td><td class="mono">2.04</td><td class="l">Malus domestica</td><td>Bacteria</td><td class="mono">05-12-2026</td><td><span class="tag adv"><svg><use href="#i-clock"/></svg> Pendiente</span></td><td><span class="tag pen"><svg><use href="#i-x"/></svg> N° 1 Virus sin CORE</span></td></tr>
+      <tr class="blk"><td class="l mono">1234|2026</td><td class="l">Vivero Los Andes</td><td class="mono">6.10</td><td class="l">Prunus persica</td><td>Hongo</td><td class="mono">03-12-2026</td><td><span class="tag adv"><svg><use href="#i-clock"/></svg> Pendiente</span></td><td><span class="tag pen"><svg><use href="#i-x"/></svg> N° 2 Bacteria sin pago</span></td></tr>
+      <tr class="blk"><td class="l mono">Sol. 5821</td><td class="l">Agrícola Sur</td><td class="mono">2.04</td><td class="l">Malus domestica</td><td>Bacteria</td><td class="mono">05-12-2026</td><td><span class="tag adv"><svg><use href="#i-clock"/></svg> Pendiente</span></td><td><span class="tag pen"><svg><use href="#i-x"/></svg> N° 1 Virus sin pago</span></td></tr>
       <tr><td class="l mono">1301|2026</td><td class="l">Frutales del Valle</td><td class="mono">3.07</td><td class="l">Vitis vinifera</td><td>Virus</td><td class="mono">04-12-2026</td><td><span class="tag adv"><svg><use href="#i-clock"/></svg> Pendiente</span></td><td><span class="tag nap"><svg><use href="#i-minus"/></svg> No aplica</span></td></tr>
       <tr><td class="l mono">1188|2026</td><td class="l">Agrícola Norte</td><td class="mono">1.02</td><td class="l">Citrus limon</td><td>Hongo</td><td class="mono">10-12-2026</td><td><span class="tag adv"><svg><use href="#i-clock"/></svg> Pendiente</span></td><td><span class="tag pag"><svg><use href="#i-ok"/></svg> Pagado</span></td></tr>
     </tbody></table></div>
-  <div style="margin-top:12px;display:flex;gap:8px"><button class="btn sec"><svg><use href="#i-mail"/></svg> Avisar CORE pendiente</button><button class="btn dis" disabled>Programar muestreo (bloqueado)</button></div>
+  <div style="margin-top:12px;display:flex;gap:8px"><button class="btn sec"><svg><use href="#i-mail"/></svg> Avisar pago pendiente</button><button class="btn dis" disabled>Programar muestreo (bloqueado)</button></div>
 </div>
 
 <!-- ============ PANTALLA 3 (PENDIENTE) ============ -->
@@ -124,7 +124,7 @@ tr.blk td{background:#fff7f7}
 <h2>Pendientes de implementación</h2>
 <div class="card"><ol style="margin:0;padding-left:18px">
 <li>Aprobar este mockup (regla de «pagado» y bloqueo).</li>
-<li>Decidir si «pagado» = CORE/Factura ingresado, o se agrega una columna nueva al final del Sheet (ej. «Fecha pago análisis»).</li>
+<li>Decidido: agregar «Fecha pago análisis» al final de CANONICAL_HEADERS y del Sheet (pagado = fecha ingresada, una por tipo de análisis, igual que SPS/CORE).</li>
 <li>Completar el cuadro de muestreo y condiciones ambientales (celdas «Por definir»).</li>
 <li>Implementar en hoja de terreno, programación y Análisis.</li>
 </ol></div>
