@@ -1,0 +1,135 @@
+/* Etapa VII · Resolución de Término — prefijo .v3-ter (estilo Solicitud C)
+   No redefine .card, .btn ni .tbl. Todo cuelga de .v3-ter. */
+
+.v3-ter{
+  --v3t-ink:#0F172A;
+  --v3t-mut:#64748B;
+  --v3t-soft:#475569;
+  --v3t-line:#E2E8F0;
+  --v3t-ctl:#CBD5E1;
+  --v3t-bg:#F8FAFC;
+  --v3t-blue:#005691;
+  --v3t-red:#c9302c;
+  --v3t-amb:#b45309;
+  --v3t-ok:#166534;
+  color:var(--v3t-ink);
+}
+
+/* Cabecera */
+.v3-ter .sec-h.v3-ter-hd{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;flex-wrap:wrap;margin:0 0 16px;padding:0;
+  background:none;border:0;box-shadow:none;
+}
+.v3-ter .v3-ter-hd-main{display:flex;align-items:center;gap:12px;min-width:0}
+.v3-ter .v3-ter-letter{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;flex:none;
+  border:1px solid var(--v3t-blue);border-radius:var(--rs,6px);
+  color:var(--v3t-blue);font-family:var(--mono);font-size:13px;font-weight:600;
+}
+.v3-ter .v3-ter-ttl{font-size:18px;font-weight:600;line-height:1.25;color:var(--v3t-ink)}
+.v3-ter .v3-ter-sub{font-size:12.5px;color:var(--v3t-mut);margin-top:2px}
+.v3-ter .v3-ter-act{display:flex;gap:6px;flex-wrap:wrap}
+
+/* Pestaña única */
+.v3-ter .tabs{display:flex;gap:4px;border-bottom:1px solid var(--v3t-line);margin:0}
+.v3-ter .tabs .tab{
+  padding:8px 14px;font-size:13px;font-weight:500;color:var(--v3t-mut);
+  background:none;border:0;border-bottom:2px solid transparent;border-radius:0;
+  box-shadow:none;cursor:pointer;margin-bottom:-1px;
+}
+.v3-ter .tabs .tab.active{color:var(--v3t-blue);border-bottom-color:var(--v3t-blue);font-weight:600}
+
+/* Tarjeta del formulario */
+.v3-ter .tab-body{
+  background:#fff;border:1px solid var(--v3t-line);border-radius:10px;
+  padding:20px 22px;margin-top:12px;box-shadow:none;
+}
+.v3-ter .info-box{
+  background:#F1F5F9;border:0;border-radius:var(--rs,6px);
+  padding:9px 12px;margin:0 0 18px;
+  font-size:12.5px;line-height:1.45;color:var(--v3t-soft);
+}
+.v3-ter hr.divider{border:0;border-top:1px solid var(--v3t-line);margin:20px 0;height:0;background:none}
+.v3-ter .v3-ter-gh{
+  margin:0 0 10px;font-size:12px;font-weight:600;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--v3t-mut);
+}
+
+/* Rejilla: 4 columnas; .c1–.c3 ocupan 1; .c4 ocupa toda la fila */
+.v3-ter .fg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 16px}
+.v3-ter .fg>.ff,
+.v3-ter .fg>.ff.c1,
+.v3-ter .fg>.ff.c2,
+.v3-ter .fg>.ff.c3{grid-column:span 1;min-width:0}
+.v3-ter .fg>.ff.c4{grid-column:1 / -1}
+
+.v3-ter .lbl{
+  display:block;margin:0 0 4px;font-size:12px;font-weight:500;
+  color:var(--v3t-mut);line-height:1.3;
+}
+.v3-ter .lbl .req{color:var(--v3t-red);margin-left:2px}
+
+.v3-ter .ff input,
+.v3-ter .ff select,
+.v3-ter .ff textarea{
+  display:block;width:100%;box-sizing:border-box;
+  height:34px;padding:0 10px;
+  border:1px solid var(--v3t-ctl);border-radius:var(--rs,6px);
+  background:#fff;color:var(--v3t-ink);
+  font:inherit;font-size:13px;line-height:1.3;box-shadow:none;
+}
+.v3-ter .ff textarea{height:auto;min-height:74px;padding:8px 10px;resize:vertical}
+.v3-ter .ff input:focus,
+.v3-ter .ff select:focus,
+.v3-ter .ff textarea:focus{
+  outline:0;border-color:var(--v3t-blue);box-shadow:0 0 0 3px rgba(0,86,145,.12);
+}
+.v3-ter .ff input::placeholder,
+.v3-ter .ff textarea::placeholder{color:#94A3B8}
+.v3-ter .ff-primary input{font-family:var(--mono);font-weight:600}
+
+/* Insignia de Status (la pinta updateStatusBadge con badge + badge-ok|err|warn|nv) */
+.v3-ter #f6-stat-badge{display:flex;align-items:center;min-height:34px}
+.v3-ter #f6-stat-badge .badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:3px 10px;border:0;border-radius:999px;
+  font-size:12px;font-weight:600;line-height:1.4;white-space:nowrap;
+  background:#F1F5F9;color:var(--v3t-soft);
+}
+.v3-ter #f6-stat-badge .badge::before{
+  content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none;
+}
+.v3-ter #f6-stat-badge .badge-ok{background:#F0FDF4;color:var(--v3t-ok)}
+.v3-ter #f6-stat-badge .badge-err{background:#FEF2F2;color:var(--v3t-red)}
+.v3-ter #f6-stat-badge .badge-warn{background:#FFFBEB;color:var(--v3t-amb)}
+.v3-ter #f6-stat-badge .badge-nv{background:#F1F5F9;color:var(--v3t-soft)}
+
+/* Datos de firma */
+.v3-ter .v3-ter-firma{
+  background:var(--v3t-bg);border:1px solid var(--v3t-line);
+  border-radius:var(--rs,6px);padding:14px 16px;
+}
+
+/* Pie de etapa */
+.v3-ter .stage-nav{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:8px;margin-top:16px;
+}
+.v3-ter .stage-pg{font-family:var(--mono);font-size:12px;color:var(--v3t-mut)}
+.v3-ter .v3-ter-docs{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.v3-ter .btn .ic{width:14px;height:14px;margin-right:4px;vertical-align:-2px}
+
+/* Responsive */
+@media (max-width:900px){
+  .v3-ter .fg{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .v3-ter .tab-body{padding:16px}
+}
+@media (max-width:560px){
+  .v3-ter .fg{grid-template-columns:minmax(0,1fr)}
+  .v3-ter .stage-nav{flex-direction:column;align-items:stretch}
+  .v3-ter .stage-pg{text-align:center}
+  .v3-ter .v3-ter-docs{justify-content:stretch}
+  .v3-ter .v3-ter-docs .btn{flex:1 1 100%}
+}

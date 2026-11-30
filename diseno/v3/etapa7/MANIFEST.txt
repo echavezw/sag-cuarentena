@@ -1,0 +1,5 @@
+v3_tanda6_etapa7_29-11-2026
+Contenido (bytes, SHA-256):
+etapa7_nuevo.html 6562 722019ec9de52192cedf9fa3d89ef9e42b7e5aff35aacf8d91310c4b4569ad07
+etapa7_nuevo.css 5176 2cec0509360eca3e769d99298ce31584c553ffc8f2dc3dd136bb8868495811ca
+etapa7_cambios.md 5682 00797a545464b16a7b378bbe5de4be0af0be4f78dfa66fec5eb4ad611e45b2d1
