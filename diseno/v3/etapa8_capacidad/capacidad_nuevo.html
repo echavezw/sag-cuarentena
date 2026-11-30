@@ -1,0 +1,124 @@
+<div class="stage v3-cap" id="stage-capacidad">
+  <div class="sec-h v3-cap-hd">
+    <div class="v3-cap-hd-main">
+      <div class="v3-cap-ttl">Capacidad de Cubículos</div>
+      <div class="v3-cap-sub">Disponibilidad actual, liberaciones proyectadas y demanda comprometida</div>
+    </div>
+    <div class="v3-cap-act">
+      <button class="btn btn-gh btn-sm" onclick="capRender();capCargarRecepcion()"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg> Actualizar</button>
+      <button class="btn btn-gh btn-sm" onclick="capExportarExcel()"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Excel</button>
+    </div>
+  </div>
+
+  <div class="tabs" id="cap-tabs" role="tablist">
+    <button class="tab active" data-k="ocup" onclick="capTab('ocup')">Ocupación y proyección</button>
+    <button class="tab" data-k="cond" onclick="capTab('cond')">Condición ambiental</button>
+  </div>
+
+  <div class="tab-body v3-cap-body">
+    <div id="cap-p-ocup">
+
+      <!-- Los 7 parámetros siguen en el DOM con sus ids; <details> cerrado: _capCalcular los lee igual -->
+      <details class="cap-param">
+        <summary>Parámetros de cálculo</summary>
+        <div class="cap-filtros">
+          <!-- COPIAR: texto literal de las <option> de #cap-hor y #cap-perm (el inventario da solo los value: 6/12/18 y 12/15/18); «N meses» es provisional -->
+          <div class="v3-cap-pf">
+            <span class="v3-cap-pl">Horizonte</span>
+            <select id="cap-hor" onchange="capRender()">
+              <option value="6">6 meses</option>
+              <option value="12" selected>12 meses</option>
+              <option value="18">18 meses</option>
+            </select>
+          </div>
+          <div class="v3-cap-pf">
+            <span class="v3-cap-pl">Invernaderos activos</span>
+            <div class="cap-chips" id="cap-inv"></div>
+          </div>
+          <div class="v3-cap-pf">
+            <span class="v3-cap-pl">Mínimo libres (umbral)</span>
+            <input type="number" id="cap-umb" min="0" max="70" value="5" oninput="capRender()">
+          </div>
+          <div class="v3-cap-pf">
+            <span class="v3-cap-pl">Permanencia mínima</span>
+            <select id="cap-perm" onchange="capRender()">
+              <option value="12" selected>12 meses</option>
+              <option value="15">15 meses</option>
+              <option value="18">18 meses</option>
+            </select>
+          </div>
+          <div class="v3-cap-pf">
+            <span class="v3-cap-pl">Registros desde año</span>
+            <input type="number" id="cap-anio" min="2000" max="2099" value="2023" oninput="capRender()">
+          </div>
+          <div class="v3-cap-pf v3-cap-pf-chk">
+            <label class="cap-chk"><input type="checkbox" id="cap-sinres" checked onchange="capRender()"> Incluir solicitudes sin resolución</label>
+          </div>
+          <div class="v3-cap-pf v3-cap-pf-chk">
+            <!-- COPIAR: texto literal del label (línea 1926); la posición de #cap-maxpl dentro del texto es provisional -->
+            <label class="cap-chk" title="Agrupa solicitudes por llegar del mismo origen (Europa CE, EEUU, Sudáfrica…) en un mismo cubículo mientras el total de plantas no supere el máximo"><input type="checkbox" id="cap-comp" onchange="capRender()"> Compartir cubículo (mismo origen, ≤ <input type="number" id="cap-maxpl" min="10" max="500" value="80" oninput="capRender()"> plantas)</label>
+          </div>
+        </div>
+      </details>
+
+      <div id="cap-verdict"></div>
+
+      <div class="cap-top">
+        <div class="cap-card cap-anillo" id="cap-anillo"></div>
+        <div class="cap-kpis" id="cap-kpis"></div>
+      </div>
+
+      <div class="cap-grid2 cap-linea">
+        <div class="cap-card">
+          <div class="cap-sub">Proyección mensual de cubículos</div>
+          <div id="cap-chart"></div>
+          <!-- COPIAR: textos literales de la leyenda (línea 1933); provisionales. «Ocupados» ahora usa #2B4C7E como el gráfico (antes #ef3f44) -->
+          <div class="cap-legend">
+            <span><i class="v3-cap-lg-ocup"></i> Ocupados (actuales)</span>
+            <span><i class="v3-cap-lg-comp"></i> Comprometidos</span>
+            <span><i class="v3-cap-lg-libre"></i> Libres</span>
+            <span><i class="v3-cap-lg-umb"></i> Umbral</span>
+          </div>
+        </div>
+        <div class="cap-card">
+          <!-- COPIAR: título literal (línea 1934); provisional «Mapa de cubículos» -->
+          <div class="cap-sub">Mapa de cubículos</div>
+          <div class="cap-map" id="cap-map"></div>
+          <!-- COPIAR: textos literales de la leyenda del mapa (línea 1935); provisionales -->
+          <div class="cap-legend">
+            <span><i class="lg-ocup"></i> Ocupado</span>
+            <span><i class="lg-pronto"></i> Por liberar ≤ 90 d</span>
+            <span><i class="lg-venc"></i> Levant. vencido</span>
+            <span><i class="lg-term"></i> Terminada</span>
+            <span><i class="lg-libre"></i> Libre</span>
+            <span id="cap-inact"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cap-grid2 v3-cap-tablas">
+        <div class="cap-card">
+          <!-- COPIAR: título literal (línea 1938); provisional «Próximas liberaciones» -->
+          <div class="cap-sub">Próximas liberaciones</div>
+          <div class="cap-scroll">
+            <!-- COPIAR: contenido interno de la tabla tal como está en el HTML de producción (línea 1938); lo escribe _capTablaLib -->
+            <table class="cap-tbl" id="cap-t-lib"></table>
+          </div>
+        </div>
+        <div class="cap-card">
+          <!-- COPIAR: título literal (línea 1939); provisional «Solicitudes por llegar» -->
+          <div class="cap-sub">Solicitudes por llegar</div>
+          <div class="cap-scroll">
+            <!-- COPIAR: contenido interno de la tabla tal como está en el HTML de producción (línea 1939); lo escribe _capTablaPend -->
+            <table class="cap-tbl" id="cap-t-pend"></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- COPIAR: texto literal de la nota (línea 1941) -->
+      <div class="cap-note"></div>
+    </div>
+
+    <div id="cap-p-cond" hidden></div>
+  </div>
+</div>

@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="css/v3-etapa4.css?v=20261130d">
 <link rel="stylesheet" href="css/v3-etapa1.css?v=20261130e">
 <link rel="stylesheet" href="css/v3-etapa7.css?v=20261130a">
+<link rel="stylesheet" href="css/v3-capacidad.css?v=20261130a">
 <link rel="stylesheet" href="css/v3-etapa3.css?v=20261130a">
 </head>
 <body>
@@ -1897,49 +1898,116 @@
 <!-- ════════════════════════════════════
      STAGE CAPACIDAD — Disponibilidad y proyección de cubículos
 ════════════════════════════════════ -->
-<div class="stage" id="stage-capacidad">
-  <div class="sec-h">
-    <div class="sec-n">K</div>
-    <div>
-      <div class="sec-t">Capacidad de Cubículos</div>
-      <div class="sec-s">Disponibilidad actual, liberaciones proyectadas y demanda comprometida</div>
+<div class="stage v3-cap" id="stage-capacidad">
+  <div class="sec-h v3-cap-hd">
+    <div class="v3-cap-hd-main">
+      <div class="v3-cap-ttl">Capacidad de Cubículos</div>
+      <div class="v3-cap-sub">Disponibilidad actual, liberaciones proyectadas y demanda comprometida</div>
     </div>
-    <div class="sec-actions">
-      <button class="btn btn-gh btn-sm" onclick="capRender();capCargarRecepcion()"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Actualizar</button>
-      <button class="btn btn-gh btn-sm" onclick="capExportarExcel()"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Excel</button>
+    <div class="v3-cap-act">
+      <button class="btn btn-gh btn-sm" onclick="capRender();capCargarRecepcion()"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg> Actualizar</button>
+      <button class="btn btn-gh btn-sm" onclick="capExportarExcel()"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Excel</button>
     </div>
   </div>
+
   <div class="tabs" id="cap-tabs" role="tablist">
     <button class="tab active" data-k="ocup" onclick="capTab('ocup')">Ocupación y proyección</button>
     <button class="tab" data-k="cond" onclick="capTab('cond')">Condición ambiental</button>
   </div>
-  <div class="tab-body" style="border-radius:0 0 var(--r) var(--r);padding:14px">
+
+  <div class="tab-body v3-cap-body">
     <div id="cap-p-ocup">
-    <details class="cap-param"><summary>Parámetros de cálculo</summary>
-    <div class="cap-filtros">
-      <label>Horizonte<select id="cap-hor" onchange="capRender()"><option value="6">6 meses</option><option value="12" selected>12 meses</option><option value="18">18 meses</option></select></label>
-      <label>Invernaderos activos<div class="cap-chips" id="cap-inv"></div></label>
-      <label>Mínimo libres (umbral)<input type="number" id="cap-umb" min="0" max="70" value="5" style="width:64px" oninput="capRender()"></label>
-      <label>Permanencia mínima<select id="cap-perm" onchange="capRender()"><option value="12" selected>12 meses</option><option value="15">15 meses</option><option value="18">18 meses</option></select></label>
-      <label>Registros desde año<input type="number" id="cap-anio" min="2000" max="2099" value="2023" style="width:72px" oninput="capRender()"></label>
-      <label class="cap-chk"><input type="checkbox" id="cap-sinres" checked onchange="capRender()"> Incluir solicitudes sin resolución</label>
-      <label class="cap-chk" title="Agrupa solicitudes por llegar del mismo origen (Europa CE, EEUU, Sudáfrica…) en un mismo cubículo mientras el total de plantas no supere el máximo"><input type="checkbox" id="cap-comp" onchange="capRender()"> Compartir cubículo (mismo origen, ≤ <input type="number" id="cap-maxpl" min="10" max="500" value="80" style="width:58px" oninput="capRender()"> plantas)</label>
+
+      <details class="cap-param">
+        <summary>Parámetros de cálculo</summary>
+        <div class="cap-filtros">
+          <label class="v3-cap-pf">
+            <span class="v3-cap-pl">Horizonte</span>
+            <select id="cap-hor" onchange="capRender()">
+              <option value="6">6 meses</option>
+              <option value="12" selected>12 meses</option>
+              <option value="18">18 meses</option>
+            </select>
+          </label>
+          <label class="v3-cap-pf">
+            <span class="v3-cap-pl">Invernaderos activos</span>
+            <div class="cap-chips" id="cap-inv"></div>
+          </label>
+          <label class="v3-cap-pf">
+            <span class="v3-cap-pl">Mínimo libres (umbral)</span>
+            <input type="number" id="cap-umb" min="0" max="70" value="5" oninput="capRender()">
+          </label>
+          <label class="v3-cap-pf">
+            <span class="v3-cap-pl">Permanencia mínima</span>
+            <select id="cap-perm" onchange="capRender()">
+              <option value="12" selected>12 meses</option>
+              <option value="15">15 meses</option>
+              <option value="18">18 meses</option>
+            </select>
+          </label>
+          <label class="v3-cap-pf">
+            <span class="v3-cap-pl">Registros desde año</span>
+            <input type="number" id="cap-anio" min="2000" max="2099" value="2023" oninput="capRender()">
+          </label>
+          <div class="v3-cap-pf v3-cap-pf-chk">
+            <label class="cap-chk"><input type="checkbox" id="cap-sinres" checked onchange="capRender()"> Incluir solicitudes sin resolución</label>
+          </div>
+          <div class="v3-cap-pf v3-cap-pf-chk">
+            <label class="cap-chk" title="Agrupa solicitudes por llegar del mismo origen (Europa CE, EEUU, Sudáfrica…) en un mismo cubículo mientras el total de plantas no supere el máximo"><input type="checkbox" id="cap-comp" onchange="capRender()"> Compartir cubículo (mismo origen, ≤ <input type="number" id="cap-maxpl" min="10" max="500" value="80" oninput="capRender()"> plantas)</label>
+          </div>
+        </div>
+      </details>
+
+      <div id="cap-verdict"></div>
+
+      <div class="cap-top">
+        <div class="cap-card cap-anillo" id="cap-anillo"></div>
+        <div class="cap-kpis" id="cap-kpis"></div>
+      </div>
+
+      <div class="cap-grid2 cap-linea">
+        <div class="cap-card">
+          <h3>Proyección mensual de cubículos</h3><div class="cap-sub">Ocupados por cuarentenas actuales · comprometidos por solicitudes por llegar · libres</div>
+          <div id="cap-chart"></div>
+          <div class="cap-legend">
+            <span><i class="v3-cap-lg-ocup"></i> Ocupados (actuales)</span>
+            <span><i class="v3-cap-lg-comp"></i> Comprometidos (por llegar)</span>
+            <span><i class="v3-cap-lg-libre"></i> Libres</span>
+            <span><i class="v3-cap-lg-umb"></i> Umbral mínimo</span>
+          </div>
+        </div>
+        <div class="cap-card">
+          <h3>Mapa de cubículos</h3><div class="cap-sub">Hoy, en orden físico (invernaderos en U: 7-6 a la izquierda, 2-3 a la derecha; impares arriba, pares abajo) · pase el mouse para el detalle, clic para abrir el registro</div>
+          <div class="cap-map" id="cap-map"></div>
+          <div class="cap-legend">
+            <span><i class="lg-ocup"></i> Ocupado</span>
+            <span><i class="lg-pronto"></i> Se libera ≤ 90 días</span>
+            <span><i class="lg-venc"></i> Levantamiento vencido</span>
+            <span><i class="lg-term"></i> Terminada, por liberar/entregar</span>
+            <span><i class="lg-libre"></i> Libre</span>
+            <span id="cap-inact"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cap-grid2 v3-cap-tablas">
+        <div class="cap-card">
+          <h3>Próximas liberaciones</h3><div class="cap-sub">Cubículos ordenados por fecha de levantamiento estimada</div>
+          <div class="cap-scroll">
+            <table class="cap-tbl" id="cap-t-lib"></table>
+          </div>
+        </div>
+        <div class="cap-card">
+          <h3>Solicitudes por llegar</h3><div class="cap-sub">Demanda comprometida que ocupará cubículos</div>
+          <div class="cap-scroll">
+            <table class="cap-tbl" id="cap-t-pend"></table>
+          </div>
+        </div>
+      </div>
+
+      <div class="cap-note">Criterio: un cubículo se libera en el mes de su <b>Fecha aprox. Levant.</b> (la mayor entre sus ocupantes). Si esa fecha ya pasó y la cuarentena no está entregada, el cubículo sigue ocupado este mes y se proyecta libre desde el siguiente. Cada solicitud por llegar ocupa 1 cubículo (o comparte, si se activa la opción) desde su Fecha de Ingreso Solicitada/Asignada —o desde hoy si ya pasó— durante la permanencia mínima. Excluye cuarentenas Filtro, cerradas (entregada, liberada, terminada, destruida, anulada, no recibida…), resoluciones vencidas sin ingreso y registros anteriores al año indicado.</div>
     </div>
-    </details>
-    <div id="cap-verdict"></div>
-    <div class="cap-top"><div class="cap-card cap-anillo" id="cap-anillo"></div><div class="cap-kpis" id="cap-kpis"></div></div>
-    <div class="cap-grid2 cap-linea">
-      <div class="cap-card"><h3>Proyección mensual de cubículos</h3><div class="cap-sub">Ocupados por cuarentenas actuales · comprometidos por solicitudes por llegar · libres</div><div id="cap-chart"></div>
-        <div class="cap-legend"><span><i style="background:#ef3f44"></i>Ocupados (actuales)</span><span><i style="background:#F4A3AD"></i>Comprometidos (por llegar)</span><span><i style="background:#CFE2F5;border:1px solid #006cb8"></i>Libres</span><span><i style="border-top:2px dashed #005691;height:0;width:16px;border-radius:0"></i>Umbral mínimo</span></div></div>
-      <div class="cap-card"><h3>Mapa de cubículos</h3><div class="cap-sub">Hoy, en orden físico (invernaderos en U: 7-6 a la izquierda, 2-3 a la derecha; impares arriba, pares abajo) · pase el mouse para el detalle, clic para abrir el registro</div><div class="cap-map" id="cap-map"></div>
-        <div class="cap-legend"><span><i class="lg-ocup"></i>Ocupado</span><span><i class="lg-pronto"></i>Se libera ≤ 90 días</span><span><i class="lg-venc"></i>Levantamiento vencido</span><span><i class="lg-term"></i>Terminada, por liberar/entregar</span><span><i class="lg-libre"></i>Libre</span><span id="cap-inact" style="margin-left:auto"></span></div></div>
-    </div>
-    <div class="cap-grid2" style="grid-template-columns:1fr 1fr">
-      <div class="cap-card"><h3>Próximas liberaciones</h3><div class="cap-sub">Cubículos ordenados por fecha de levantamiento estimada</div><div class="cap-scroll"><table class="cap-tbl" id="cap-t-lib"></table></div></div>
-      <div class="cap-card"><h3>Solicitudes por llegar</h3><div class="cap-sub">Demanda comprometida que ocupará cubículos</div><div class="cap-scroll"><table class="cap-tbl" id="cap-t-pend"></table></div></div>
-    </div>
-    <div class="cap-note">Criterio: un cubículo se libera en el mes de su <b>Fecha aprox. Levant.</b> (la mayor entre sus ocupantes). Si esa fecha ya pasó y la cuarentena no está entregada, el cubículo sigue ocupado este mes y se proyecta libre desde el siguiente. Cada solicitud por llegar ocupa 1 cubículo (o comparte, si se activa la opción) desde su Fecha de Ingreso Solicitada/Asignada —o desde hoy si ya pasó— durante la permanencia mínima. Excluye cuarentenas Filtro, cerradas (entregada, liberada, terminada, destruida, anulada, no recibida…), resoluciones vencidas sin ingreso y registros anteriores al año indicado.</div>
-    </div>
+
     <div id="cap-p-cond" hidden></div>
   </div>
 </div>

@@ -1,0 +1,5 @@
+v3_tanda7_capacidad_29-11-2026
+Contenido (bytes, SHA-256):
+capacidad_nuevo.html 6268 f6db900791f063018a4909d9d8ddd70ea6c8aa49f42f373b3514cba47a6232e8
+capacidad_nuevo.css 17200 cd82cb5476906e38b6dd05fb9f9c27429ed0f2f12b4ceeab1078a9e55b38e321
+capacidad_cambios.md 9199 4b338b77830293b09d5c6ed4054a8e05cf092f92530b44c39e29ef7bb116ba91
