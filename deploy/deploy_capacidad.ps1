@@ -1112,7 +1112,9 @@ try {
 
   # 2. Cuenta de Cloudflare
   Set-Location $CfDeploy
+  $EAP = $ErrorActionPreference; $ErrorActionPreference = "Continue"
   $who = (& npx.cmd wrangler whoami 2>&1 | Out-String)
+  $ErrorActionPreference = $EAP
   if ($who -notmatch [regex]::Escape($EmailEsperado)) { throw "wrangler whoami no muestra $EmailEsperado. Inicia sesion con esa cuenta." }
 
   # 3. Reconstruir el zip incluido en este script y verificarlo
@@ -1164,8 +1166,11 @@ try {
   if (-not (Select-String -Path "$CfDeploy\public\index_v2.html" -Pattern "80-inicio.js\?v=20261201a" -Quiet)) { throw "index_v2.html no tiene la version nueva" }
 
   # 8. Deploy
-  & npx.cmd wrangler deploy
-  if ($LASTEXITCODE -ne 0) { throw "wrangler deploy fallo (codigo $LASTEXITCODE)" }
+  $ErrorActionPreference = "Continue"
+  & npx.cmd wrangler deploy 2>&1 | ForEach-Object { Write-Host $_ }
+  $codigo = $LASTEXITCODE
+  $ErrorActionPreference = $EAP
+  if ($codigo -ne 0) { throw "wrangler deploy fallo (codigo $codigo)" }
 
   Remove-Item $Tmp -Recurse -Force
   Write-Host "LISTO"
