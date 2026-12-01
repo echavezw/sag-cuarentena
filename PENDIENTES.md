@@ -26,3 +26,8 @@ La versión desplegada ya tiene `js/60-core-bloqueante.js` (bloquea TDM y SPS si
 ## Cambios de diseño entregados por el chat de diseño
 - Pendiente de recibir. Al llegar: revisarlos contra la versión desplegada (workers.dev, `js/*.js` y `css/*.css`) y no contra el repo de GitHub, que está desactualizado.
 - Aplicar junto con los demás pendientes en un solo deploy desde el PC del trabajo, para evitar choques entre cambios.
+
+## Estado al 01-12-2026 (tarde)
+- Hecho y desplegado: corrección de Capacidad (solicitudes de cambio), entrega parcial en Capacidad, y los 3 cambios del chat de diseño (pago, cuadro de muestreo, mensajes).
+- Regla del chat de diseño: partir siempre de la versión desplegada; no revertir `setS` → `window._setSNuevo` en `js/10-core.js`; columnas nuevas al final de `CANONICAL_HEADERS` (hoy la última es «Fecha pago análisis», posición 122).
+- Por hacer: probar los cambios en el navegador; llenar la pestaña «CuadroMuestreo» del Sheet (tejido, N° de plantas, temperatura, técnica); sacar los respaldos `.bak` de `public\` (se publican en el sitio); rotar el token de administrador y restringir la API key por dominio; `Code.gs` para revisar el backend.
