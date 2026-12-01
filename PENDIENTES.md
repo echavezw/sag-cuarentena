@@ -31,3 +31,11 @@ La versión desplegada ya tiene `js/60-core-bloqueante.js` (bloquea TDM y SPS si
 - Hecho y desplegado: corrección de Capacidad (solicitudes de cambio), entrega parcial en Capacidad, y los 3 cambios del chat de diseño (pago, cuadro de muestreo, mensajes).
 - Regla del chat de diseño: partir siempre de la versión desplegada; no revertir `setS` → `window._setSNuevo` en `js/10-core.js`; columnas nuevas al final de `CANONICAL_HEADERS` (hoy la última es «Fecha pago análisis», posición 122).
 - Por hacer: probar los cambios en el navegador; llenar la pestaña «CuadroMuestreo» del Sheet (tejido, N° de plantas, temperatura, técnica); sacar los respaldos `.bak` de `public\` (se publican en el sitio); rotar el token de administrador y restringir la API key por dominio; `Code.gs` para revisar el backend.
+
+## Revisión de Code.gs (01-12-2026, sobre el texto pegado en el chat)
+Críticos (verificados leyendo el código; no probados contra el Apps Script desplegado):
+1. `CONFIG.ADMIN_TOKEN` es idéntico al `_ADMIN_TOKEN` público de `js/71-portal-admin.js`: las acciones de administrador están abiertas a cualquiera que lea el JS del sitio (crearAcceso devuelve la clave provisoria, listarAccesos, eliminarAcceso, getSeguimiento con verComoRut, listarTramites, aprobar/rechazar/anular que envían correos, setRecepcion, habilitarEnvio).
+2. `verifyRecaptcha_` devuelve `true` («TEMPORAL»): sin captcha en solicitarAcceso (envía correo a SAG) y en enviarSolicitud.
+3. Se pegaron en el chat ADMIN_TOKEN, SEG_TOKEN_PRUEBA y la clave secreta de reCAPTCHA: rotarlas.
+Otros: PDFs de solicitudes y timbres con enlace público («cualquiera con el enlace»); claves de importadores con SHA-256 sin sal; clave provisoria con Math.random; `doPost` envía acciones desconocidas a enviarSolicitud_; doPost referencia extraerActividadVoz_, buscarImportadorPorFolio_ y guardarActividadVoz_, que no están en el archivo pegado (¿otro .gs?).
+Plan propuesto: reemplazar el token estático por validación del token de Google del usuario (lista de usuarios autorizados en el Sheet) en Code.gs + frontend; reactivar reCAPTCHA; rotar secretos.
